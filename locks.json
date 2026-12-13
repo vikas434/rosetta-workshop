@@ -1,0 +1,21 @@
+{
+  "day1": {
+    "tutorial": true,
+    "show_prompt": true,
+    "show_solution": false
+  },
+  "day2": {
+    "tutorial": false,
+    "show_prompt": false,
+    "show_solution": false
+  },
+  "day3": {
+    "tutorial": false,
+    "show_prompt": false,
+    "show_solution": false
+  },
+  "capstone": {
+    "tutorial": false,
+    "show_prompt": false
+  }
+}

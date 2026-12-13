@@ -1,0 +1,6 @@
+.env
+__pycache__/
+*.py[cod]
+.DS_Store
+_instructor_vault/
+harness/

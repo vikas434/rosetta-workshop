@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 1 · The Loop · Rosetta Workshop</title>
+<style>
+:root {
+  --bg: #FCFBF7;
+  --paper: #FFFEFB;
+  --soft: #F5F2E9;
+  --soft-2: #EFECE1;
+  --ink: #1B1A17;
+  --mut: #6E6A60;
+  --faint: #9E9A8E;
+  --line: #E6E1D5;
+  --accent: #B85D19;
+  --accent-soft: #FDF3EA;
+  --teal: #1B6B63;
+  --teal-soft: #EEF7F5;
+  --plum: #7A2E5D;
+  --plum-soft: #F9EFF5;
+  --ok: #2E6F40;
+  --ok-bg: #EFF7F1;
+  --no: #A63A2B;
+  --no-bg: #FDF2F0;
+  --term-bg: #171613;
+  --term-fg: #EFE7D2;
+  --sans: -apple-system, "SF Pro Text", "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.7;
+  font-size: 16.5px;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: #F2E3C6; }
+a { color: inherit; }
+code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  background: var(--soft);
+  padding: 2px 7px;
+  border-radius: 5px;
+}
+pre code { background: none; padding: 0; font-size: inherit; }
+
+/* Top header & layer rail */
+header.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  max-width: 1120px; margin: 0 auto; padding: 24px 28px 18px;
+  flex-wrap: wrap; gap: 14px;
+}
+a.brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  text-decoration: none; font-weight: 600; font-size: 15px; letter-spacing: 0.02em;
+}
+.brand-mark {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border-radius: 6px;
+  background: var(--ink); color: var(--bg);
+  font-family: var(--serif); font-weight: 700; font-size: 14px;
+}
+.top-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.switch { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.switch a {
+  color: var(--mut); text-decoration: none; font-size: 13.5px;
+  padding-bottom: 3px; border-bottom: 1.5px solid transparent;
+}
+.switch a.on, .switch a:hover { color: var(--ink); border-color: var(--ink); font-weight: 500; }
+.teach-toggle {
+  background: var(--soft); border: 1px solid var(--line); color: var(--ink);
+  border-radius: 20px; padding: 5px 13px; font: 500 12.5px var(--sans);
+  cursor: pointer; transition: 0.15s;
+}
+.teach-toggle.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+.railwrap { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: rgba(245,242,233,0.45); }
+.rail {
+  max-width: 1120px; margin: 0 auto; padding: 11px 28px;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.raillabel {
+  font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--faint); margin-right: 10px; font-weight: 600;
+}
+.lay {
+  display: inline-flex; align-items: center; gap: 7px;
+  text-decoration: none; color: var(--mut); font-size: 12.5px;
+  padding: 5px 12px; border: 1px solid transparent; border-radius: 20px;
+  transition: 0.15s;
+}
+.lay:hover { border-color: var(--line); background: var(--paper); }
+.lay.on { color: var(--ink); border-color: var(--ink); background: var(--paper); font-weight: 600; }
+.laynum {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--soft-2); font-size: 10px; font-weight: 700; color: var(--mut);
+}
+.lay.on .laynum { background: var(--ink); color: var(--bg); }
+.lock-pill {
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em;
+  padding: 2px 7px; border-radius: 10px; font-weight: 600;
+}
+.lock-pill.open { background: var(--ok-bg); color: var(--ok); }
+.lock-pill.locked { background: var(--soft-2); color: var(--mut); }
+
+/* Sticky Act Nav */
+.actnav {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(252, 251, 247, 0.95);
+  backdrop-filter: saturate(160%) blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.actnavin {
+  max-width: 1120px; margin: 0 auto; padding: 10px 28px;
+  display: flex; gap: 22px; overflow-x: auto; white-space: nowrap; align-items: center;
+}
+.actnavin a { text-decoration: none; color: var(--mut); font-size: 12.5px; }
+.actnavin a b { font-weight: 700; margin-right: 4px; color: var(--accent); }
+.actnavin a:hover, .actnavin a.on { color: var(--ink); font-weight: 600; }
+
+main { max-width: 900px; margin: 0 auto; padding: 28px 28px 96px; }
+main.wide { max-width: 1120px; }
+
+/* Typography & Headers */
+.eyebrow {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--accent);
+}
+h1.display {
+  font-family: var(--serif); font-size: clamp(36px, 5.2vw, 64px);
+  font-weight: 400; letter-spacing: -0.02em; line-height: 1.12; margin-top: 12px;
+}
+h1.page-title {
+  font-family: var(--serif); font-size: clamp(30px, 4.4vw, 46px);
+  font-weight: 400; letter-spacing: -0.015em; line-height: 1.18; margin-top: 10px;
+}
+.lede { margin-top: 16px; font-size: 18.5px; color: var(--mut); max-width: 64ch; line-height: 1.65; }
+.meta-strip {
+  margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px 18px;
+  font-size: 14px; color: var(--mut); align-items: center;
+}
+
+/* Quick Jump Bar for Prompt & Solution */
+.action-strip {
+  margin-top: 26px; padding: 16px 20px; border: 1px solid var(--line);
+  border-radius: 12px; background: var(--paper);
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 14px;
+}
+.action-strip-info { font-size: 14px; color: var(--mut); }
+.action-strip-info b { color: var(--ink); }
+.action-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  text-decoration: none; font: 600 13.5px var(--sans);
+  padding: 10px 18px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--paper); color: var(--ink); cursor: pointer; transition: 0.15s;
+}
+.btn:hover { border-color: var(--ink); }
+.btn.solid { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn.solid:hover { opacity: 0.88; }
+.btn.accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn.accent:hover { opacity: 0.9; }
+
+/* Build tracker */
+.build { margin-top: 32px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--paper); }
+.buildhead {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  padding: 14px 20px; border-bottom: 1px solid var(--line); background: var(--soft);
+}
+.buildlabel { font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mut); font-weight: 700; }
+.buildwhat { font-size: 13px; font-weight: 500; color: var(--mut); }
+.brow {
+  display: grid; grid-template-columns: 74px 1fr 110px 96px; gap: 12px; align-items: center;
+  padding: 12px 20px; border-bottom: 1px solid var(--line); font-size: 13.5px;
+}
+.brow:last-of-type { border-bottom: none; }
+.bday { font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mut); font-weight: 600; }
+.bfiles { font: 500 12.5px var(--mono); color: var(--ink); }
+.bcount { font: 500 12px var(--mono); color: var(--mut); text-align: right; }
+.bmark { text-align: right; }
+.brow.now { background: #FDF9EE; }
+.brow.ahead { opacity: 0.68; }
+.buildfoot { padding: 11px 20px; background: var(--soft); border-top: 1px solid var(--line); font-size: 12.5px; color: var(--mut); }
+@media (max-width: 680px) {
+  .brow { grid-template-columns: 70px 1fr; }
+  .bcount, .bmark { text-align: left; grid-column: 2; }
+}
+
+/* Teaching Plan Table */
+.plan { margin-top: 36px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--paper); }
+.planhead {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 16px 22px; background: var(--soft); border-bottom: 1px solid var(--line);
+}
+.planhead h2 { font-size: 15.5px; font-weight: 600; }
+.plantotal { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mut); font-weight: 600; }
+.planrow { display: grid; grid-template-columns: 82px 1fr; gap: 16px; padding: 15px 22px; border-bottom: 1px solid var(--line); }
+.planrow:last-child { border-bottom: none; }
+.planact { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 700; padding-top: 3px; }
+.plantitle { font-size: 15.5px; font-weight: 600; }
+.planmin { font-size: 12px; color: var(--mut); font-weight: 400; margin-left: 8px; }
+.planq { font-size: 14px; color: var(--mut); margin-top: 3px; }
+.planout { font-size: 13px; color: var(--teal); margin-top: 5px; font-weight: 500; }
+
+/* Acts, Steps, Callouts */
+.act { margin-top: 68px; padding-top: 28px; border-top: 1px solid var(--line); }
+.actlabel { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+.acttitle { font-family: var(--serif); font-size: 31px; font-weight: 400; margin-top: 8px; line-height: 1.22; }
+.actq { margin-top: 10px; font-size: 16.5px; color: var(--mut); max-width: 65ch; }
+
+.step { margin-top: 40px; }
+.stepnum { font-size: 10.5px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--faint); }
+.step h3 { font-size: 21px; font-weight: 600; margin-top: 6px; letter-spacing: -0.01em; }
+.step p { margin-top: 12px; font-size: 16px; max-width: 72ch; color: var(--ink); }
+.step ul, .step ol { margin: 12px 0 0 22px; max-width: 70ch; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; }
+
+/* Visual Diagram Frame */
+.diagram-card {
+  margin: 26px 0; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--paper); padding: 20px; overflow-x: auto;
+}
+.diagram-card svg { width: 100%; height: auto; display: block; min-width: 580px; }
+.diagram-cap {
+  margin-top: 12px; font-size: 13px; color: var(--mut);
+  text-align: center; font-weight: 500;
+}
+
+/* Callouts & Instructor Teaching Notes */
+.cal {
+  margin-top: 20px; border-left: 3.5px solid var(--ink);
+  border-radius: 0 10px 10px 0; padding: 14px 18px; background: var(--soft);
+  max-width: 74ch;
+}
+.calhead {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--mut);
+}
+.calbody { margin-top: 6px; font-size: 14.8px; line-height: 1.65; }
+.cal-metaphor { background: var(--teal-soft); border-left-color: var(--teal); }
+.cal-metaphor .calhead { color: var(--teal); }
+.cal-trap { background: var(--no-bg); border-left-color: var(--no); }
+.cal-trap .calhead { color: var(--no); }
+
+.instructor-note {
+  margin-top: 20px; border: 1px dashed var(--accent); border-left: 4px solid var(--accent);
+  border-radius: 10px; padding: 15px 18px; background: var(--accent-soft);
+  max-width: 74ch;
+}
+body.hide-teach .instructor-note { display: none; }
+.in-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--accent);
+}
+.instructor-note p, .instructor-note ul { margin-top: 8px; font-size: 14.5px; }
+.instructor-note ul { margin-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+
+/* Interactive Loop Simulator */
+.sim-box {
+  margin-top: 26px; border: 1px solid var(--ink); border-radius: 12px;
+  overflow: hidden; background: var(--paper);
+}
+.sim-top {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+  padding: 13px 18px; background: var(--ink); color: var(--bg);
+}
+.sim-title { font-size: 12px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; }
+.sim-controls { display: flex; gap: 8px; flex-wrap: wrap; }
+.sim-controls select, .sim-controls button {
+  font: 600 12px var(--sans); padding: 6px 11px; border-radius: 6px; border: none; cursor: pointer;
+}
+.sim-controls select { background: #2D2B26; color: #EFE7D2; }
+.sim-controls button { background: #EFE7D2; color: #171613; }
+.sim-body { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+@media (max-width: 720px) { .sim-body { grid-template-columns: 1fr; } }
+.sim-col { padding: 16px 18px; }
+.sim-col + .sim-col { border-left: 1px solid var(--line); background: var(--term-bg); color: var(--term-fg); }
+.sim-col-label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mut); margin-bottom: 10px; }
+.sim-col + .sim-col .sim-col-label { color: #A69F8E; }
+.msg-pill {
+  padding: 8px 11px; border-radius: 7px; border: 1px solid var(--line);
+  margin-bottom: 8px; font-size: 12.5px; font-family: var(--mono); background: var(--bg);
+}
+.msg-pill.user { border-left: 3px solid var(--teal); }
+.msg-pill.assistant { border-left: 3px solid var(--accent); }
+.msg-pill.tool { border-left: 3px solid var(--plum); }
+.sim-term { font: 12.5px/1.65 var(--mono); white-space: pre-wrap; }
+
+/* Checkpoints */
+.check {
+  margin-top: 44px; border: 1px solid var(--ink); border-radius: 12px;
+  background: #FBFAF4; overflow: hidden;
+}
+.ckhead {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 14px 22px; background: var(--soft); border-bottom: 1px solid var(--line);
+}
+.ckhead h3 { font-size: 15px; font-weight: 600; }
+.cknote { font-size: 12.5px; color: var(--mut); }
+.item { padding: 20px 22px; border-bottom: 1px solid var(--line); }
+.item:last-child { border-bottom: none; }
+.item .q { font-size: 15.5px; font-weight: 600; max-width: 70ch; }
+.opts { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; max-width: 72ch; }
+.opt {
+  display: flex; gap: 11px; align-items: flex-start; text-align: left;
+  background: #fff; border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px 14px; font: 400 14.5px var(--sans); color: var(--ink);
+  cursor: pointer; transition: 0.12s;
+}
+.opt:hover { border-color: var(--ink); }
+.optltr { font-size: 11.5px; font-weight: 700; color: var(--mut); padding-top: 2px; min-width: 14px; }
+.opt.good { border-color: var(--ok); background: var(--ok-bg); }
+.opt.good .optltr { color: var(--ok); }
+.opt.bad { border-color: var(--no); background: var(--no-bg); }
+.opt.bad .optltr { color: var(--no); }
+.opt.dim { opacity: 0.52; }
+.why {
+  margin-top: 12px; font-size: 14px; background: var(--soft);
+  border-radius: 8px; padding: 12px 15px; max-width: 72ch;
+}
+
+/* Prompt & Solution Drawers */
+.vault-section {
+  margin-top: 56px; border: 1.5px solid var(--ink); border-radius: 14px;
+  overflow: hidden; background: var(--paper);
+}
+.vault-tabs {
+  display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center;
+  padding: 14px 20px; background: var(--soft); border-bottom: 1px solid var(--line);
+}
+.vault-tab-group { display: flex; gap: 8px; flex-wrap: wrap; }
+.vtab {
+  padding: 9px 16px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--paper); font: 600 13.5px var(--sans); cursor: pointer; color: var(--ink);
+}
+.vtab.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.vault-pane { display: none; padding: 22px; }
+.vault-pane.on { display: block; }
+
+.codeblock {
+  margin-top: 14px; background: var(--term-bg); border-radius: 10px; overflow: hidden;
+}
+.codelabel {
+  display: flex; justify-content: space-between; align-items: center;
+  color: var(--term-fg); font: 700 11px var(--mono); letter-spacing: 0.14em;
+  text-transform: uppercase; padding: 10px 16px; border-bottom: 1px solid #2C2A24;
+}
+.copybtn {
+  background: #EFE7D2; color: #171613; border: none; border-radius: 5px;
+  font: 700 10.5px var(--sans); letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 5px 11px; cursor: pointer;
+}
+.codeblock pre {
+  padding: 16px 18px; color: var(--term-fg);
+  font: 13px/1.68 var(--mono); overflow-x: auto; white-space: pre-wrap;
+}
+
+.file-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+.ftab {
+  padding: 6px 12px; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--soft); font: 500 12px var(--mono); cursor: pointer;
+}
+.ftab.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.file-pane { display: none; }
+.file-pane.on { display: block; }
+
+.locked-card {
+  padding: 36px 26px; text-align: center; background: var(--soft);
+  border: 1px dashed var(--line); border-radius: 10px;
+}
+.locked-icon { font-size: 28px; margin-bottom: 10px; }
+.locked-card h3 { font-family: var(--serif); font-size: 23px; font-weight: 400; }
+.locked-card p { margin: 10px auto 0; font-size: 14.5px; color: var(--mut); max-width: 52ch; }
+
+/* Cards & Grids */
+.daysgrid { display: flex; flex-direction: column; gap: 14px; margin-top: 30px; }
+.daycard {
+  display: grid; grid-template-columns: 92px 1fr auto; gap: 20px; align-items: center;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
+  padding: 22px 24px; text-decoration: none; transition: 0.15s;
+}
+.daycard:hover { border-color: var(--ink); transform: translateY(-1px); }
+.daycard .n { font-family: var(--serif); font-size: 36px; line-height: 1; color: var(--accent); }
+.daycard .n small {
+  display: block; font: 700 9.5px var(--sans); letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--mut); margin-top: 6px;
+}
+.daycard h2 { font-size: 18px; font-weight: 600; }
+.daycard p { margin-top: 4px; font-size: 14px; color: var(--mut); }
+.daycard .right-meta { text-align: right; display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+@media (max-width: 700px) {
+  .daycard { grid-template-columns: 1fr; }
+  .daycard .right-meta { align-items: flex-start; text-align: left; }
+}
+
+/* Pace timer widget */
+.pace {
+  position: fixed; right: 18px; bottom: 18px; z-index: 60; width: 244px;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(27,26,23,0.09); overflow: hidden;
+}
+.pacehead {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 13px; border-bottom: 1px solid var(--line); background: var(--soft);
+}
+#paceclock { font: 700 13.5px var(--mono); }
+#pacebtn {
+  background: var(--ink); color: var(--bg); border: none; border-radius: 6px;
+  padding: 5px 10px; font: 600 11px var(--sans); cursor: pointer;
+}
+.pacelist { display: none; padding: 6px 0; }
+.pace.running .pacelist { display: block; }
+.pacerow { display: flex; justify-content: space-between; gap: 8px; padding: 5px 13px; font-size: 11.5px; color: var(--mut); }
+.pacerow.now { color: var(--ink); font-weight: 700; background: #FDF9EE; }
+@media (max-width: 820px) { .pace { display: none; } }
+
+footer {
+  max-width: 900px; margin: 0 auto; padding: 28px;
+  font-size: 13px; color: var(--mut); border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="brand-mark">R</span> ROSETTA</a>
+  <div class="top-actions">
+    <nav class="switch">
+      <a href="index.html" class="">Curriculum</a>
+      <a href="day1.html" class="on">Day 1</a>
+      <a href="day2.html" class="">Day 2</a>
+      <a href="day3.html" class="">Day 3</a>
+      <a href="capstone.html" class="">Capstone</a>
+    </nav>
+    <button class="teach-toggle active" onclick="toggleTeach(this)">Hide Teaching Notes</button>
+  </div>
+</header>
+<div class="railwrap">
+  <div class="rail">
+    <span class="raillabel">3-Day Build</span>
+    <a class="lay on" href="day1.html"><span class="laynum">1</span>The Loop <span class="lock-pill open">Open</span></a><a class="lay " href="day2.html"><span class="laynum">2</span>Tools, Safety & Context <span class="lock-pill locked">Locked</span></a><a class="lay " href="day3.html"><span class="laynum">3</span>Durability & Subagents <span class="lock-pill locked">Locked</span></a><a class="lay " href="capstone.html"><span class="laynum">C</span>Spring Java Capstone <span class="lock-pill locked">Locked</span></a>
+  </div>
+</div>
+<main>
+
+    <nav class="actnav" style="margin:-28px -28px 28px;">
+      <div class="actnavin">
+        <a href="#act1"><b>I</b> Consultant in the Booth</a>
+        <a href="#act2"><b>II</b> The Doorway (provider.py)</a>
+        <a href="#act3"><b>III</b> The Loop &amp; Guards (loop.py)</a>
+        <a href="#act4"><b>IV</b> Fake-Provider Testing</a>
+        <a href="#build-vault"><b>&#9889;</b> Prompt &amp; Solution</a>
+      </div>
+    </nav>
+
+    <div>
+      <div class="eyebrow">Day 01 · Layer 1 · Under 200 Lines</div>
+      <h1 class="page-title">The Loop: How a stateless model becomes an agent</h1>
+      <p class="lede">Today we strip away every buzzword until one truth remains: <b>the loop is the agency, not the model</b>. You will build a working Gemini coding-agent core in under 200 lines of Python.</p>
+      <div class="meta-strip">
+        <span>Files: <code>provider.py · tools.py · loop.py · test_loop.py</code></span>
+        <span>·</span>
+        <span>Tag tonight: <code>day-1</code></span>
+      </div>
+    </div>
+
+    <div class="action-strip">
+      <div class="action-strip-info"><b>Ready to build along?</b> Jump straight to today's Antigravity prompt or check the reference vault.</div>
+      <div class="action-btns">
+        <button class="btn accent" onclick="openVaultTab('prompt')">Show Day 1 Prompt</button>
+        <button class="btn" onclick="openVaultTab('solution')">Show Solution <span class="lock-pill locked">Locked</span></button>
+      </div>
+    </div>
+
+    <section class="plan">
+      <div class="planhead"><h2>How Today's 90-Minute Workshop Flows</h2><span class="plantotal">90 Minutes</span></div>
+      <div class="planrow">
+        <div class="planact">Act I</div>
+        <div>
+          <div class="plantitle">A model can't touch your computer <span class="planmin">15 min</span></div>
+          <div class="planq">Why can't Gemini open a file by itself, and what does a harness actually do?</div>
+          <div class="planout">Outcome: Everyone can draw the Consultant-in-the-Booth diagram from memory.</div>
+        </div>
+      </div>
+      <div class="planrow">
+        <div class="planact">Act II</div>
+        <div>
+          <div class="plantitle">One narrow doorway: <code>provider.py</code> <span class="planmin">20 min</span></div>
+          <div class="planq">How do we translate neutral messages into Gemini REST JSON without leaking our API key?</div>
+          <div class="planout">Outcome: Clean <code>chat(messages, tools)</code> boundary returning plain Python dicts.</div>
+        </div>
+      </div>
+      <div class="planrow">
+        <div class="planact">Act III</div>
+        <div>
+          <div class="plantitle">Deriving <code>loop.py</code> &amp; its three safety rails <span class="planmin">25 min</span></div>
+          <div class="planq">What happens when a tool crashes, the model loops forever, or repeats the exact same call twice?</div>
+          <div class="planout">Outcome: Thought / Action / Observation loop with error-as-observation, <code>max_turns</code>, and stuck detection.</div>
+        </div>
+      </div>
+      <div class="planrow">
+        <div class="planact">Act IV</div>
+        <div>
+          <div class="plantitle">Build with Antigravity, test offline &amp; push <code>day-1</code> <span class="planmin">30 min</span></div>
+          <div class="planq">How do we prove all 5 behaviors work in 0.01s with zero network calls or API cost?</div>
+          <div class="planout">Outcome: Every participant runs 5 passing tests, keeps total lines &lt; 200, and pushes tag <code>day-1</code>.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT I -->
+    <section class="act" id="act1">
+      <div class="actlabel">Act I · 0–15 min</div>
+      <h2 class="acttitle">A model can't do anything on its own</h2>
+      <p class="actq">Before writing code, feel the constraint that forces every coding agent in the world into the exact same shape.</p>
+
+      <div class="step">
+        <div class="stepnum">Concept 01</div>
+        <h3>The Consultant in the Soundproof Booth</h3>
+        <p>A language model like <code>gemini-3.1-flash-lite</code> is a pure mathematical function: <b>messages in, one reply out, then silence</b>. It has no hands to open <code>README.md</code>, no terminal to run tests, and zero memory of what you asked five seconds ago unless you send the entire transcript back again.</p>
+        <div class="cal cal-metaphor">
+          <div class="calhead">Mental Model</div>
+          <div class="calbody">Imagine a brilliant engineer locked inside a soundproof glass booth with a notepad slot. When you slide in a problem, they slide back a note saying: <i>"Please open <code>config.py</code> and tell me what line 12 says."</i> Nothing happens until <b>you</b> walk over, read <code>config.py</code>, write the contents onto the notepad, and slide the whole notepad back into the booth. <b>You are the harness.</b></div>
+        </div>
+
+        <div class="diagram-card">
+          
+<svg viewBox="0 0 820 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Consultant in the booth metaphor">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B1A17"/>
+    </marker>
+  </defs>
+  <rect x="14" y="20" width="235" height="225" rx="14" fill="#FDF3EA" stroke="#B85D19" stroke-width="2"/>
+  <text x="131" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#B85D19" letter-spacing="1.5">SOUNDPROOF BOOTH (LLM)</text>
+  <rect x="42" y="66" width="180" height="86" rx="10" fill="#FFFEFB" stroke="#E6E1D5"/>
+  <text x="132" y="96" text-anchor="middle" font-size="15" font-weight="600" fill="#1B1A17">gemini-3.1-flash-lite</text>
+  <text x="132" y="118" text-anchor="middle" font-size="12" fill="#6E6A60">Stateless text function</text>
+  <text x="132" y="137" text-anchor="middle" font-size="11.5" fill="#A63A2B">No hands · No disk · No memory</text>
+  <text x="132" y="182" text-anchor="middle" font-size="12" fill="#6E6A60">Can only emit:</text>
+  <text x="132" y="203" text-anchor="middle" font-family="monospace" font-size="11.5" fill="#1B1A17">{"text", "tool_calls"}</text>
+
+  <rect x="315" y="20" width="245" height="225" rx="14" fill="#EEF7F5" stroke="#1B6B63" stroke-width="2"/>
+  <text x="437" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#1B6B63" letter-spacing="1.5">ROSETTA HARNESS (PYTHON)</text>
+  <rect x="338" y="66" width="200" height="46" rx="8" fill="#FFFEFB" stroke="#E6E1D5"/>
+  <text x="438" y="88" text-anchor="middle" font-family="monospace" font-size="12.5" font-weight="600" fill="#1B1A17">provider.chat()</text>
+  <text x="438" y="104" text-anchor="middle" font-size="11" fill="#6E6A60">Wire translator + API key</text>
+
+  <rect x="338" y="124" width="200" height="52" rx="8" fill="#FFFEFB" stroke="#E6E1D5"/>
+  <text x="438" y="147" text-anchor="middle" font-family="monospace" font-size="12.5" font-weight="600" fill="#1B1A17">loop.run() + messages[]</text>
+  <text x="438" y="165" text-anchor="middle" font-size="11" fill="#6E6A60">while True · stuck guard · cap</text>
+
+  <rect x="338" y="186" width="200" height="42" rx="8" fill="#FFFEFB" stroke="#E6E1D5"/>
+  <text x="438" y="211" text-anchor="middle" font-family="monospace" font-size="12.5" font-weight="600" fill="#1B1A17">tools.read_file(path)</text>
+
+  <rect x="620" y="55" width="184" height="155" rx="14" fill="#F5F2E9" stroke="#1B1A17" stroke-width="1.6"/>
+  <text x="712" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#6E6A60" letter-spacing="1.5">REAL WORLD</text>
+  <text x="712" y="116" text-anchor="middle" font-family="monospace" font-size="13" fill="#1B1A17">Files &amp; Codebase</text>
+  <text x="712" y="142" text-anchor="middle" font-family="monospace" font-size="12" fill="#6E6A60">Shell &amp; Tests</text>
+  <text x="712" y="168" text-anchor="middle" font-family="monospace" font-size="12" fill="#6E6A60">Errors &amp; Exit Codes</text>
+
+  <line x1="315" y1="95" x2="252" y2="95" stroke="#1B1A17" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="283" y="87" text-anchor="middle" font-size="10.5" fill="#1B1A17">messages</text>
+  <line x1="250" y1="155" x2="313" y2="155" stroke="#1B1A17" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="282" y="172" text-anchor="middle" font-size="10.5" fill="#B85D19">tool_call</text>
+
+  <line x1="560" y1="196" x2="618" y2="165" stroke="#1B1A17" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="618" y1="125" x2="562" y2="148" stroke="#1B1A17" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="592" y="118" text-anchor="middle" font-size="10.5" fill="#1B6B63">observation</text>
+</svg>
+
+          <div class="diagram-cap">Figure 1.1 — The model only proposes tool calls as JSON data. Your Python harness executes them and appends the result to messages[].</div>
+        </div>
+
+        <div class="instructor-note">
+          <div class="in-badge">&#127908; How to Teach Act I Live (Instructor Playbook)</div>
+          <ul>
+            <li><b>Open with a provoke question:</b> Ask the room: <i>"If I send Gemini the prompt 'Delete temporary.txt on my laptop', what happens to my file?"</i> Wait 5 seconds. Someone will say "nothing — it just outputs text or JSON asking to delete it." Point at them: <i>"That gap is the entire 3-day workshop."</i></li>
+            <li><b>Draw 3 words on the whiteboard:</b> <code>Messages[]</code> (memory), <code>Tools</code> (hands), <code>while True</code> (persistence). Leave them up all day.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT II -->
+    <section class="act" id="act2">
+      <div class="actlabel">Act II · 15–35 min</div>
+      <h2 class="acttitle">The Narrow Doorway: <code>provider.py</code></h2>
+      <p class="actq">Why should only ONE file in your entire project know what Gemini's JSON looks like?</p>
+
+      <div class="step">
+        <div class="stepnum">Concept 02</div>
+        <h3>One function, one neutral format</h3>
+        <p>If Gemini's wire format leaks into <code>loop.py</code> or your tests, swapping models or writing offline tests becomes painful. Instead, <code>provider.py</code> exposes a single function — <code>chat(messages, tools)</code> — that translates between our clean internal dialect and Gemini's REST endpoint:</p>
+        <ul>
+          <li><b>Input messages:</b> plain dicts with <code>role</code> in <code>"user"</code>, <code>"assistant"</code>, or <code>"tool"</code>.</li>
+          <li><b>Output:</b> one plain dict: <code>{"text": "...", "tool_calls": [{"name": "read_file", "args": {"path": "..."}}]}</code>.</li>
+          <li><b>API Key safety:</b> read strictly from <code>os.environ["GEMINI_API_KEY"]</code> and pass via the <code>x-goog-api-key</code> HTTP header — never hardcoded, never committed, and <code>.env</code> goes straight into <code>.gitignore</code> on line 1.</li>
+        </ul>
+
+        <div class="cal cal-trap">
+          <div class="calhead">Common Student Trap · Evening Secret Scan</div>
+          <div class="calbody">Students often paste a real <code>AIza...</code> key into a quick scratch file, delete it later, and forget that <b>Git remembers every commit forever</b>! Remind everyone: export <code>GEMINI_API_KEY</code> in their shell terminal, put <code>.env</code> in <code>.gitignore</code> <i>before</i> their very first <code>git add .</code>, and never paste a key into any file.</div>
+        </div>
+
+        <div class="instructor-note">
+          <div class="in-badge">&#127908; How to Teach Act II Live</div>
+          <ul>
+            <li><b>Show why zero-SDK matters:</b> Using Python's built-in <code>urllib.request</code> is ~45 lines of code, needs zero <code>pip install</code>, never breaks across Python 3.10–3.13 virtualenvs, and lets students see the exact JSON travelling over HTTP!</li>
+            <li><b>Gemini 3 detail worth mentioning:</b> Gemini 3 attaches an opaque <code>thoughtSignature</code> to <code>functionCall</code> parts. Preserving and echoing it back on the assistant turn takes 2 lines and avoids multi-turn 400 errors.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT III -->
+    <section class="act" id="act3">
+      <div class="actlabel">Act III · 35–60 min</div>
+      <h2 class="acttitle">Deriving <code>loop.py</code> &amp; Its Three Safety Rails</h2>
+      <p class="actq">A naive 6-line <code>while True</code> loop works on happy paths — and fails catastrophically in real life. Here are the three rails that make it an engineering artifact.</p>
+
+      <div class="step">
+        <div class="stepnum">Concept 03</div>
+        <h3>Thought &#8594; Action &#8594; Observation (plus 3 guards)</h3>
+        <div class="diagram-card">
+          
+<svg viewBox="0 0 820 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Day 1 Agent Loop Flowchart">
+  <defs>
+    <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B1A17"/>
+    </marker>
+  </defs>
+  <rect x="18" y="96" width="125" height="62" rx="10" fill="#F5F2E9" stroke="#1B1A17" stroke-width="1.6"/>
+  <text x="80" y="123" text-anchor="middle" font-size="12.5" font-weight="700">User Task</text>
+  <text x="80" y="142" text-anchor="middle" font-family="monospace" font-size="11" fill="#6E6A60">messages=[user]</text>
+
+  <rect x="182" y="88" width="155" height="78" rx="10" fill="#FDF3EA" stroke="#B85D19" stroke-width="2"/>
+  <text x="260" y="116" text-anchor="middle" font-size="12.5" font-weight="700" fill="#B85D19">1. Thought</text>
+  <text x="260" y="135" text-anchor="middle" font-family="monospace" font-size="11.5">chat(messages, tools)</text>
+  <text x="260" y="153" text-anchor="middle" font-size="10.5" fill="#6E6A60">append assistant turn</text>
+
+  <polygon points="435,80 505,127 435,174 365,127" fill="#FFFEFB" stroke="#1B1A17" stroke-width="1.8"/>
+  <text x="435" y="124" text-anchor="middle" font-size="11.5" font-weight="700">tool_calls?</text>
+  <text x="435" y="140" text-anchor="middle" font-size="10" fill="#6E6A60">empty or present</text>
+
+  <rect x="370" y="204" width="130" height="44" rx="9" fill="#EFF7F1" stroke="#2E6F40" stroke-width="1.8"/>
+  <text x="435" y="231" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2E6F40">Return Answer</text>
+
+  <rect x="548" y="88" width="118" height="78" rx="10" fill="#FDF2F0" stroke="#A63A2B" stroke-width="1.8"/>
+  <text x="607" y="115" text-anchor="middle" font-size="11.5" font-weight="700" fill="#A63A2B">Stuck Check</text>
+  <text x="607" y="133" text-anchor="middle" font-size="10.5" fill="#6E6A60">Same call 2x?</text>
+  <text x="607" y="150" text-anchor="middle" font-size="10.5" fill="#A63A2B">Stop: "stuck"</text>
+
+  <rect x="694" y="88" width="112" height="78" rx="10" fill="#EEF7F5" stroke="#1B6B63" stroke-width="2"/>
+  <text x="750" y="114" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1B6B63">2. Action &amp;</text>
+  <text x="750" y="130" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1B6B63">3. Observation</text>
+  <text x="750" y="149" text-anchor="middle" font-size="10" fill="#6E6A60">try / except -&gt; msg</text>
+
+  <line x1="143" y1="127" x2="180" y2="127" stroke="#1B1A17" stroke-width="1.7" marker-end="url(#a2)"/>
+  <line x1="337" y1="127" x2="363" y2="127" stroke="#1B1A17" stroke-width="1.7" marker-end="url(#a2)"/>
+  <line x1="435" y1="174" x2="435" y2="202" stroke="#2E6F40" stroke-width="1.8" marker-end="url(#a2)"/>
+  <text x="415" y="193" font-size="10.5" font-weight="700" fill="#2E6F40">No</text>
+  <line x1="505" y1="127" x2="546" y2="127" stroke="#1B1A17" stroke-width="1.7" marker-end="url(#a2)"/>
+  <text x="524" y="119" text-anchor="middle" font-size="10.5" font-weight="700">Yes</text>
+  <line x1="666" y1="127" x2="692" y2="127" stroke="#1B1A17" stroke-width="1.7" marker-end="url(#a2)"/>
+  <path d="M 750 88 L 750 34 L 260 34 L 260 86" fill="none" stroke="#1B6B63" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#a2)"/>
+  <text x="505" y="25" text-anchor="middle" font-size="11" font-weight="600" fill="#1B6B63">Append tool observation (or Error string) &amp; repeat up to max_turns</text>
+</svg>
+
+          <div class="diagram-cap">Figure 1.2 — Every turn prints Thought, Action, Observation. Notice the three guards: no-crash error capture, duplicate-call stuck stop, and max_turns cap.</div>
+        </div>
+
+        <ol>
+          <li><b>Errors become observations, never crashes:</b> When the model asks for <code>read_file("wrong_name.py")</code>, Python raises <code>FileNotFoundError</code>. If your loop crashes, the run dies. If you catch the exception and send <code>"Error: FileNotFoundError: ..."</code> back as the tool result, the model says <i>"Aha, wrong filename!"</i> and self-corrects on the next turn.</li>
+          <li><b>Duplicate-call stuck detector:</b> Small models occasionally get stubborn and call <code>read_file({"path": "missing.txt"})</code> twice in a row with identical arguments. Comparing this turn's normalized call signature against the previous turn stops infinite token burn immediately and reports that the model is <b>stuck</b>.</li>
+          <li><b>Hard <code>max_turns=10</code> ceiling:</b> Even when calls vary slightly, a runaway agent must have a circuit breaker.</li>
+        </ol>
+
+        <!-- Interactive Loop Simulator -->
+        <div class="sim-box">
+          <div class="sim-top">
+            <span class="sim-title">&#9654; Interactive Loop Simulator · Watch messages[] Grow</span>
+            <div class="sim-controls">
+              <select id="sim-mode" onchange="simReset()">
+                <option value="normal">Scenario 1: Tool Call &#8594; Answer</option>
+                <option value="error">Scenario 2: Tool Raises Error &#8594; Self-Correction</option>
+                <option value="stuck">Scenario 3: Same Call Twice &#8594; Stuck Guard</option>
+              </select>
+              <button onclick="simNext()">Next Step &#8594;</button>
+              <button onclick="simReset()">Reset</button>
+            </div>
+          </div>
+          <div class="sim-body">
+            <div class="sim-col">
+              <div class="sim-col-label">messages[] in Python memory (<span id="sim-step-lbl">Step 1</span>)</div>
+              <div id="sim-msgs"></div>
+            </div>
+            <div class="sim-col">
+              <div class="sim-col-label">Terminal Output (Thought / Action / Observation)</div>
+              <div class="sim-term" id="sim-term"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="instructor-note">
+          <div class="in-badge">&#127908; Live Demo Idea for Your Room</div>
+          <ul>
+            <li>Click through all 3 scenarios in the simulator above on the projector before students touch Antigravity!</li>
+            <li>Ask participants: <i>"In Scenario 2, why didn't Python exit with a traceback when <code>config.yml</code> didn't exist?"</i> Because to an agent, an exception is just another observation string!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHECKPOINT -->
+    <section class="check">
+      <div class="ckhead">
+        <h3>Day 1 Quick Check</h3>
+        <span class="cknote">Score: <b id="score">0</b> / 2 · Click an option to test your intuition</span>
+      </div>
+      <div class="item" id="d1q1">
+        <p class="q">1. During Turn 1, <code>read_file("app.py")</code> raises <code>FileNotFoundError</code>. What must <code>loop.py</code> do?</p>
+        <div class="opts">
+          <button class="opt" data-ok="0" onclick="pick(this,'d1q1')"><span class="optltr">A</span>Let the exception propagate so the developer fixes the prompt</button>
+          <button class="opt" data-ok="1" onclick="pick(this,'d1q1')"><span class="optltr">B</span>Catch the exception, format it as an error string, append it as the tool observation, and continue the loop</button>
+          <button class="opt" data-ok="0" onclick="pick(this,'d1q1')"><span class="optltr">C</span>Silently retry <code>read_file("app.py")</code> three times</button>
+        </div>
+        <div class="why" hidden><b>Exactly:</b> A failing tool is information for the model, not a crash for the user. Sending <code>Error: FileNotFoundError...</code> back lets the model inspect another path on Turn 2.</div>
+      </div>
+      <div class="item" id="d1q2">
+        <p class="q">2. Why do our unit tests in <code>tests/test_loop.py</code> use a fake provider instead of calling Gemini over the network?</p>
+        <div class="opts">
+          <button class="opt" data-ok="1" onclick="pick(this,'d1q2')"><span class="optltr">A</span>So we can deterministically force exact edge cases (turn cap, duplicate stuck calls, tool errors) in milliseconds with zero API key or cost</button>
+          <button class="opt" data-ok="0" onclick="pick(this,'d1q2')"><span class="optltr">B</span>Because Gemini does not support tool calling over REST</button>
+          <button class="opt" data-ok="0" onclick="pick(this,'d1q2')"><span class="optltr">C</span>Because Python <code>unittest</code> blocks HTTP requests</button>
+        </div>
+        <div class="why" hidden><b>Right:</b> Trying to coax a live LLM into repeating the exact same tool call twice on cue during CI is slow and flaky. A 6-line fake provider pops scripted replies from a list and runs in 0.01 seconds!</div>
+      </div>
+    </section>
+
+    <!-- ACT IV -->
+    <section class="act" id="act4">
+      <div class="actlabel">Act IV · 60–90 min · Build Along</div>
+      <h2 class="acttitle">Build Day 1 Together in Antigravity</h2>
+      <p class="actq">Follow these four steps as a group so every student leaves with green tests and tag <code>day-1</code> pushed.</p>
+
+      <div class="instructor-note">
+        <div class="in-badge">&#127891; Step-by-Step Build-With-Me Facilitation Script</div>
+        <ul>
+          <li><b>Minute 60–65 (Repo setup):</b> Have every participant create an empty GitHub repo named <code>rosetta</code>, clone it locally, and open that folder as their workspace in <b>Antigravity</b>.</li>
+          <li><b>Minute 65–75 (Prompt &amp; inspect):</b> Have them click <b>Copy Prompt</b> below and paste it into Antigravity. Tell them: <i>"Do NOT blind-commit! Open <code>loop.py</code> and point to the exact line that catches tool errors and the exact line that checks duplicate calls."</i></li>
+          <li><b>Minute 75–82 (Verify constraints):</b> Have everyone run <code>wc -l rosetta/*.py tests/test_loop.py</code> (must be &lt; 200 lines!) and run the test suite. Then export <code>GEMINI_API_KEY</code> in their terminal and run one real live prompt: <code>python3 -c 'from rosetta import run; print(run("Read README.md and summarize it in 10 words"))'</code>.</li>
+          <li><b>Minute 82–90 (Tag &amp; push):</b> Run a quick <code>git status</code> check (ensure <code>.env</code> is NOT staged!), then run the End-of-Day tag &amp; push command below. Ask everyone to paste their repo URL into the workshop chat for your evening <code>day-1</code> check!</li>
+        </ul>
+      </div>
+    </section>
+
+    
+    <section class="vault-section" id="build-vault">
+      <div class="vault-tabs">
+        <div class="vault-tab-group">
+          <button class="vtab on" data-tab="prompt" onclick="openVaultTab('prompt')">Show Prompt <span class="lock-pill open">Ready</span></button>
+          <button class="vtab" data-tab="solution" onclick="openVaultTab('solution')">Show Solution <span class="lock-pill locked">Locked</span></button>
+        </div>
+        <span style="font-size:12px;color:var(--mut);font-family:var(--mono);">Antigravity Build &amp; Reference</span>
+      </div>
+      <div class="vault-pane on" id="pane-prompt">
+        
+        <p style="font-size:14.5px;color:var(--mut);">Paste this prompt directly into <b>Antigravity</b>. Read every file it generates, run the tests yourself, and ask Antigravity follow-up questions until you can explain every line.</p>
+        <div class="codeblock">
+          <div class="codelabel"><span>Day 1 Prompt · Paste into Antigravity</span><button class="copybtn" onclick="copyBlock(this, 'prompt-day1')">Copy Prompt</button></div>
+          <pre id="prompt-day1">You are helping me build Rosetta, a small coding-agent harness in Python, one layer a day. Today is Day 1: the loop.
+
+Create this layout:
+rosetta/__init__.py
+rosetta/provider.py
+rosetta/loop.py
+rosetta/tools.py   (only one tool today: read_file)
+tests/test_loop.py
+README.md
+.gitignore         (must include .env)
+
+provider.py: one function chat(messages, tools) that calls the Gemini model gemini-3.1-flash-lite and returns the text plus any tool calls in one plain format. Read the key from the environment variable GEMINI_API_KEY. Never write the key into any file.
+
+loop.py: run(task, max_turns=10).
+- While true: call the model.
+- No tool calls: return the answer.
+- Otherwise run each tool and append its result to the messages.
+- Stop at max_turns.
+- A tool that raises never crashes the loop. Its error goes back to the model as the result.
+- If the model makes the same call twice in a row, stop and say it is stuck.
+- Print each turn as thought, action, observation.
+
+tests/test_loop.py: use a fake provider with no network. Test a plain answer, a tool call then an answer, the turn cap, a tool error sent back as the result, and the same call twice.
+
+README.md: how to run it, plus a &quot;Day 1&quot; section saying what works.
+
+Keep it under 200 lines in total. Run the tests and show me they pass.</pre>
+        </div>
+        
+            <h4 style="margin-top:22px;font-size:14.5px;">End-of-Day Commit, Tag &amp; Push</h4>
+            <p style="font-size:13.5px;color:var(--mut);margin-top:4px;">Run this only after all unit tests pass and you've verified no API key is in any file:</p>
+            <div class="codeblock">
+              <div class="codelabel"><span>Terminal · End of Day 1</span><button class="copybtn" onclick="copyBlock(this, 'eod-day1')">Copy Command</button></div>
+              <pre id="eod-day1">git add . &amp;&amp; git commit -m &quot;Day 1: the loop&quot; &amp;&amp; git tag day-1 &amp;&amp; git push origin main --tags</pre>
+            </div>
+            
+        
+      </div>
+      
+            <div class="vault-pane" id="pane-solution">
+              <div class="locked-card">
+                <div class="locked-icon">&#128274;</div>
+                <h3>Day 1 Reference Solution is Locked</h3>
+                <p>Build your own harness first by pasting today's prompt into Antigravity, running your tests, and pushing tag <code>day-1</code>. The instructor unlocks reference solutions after evening tag verification.</p>
+              </div>
+            </div>
+            
+    </section>
+    
+
+    <div class="pace" id="pace">
+      <div class="pacehead"><span id="paceclock">0:00</span><button id="pacebtn" onclick="paceToggle()">Start class</button></div>
+      <div class="pacelist">
+        <div class="pacerow" data-start="0" data-end="15"><span>Act I · Consultant Booth</span><span>0–15m</span></div>
+        <div class="pacerow" data-start="15" data-end="35"><span>Act II · provider.py</span><span>15–35m</span></div>
+        <div class="pacerow" data-start="35" data-end="60"><span>Act III · loop.py &amp; Guards</span><span>35–60m</span></div>
+        <div class="pacerow" data-start="60" data-end="90"><span>Act IV · Build &amp; Tag day-1</span><span>60–90m</span></div>
+      </div>
+    </div>
+    
+</main>
+<footer>
+  <span>Rosetta · Build Your Own Coding-Agent Harness in 3 Days</span>
+  <span>Modelled on Odysseus · Powered by Antigravity &amp; Gemini 3.1 Flash-Lite</span>
+</footer>
+<script>
+function toggleTeach(btn) {
+  document.body.classList.toggle('hide-teach');
+  var hidden = document.body.classList.contains('hide-teach');
+  btn.classList.toggle('active', !hidden);
+  btn.textContent = hidden ? 'Show Teaching Notes' : 'Hide Teaching Notes';
+}
+
+function copyBlock(btn, id) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  navigator.clipboard.writeText(el.innerText).then(function() {
+    var old = btn.textContent;
+    btn.textContent = 'Copied!';
+    setTimeout(function(){ btn.textContent = old; }, 1600);
+  });
+}
+
+function openVaultTab(which) {
+  var tabs = document.querySelectorAll('.vtab');
+  var panes = document.querySelectorAll('.vault-pane');
+  tabs.forEach(function(t){ t.classList.toggle('on', t.dataset.tab === which); });
+  panes.forEach(function(p){ p.classList.toggle('on', p.id === 'pane-' + which); });
+  var box = document.getElementById('build-vault');
+  if (box) box.scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+
+function openFileTab(group, idx) {
+  document.querySelectorAll('.ftab[data-group="'+group+'"]').forEach(function(b, i){
+    b.classList.toggle('on', i === idx);
+  });
+  document.querySelectorAll('.file-pane[data-group="'+group+'"]').forEach(function(p, i){
+    p.classList.toggle('on', i === idx);
+  });
+}
+
+var scoreCorrect = 0;
+function pick(btn, uid) {
+  var box = document.getElementById(uid);
+  if (!box || box.dataset.done) return;
+  box.dataset.done = '1';
+  box.querySelectorAll('.opt').forEach(function(o){
+    o.disabled = true;
+    if (o.dataset.ok === '1') o.classList.add('good');
+    else if (o === btn) o.classList.add('bad');
+    else o.classList.add('dim');
+  });
+  if (btn.dataset.ok === '1') {
+    scoreCorrect++;
+    var sc = document.getElementById('score');
+    if (sc) sc.textContent = scoreCorrect;
+  }
+  var why = box.querySelector('.why');
+  if (why) why.hidden = false;
+}
+
+var paceT0 = null, paceTick = null;
+function paceToggle() {
+  var pace = document.getElementById('pace');
+  if (!pace) return;
+  var btn = document.getElementById('pacebtn');
+  var rows = pace.querySelectorAll('.pacerow');
+  if (paceT0) {
+    paceT0 = null; clearInterval(paceTick); pace.classList.remove('running');
+    btn.textContent = 'Start class'; document.getElementById('paceclock').textContent = '0:00';
+    rows.forEach(function(r){ r.classList.remove('now'); });
+    return;
+  }
+  paceT0 = Date.now(); pace.classList.add('running'); btn.textContent = 'Reset';
+  function upd() {
+    var s = Math.floor((Date.now() - paceT0) / 1000);
+    var m = Math.floor(s / 60);
+    document.getElementById('paceclock').textContent = m + ':' + String(s % 60).padStart(2, '0');
+    rows.forEach(function(r){
+      var a = +r.dataset.start, b = +r.dataset.end;
+      r.classList.toggle('now', m >= a && m < b);
+    });
+  }
+  paceTick = setInterval(upd, 1000); upd();
+}
+
+
+var SIM_SCENARIOS = {
+  normal: {
+    steps: [
+      { msgs: [{r:'user', t:'Read note.txt and tell me the secret code.'}], term: '> run("Read note.txt and tell me the secret code.")' },
+      { msgs: [{r:'user', t:'Read note.txt...'}, {r:'assistant', t:'Thought: Let me read note.txt\ncall: read_file(path="note.txt")'}],
+        term: 'Thought: Let me read note.txt\nAction: read_file({"path": "note.txt"})' },
+      { msgs: [{r:'user', t:'Read note.txt...'}, {r:'assistant', t:'call: read_file("note.txt")'}, {r:'tool', t:'tool(read_file) -> "CODE-7749"'}],
+        term: 'Thought: Let me read note.txt\nAction: read_file({"path": "note.txt"})\nObservation: CODE-7749' },
+      { msgs: [{r:'user', t:'Read note.txt...'}, {r:'assistant', t:'call: read_file("note.txt")'}, {r:'tool', t:'"CODE-7749"'}, {r:'assistant', t:'The secret code is CODE-7749. (tool_calls=[])'}],
+        term: 'Thought: The secret code is CODE-7749.\n\nReturned final answer: "The secret code is CODE-7749."' }
+    ]
+  },
+  error: {
+    steps: [
+      { msgs: [{r:'user', t:'Read config.yml (file is actually config.yaml)'}], term: '> run("Read config.yml")' },
+      { msgs: [{r:'user', t:'Read config.yml'}, {r:'assistant', t:'call: read_file(path="config.yml")'}, {r:'tool', t:'Error: FileNotFoundError: config.yml'}],
+        term: 'Thought: Checking config.yml\nAction: read_file({"path": "config.yml"})\nObservation: Error: FileNotFoundError: config.yml\n(Loop did NOT crash — error became data!)' },
+      { msgs: [{r:'user', t:'Read config.yml'}, {r:'tool', t:'Error: FileNotFoundError'}, {r:'assistant', t:'call: read_file(path="config.yaml")'}, {r:'tool', t:'port: 8080'}],
+        term: 'Thought: Let me try config.yaml instead\nAction: read_file({"path": "config.yaml"})\nObservation: port: 8080' },
+      { msgs: [{r:'user', t:'...'}, {r:'tool', t:'port: 8080'}, {r:'assistant', t:'Server runs on port 8080.'}],
+        term: 'Thought: Server runs on port 8080.\n\nReturned: "Server runs on port 8080."' }
+    ]
+  },
+  stuck: {
+    steps: [
+      { msgs: [{r:'user', t:'Read missing.txt'}], term: '> run("Read missing.txt")' },
+      { msgs: [{r:'user', t:'Read missing.txt'}, {r:'assistant', t:'Turn 1: read_file("missing.txt")'}, {r:'tool', t:'Error: FileNotFoundError'}],
+        term: 'Thought: Reading missing.txt\nAction: read_file({"path": "missing.txt"})\nObservation: Error: FileNotFoundError' },
+      { msgs: [{r:'user', t:'Read missing.txt'}, {r:'tool', t:'Error: FileNotFoundError'}, {r:'assistant', t:'Turn 2: read_file("missing.txt")  <-- DUPLICATE!'}],
+        term: 'Thought: Let me read missing.txt again\nObservation: stuck repeating identical tool call\n\nStopped: agent is stuck repeating the same tool call.' }
+    ]
+  }
+};
+var simIdx = 0;
+function renderSim() {
+  var key = document.getElementById('sim-mode').value;
+  var steps = SIM_SCENARIOS[key].steps;
+  if (simIdx >= steps.length) simIdx = steps.length - 1;
+  var cur = steps[simIdx];
+  document.getElementById('sim-step-lbl').textContent = 'Step ' + (simIdx + 1) + ' / ' + steps.length;
+  document.getElementById('sim-msgs').innerHTML = cur.msgs.map(function(m){
+    return '<div class="msg-pill ' + m.r + '"><b>' + m.r + ':</b> ' + m.t.replace(/</g,'&lt;') + '</div>';
+  }).join('');
+  document.getElementById('sim-term').textContent = cur.term;
+}
+function simNext() {
+  var key = document.getElementById('sim-mode').value;
+  var steps = SIM_SCENARIOS[key].steps;
+  simIdx = (simIdx + 1) % steps.length;
+  renderSim();
+}
+function simReset() { simIdx = 0; renderSim(); }
+window.addEventListener('DOMContentLoaded', function(){ if(document.getElementById('sim-mode')) renderSim(); });
+</script>
+</body>
+</html>
