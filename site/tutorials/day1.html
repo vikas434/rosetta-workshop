@@ -223,7 +223,7 @@ h1.page-title {
 .step p { margin-top: 12px; font-size: 16px; max-width: 72ch; color: var(--ink); }
 .step ul, .step ol { margin: 12px 0 0 22px; max-width: 70ch; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; }
 
-/* Visual Diagram Frame */
+/* Visual Diagram Frame & Generated Editorial Figures */
 .diagram-card {
   margin: 26px 0; border: 1px solid var(--line); border-radius: 12px;
   background: var(--paper); padding: 20px; overflow-x: auto;
@@ -232,6 +232,65 @@ h1.page-title {
 .diagram-cap {
   margin-top: 12px; font-size: 13px; color: var(--mut);
   text-align: center; font-weight: 500;
+}
+.editorial-fig {
+  margin: 26px 0; border: 1px solid var(--line); border-radius: 14px;
+  background: var(--paper); overflow: hidden;
+  box-shadow: 0 4px 18px rgba(27,26,23,0.04);
+}
+.editorial-fig img {
+  width: 100%; height: auto; display: block;
+}
+.editorial-fig figcaption {
+  padding: 12px 18px; border-top: 1px solid var(--line); background: var(--soft);
+  font-size: 13px; color: var(--mut); line-height: 1.55;
+}
+.editorial-fig figcaption b { color: var(--ink); }
+
+/* Solution Walkthrough Explanation Cards */
+.explain-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px; margin: 18px 0 24px;
+}
+.explain-card {
+  border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px;
+  background: var(--bg);
+}
+.explain-card h4 {
+  font-family: var(--mono); font-size: 13.5px; color: var(--ink);
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+}
+.explain-card h4 span {
+  font-size: 11px; color: var(--accent); background: var(--accent-soft);
+  padding: 2px 7px; border-radius: 6px;
+}
+.explain-card p { font-size: 13.5px; color: var(--mut); margin-top: 8px; line-height: 1.58; }
+.explain-card ul { margin: 8px 0 0 16px; font-size: 13px; color: var(--ink); display: flex; flex-direction: column; gap: 5px; }
+
+/* Day 2 Live Gate & Compaction Simulators */
+.gate-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.gate-btn {
+  padding: 7px 11px; border-radius: 7px; border: 1px solid var(--line);
+  background: var(--bg); font: 500 12px var(--mono); cursor: pointer; color: var(--ink);
+  transition: 0.12s;
+}
+.gate-btn:hover { border-color: var(--ink); background: var(--soft); }
+.gate-verdict {
+  margin-top: 14px; padding: 13px 15px; border-radius: 9px;
+  font: 13px/1.6 var(--mono); border: 1px solid var(--line); background: var(--soft);
+}
+.gate-verdict.allow { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+.gate-verdict.deny { background: var(--no-bg); border-color: var(--no); color: var(--no); }
+.gate-verdict.ask { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.meter-track {
+  height: 18px; border-radius: 9px; background: var(--soft-2); overflow: hidden;
+  position: relative; margin: 12px 0; border: 1px solid var(--line);
+}
+.meter-fill { height: 100%; background: var(--teal); transition: width 0.25s, background 0.25s; }
+.meter-fill.warn { background: var(--accent); }
+.meter-fill.hot { background: var(--no); }
+.meter-mark {
+  position: absolute; left: 60%; top: 0; bottom: 0; width: 2px; background: var(--ink);
 }
 
 /* Callouts & Instructor Teaching Notes */
@@ -448,7 +507,7 @@ footer {
 <div class="railwrap">
   <div class="rail">
     <span class="raillabel">3-Day Build</span>
-    <a class="lay on" href="day1.html"><span class="laynum">1</span>The Loop <span class="lock-pill open">Open</span></a><a class="lay " href="day2.html"><span class="laynum">2</span>Tools, Safety & Context <span class="lock-pill locked">Locked</span></a><a class="lay " href="day3.html"><span class="laynum">3</span>Durability & Subagents <span class="lock-pill locked">Locked</span></a><a class="lay " href="capstone.html"><span class="laynum">C</span>Spring Java Capstone <span class="lock-pill locked">Locked</span></a>
+    <a class="lay on" href="day1.html"><span class="laynum">1</span>The Loop <span class="lock-pill open">Open</span></a><a class="lay " href="day2.html"><span class="laynum">2</span>Tools, Safety & Context <span class="lock-pill open">Open</span></a><a class="lay " href="day3.html"><span class="laynum">3</span>Durability & Subagents <span class="lock-pill locked">Locked</span></a><a class="lay " href="capstone.html"><span class="laynum">C</span>Spring Java Capstone <span class="lock-pill locked">Locked</span></a>
   </div>
 </div>
 <main>
@@ -458,8 +517,8 @@ footer {
         <a href="#act1"><b>I</b> Consultant in the Booth</a>
         <a href="#act2"><b>II</b> The Doorway (provider.py)</a>
         <a href="#act3"><b>III</b> The Loop &amp; Guards (loop.py)</a>
-        <a href="#act4"><b>IV</b> Fake-Provider Testing</a>
-        <a href="#build-vault"><b>&#9889;</b> Prompt &amp; Solution</a>
+        <a href="#act4"><b>IV</b> Build &amp; Test Offline</a>
+        <a href="#build-vault"><b>&#9889;</b> Answer & Prompt</a>
       </div>
     </nav>
 
@@ -470,20 +529,22 @@ footer {
       <div class="meta-strip">
         <span>Files: <code>provider.py · tools.py · loop.py · test_loop.py</code></span>
         <span>·</span>
-        <span>Tag tonight: <code>day-1</code></span>
+        <span>Tag: <code>day-1</code></span>
+        <span>·</span>
+        <span>Answer: <span class="lock-pill open">Revealed</span></span>
       </div>
     </div>
 
     <div class="action-strip">
-      <div class="action-strip-info"><b>Ready to build along?</b> Jump straight to today's Antigravity prompt or check the reference vault.</div>
+      <div class="action-strip-info"><b>Day 1 Reference Solution is now unlocked!</b> Inspect the annotated answer & code below, then move on to Day 2.</div>
       <div class="action-btns">
-        <button class="btn accent" onclick="openVaultTab('prompt')">Show Day 1 Prompt</button>
-        <button class="btn" onclick="openVaultTab('solution')">Show Solution <span class="lock-pill locked">Locked</span></button>
+        <button class="btn accent" onclick="openVaultTab('solution')">Show Day 1 Answer &amp; Code <span class="lock-pill open">Revealed</span></button>
+        <button class="btn" onclick="openVaultTab('prompt')">Show Day 1 Prompt</button>
       </div>
     </div>
 
     <section class="plan">
-      <div class="planhead"><h2>How Today's 90-Minute Workshop Flows</h2><span class="plantotal">90 Minutes</span></div>
+      <div class="planhead"><h2>How Day 1's 90-Minute Workshop Flows</h2><span class="plantotal">90 Minutes</span></div>
       <div class="planrow">
         <div class="planact">Act I</div>
         <div>
@@ -530,57 +591,13 @@ footer {
         <p>A language model like <code>gemini-3.1-flash-lite</code> is a pure mathematical function: <b>messages in, one reply out, then silence</b>. It has no hands to open <code>README.md</code>, no terminal to run tests, and zero memory of what you asked five seconds ago unless you send the entire transcript back again.</p>
         <div class="cal cal-metaphor">
           <div class="calhead">Mental Model</div>
-          <div class="calbody">Imagine a brilliant engineer locked inside a soundproof glass booth with a notepad slot. When you slide in a problem, they slide back a note saying: <i>"Please open <code>config.py</code> and tell me what line 12 says."</i> Nothing happens until <b>you</b> walk over, read <code>config.py</code>, write the contents onto the notepad, and slide the whole notepad back into the booth. <b>You are the harness.</b></div>
+          <div class="calbody">Imagine a brilliant engineer locked inside a soundproof glass booth with a notepad slot. When you slide in a problem, they slide back a note saying: <i>"Please open <code>app.py</code> and tell me what line 12 says."</i> Nothing happens until <b>you</b> walk over, read <code>app.py</code>, write the contents onto the notepad, and slide the whole notepad back into the booth. <b>You are the harness.</b></div>
         </div>
 
-        <div class="diagram-card">
-          
-<svg viewBox="0 0 820 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Consultant in the booth metaphor">
-  <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B1A17"/>
-    </marker>
-  </defs>
-  <rect x="14" y="20" width="235" height="225" rx="14" fill="#FDF3EA" stroke="#B85D19" stroke-width="2"/>
-  <text x="131" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#B85D19" letter-spacing="1.5">SOUNDPROOF BOOTH (LLM)</text>
-  <rect x="42" y="66" width="180" height="86" rx="10" fill="#FFFEFB" stroke="#E6E1D5"/>
-  <text x="132" y="96" text-anchor="middle" font-size="15" font-weight="600" fill="#1B1A17">gemini-3.1-flash-lite</text>
-  <text x="132" y="118" text-anchor="middle" font-size="12" fill="#6E6A60">Stateless text function</text>
-  <text x="132" y="137" text-anchor="middle" font-size="11.5" fill="#A63A2B">No hands · No disk · No memory</text>
-  <text x="132" y="182" text-anchor="middle" font-size="12" fill="#6E6A60">Can only emit:</text>
-  <text x="132" y="203" text-anchor="middle" font-family="monospace" font-size="11.5" fill="#1B1A17">{"text", "tool_calls"}</text>
-
-  <rect x="315" y="20" width="245" height="225" rx="14" fill="#EEF7F5" stroke="#1B6B63" stroke-width="2"/>
-  <text x="437" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#1B6B63" letter-spacing="1.5">ROSETTA HARNESS (PYTHON)</text>
-  <rect x="338" y="66" width="200" height="46" rx="8" fill="#FFFEFB" stroke="#E6E1D5"/>
-  <text x="438" y="88" text-anchor="middle" font-family="monospace" font-size="12.5" font-weight="600" fill="#1B1A17">provider.chat()</text>
-  <text x="438" y="104" text-anchor="middle" font-size="11" fill="#6E6A60">Wire translator + API key</text>
-
-  <rect x="338" y="124" width="200" height="52" rx="8" fill="#FFFEFB" stroke="#E6E1D5"/>
-  <text x="438" y="147" text-anchor="middle" font-family="monospace" font-size="12.5" font-weight="600" fill="#1B1A17">loop.run() + messages[]</text>
-  <text x="438" y="165" text-anchor="middle" font-size="11" fill="#6E6A60">while True · stuck guard · cap</text>
-
-  <rect x="338" y="186" width="200" height="42" rx="8" fill="#FFFEFB" stroke="#E6E1D5"/>
-  <text x="438" y="211" text-anchor="middle" font-family="monospace" font-size="12.5" font-weight="600" fill="#1B1A17">tools.read_file(path)</text>
-
-  <rect x="620" y="55" width="184" height="155" rx="14" fill="#F5F2E9" stroke="#1B1A17" stroke-width="1.6"/>
-  <text x="712" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#6E6A60" letter-spacing="1.5">REAL WORLD</text>
-  <text x="712" y="116" text-anchor="middle" font-family="monospace" font-size="13" fill="#1B1A17">Files &amp; Codebase</text>
-  <text x="712" y="142" text-anchor="middle" font-family="monospace" font-size="12" fill="#6E6A60">Shell &amp; Tests</text>
-  <text x="712" y="168" text-anchor="middle" font-family="monospace" font-size="12" fill="#6E6A60">Errors &amp; Exit Codes</text>
-
-  <line x1="315" y1="95" x2="252" y2="95" stroke="#1B1A17" stroke-width="1.8" marker-end="url(#arr)"/>
-  <text x="283" y="87" text-anchor="middle" font-size="10.5" fill="#1B1A17">messages</text>
-  <line x1="250" y1="155" x2="313" y2="155" stroke="#1B1A17" stroke-width="1.8" marker-end="url(#arr)"/>
-  <text x="282" y="172" text-anchor="middle" font-size="10.5" fill="#B85D19">tool_call</text>
-
-  <line x1="560" y1="196" x2="618" y2="165" stroke="#1B1A17" stroke-width="1.8" marker-end="url(#arr)"/>
-  <line x1="618" y1="125" x2="562" y2="148" stroke="#1B1A17" stroke-width="1.8" marker-end="url(#arr)"/>
-  <text x="592" y="118" text-anchor="middle" font-size="10.5" fill="#1B6B63">observation</text>
-</svg>
-
-          <div class="diagram-cap">Figure 1.1 — The model only proposes tool calls as JSON data. Your Python harness executes them and appends the result to messages[].</div>
-        </div>
+        <figure class="editorial-fig">
+          <img src="figures/day1-consultant-booth.jpg" alt="The Consultant in the Soundproof Booth diagram">
+          <figcaption><b>Figure 1.1 — The Consultant in the Booth:</b> The LLM only proposes tool calls as JSON data. Your Python harness executes them on the real computer and appends the observation back into <code>messages[]</code>.</figcaption>
+        </figure>
 
         <div class="instructor-note">
           <div class="in-badge">&#127908; How to Teach Act I Live (Instructor Playbook)</div>
@@ -608,6 +625,11 @@ footer {
           <li><b>API Key safety:</b> read strictly from <code>os.environ["GEMINI_API_KEY"]</code> and pass via the <code>x-goog-api-key</code> HTTP header — never hardcoded, never committed, and <code>.env</code> goes straight into <code>.gitignore</code> on line 1.</li>
         </ul>
 
+        <figure class="editorial-fig">
+          <img src="figures/day1-provider-doorway.jpg" alt="provider.py Narrow Doorway diagram translating neutral Rosetta messages to Gemini REST wire format">
+          <figcaption><b>Figure 1.2 — The Narrow Doorway (<code>provider.py</code>):</b> Only one file translates between Rosetta's neutral message dicts and Gemini's REST JSON (including <code>thoughtSignature</code> round-tripping and header-only API key auth).</figcaption>
+        </figure>
+
         <div class="cal cal-trap">
           <div class="calhead">Common Student Trap · Evening Secret Scan</div>
           <div class="calbody">Students often paste a real <code>AIza...</code> key into a quick scratch file, delete it later, and forget that <b>Git remembers every commit forever</b>! Remind everyone: export <code>GEMINI_API_KEY</code> in their shell terminal, put <code>.env</code> in <code>.gitignore</code> <i>before</i> their very first <code>git add .</code>, and never paste a key into any file.</div>
@@ -616,7 +638,7 @@ footer {
         <div class="instructor-note">
           <div class="in-badge">&#127908; How to Teach Act II Live</div>
           <ul>
-            <li><b>Show why zero-SDK matters:</b> Using Python's built-in <code>urllib.request</code> is ~45 lines of code, needs zero <code>pip install</code>, never breaks across Python 3.10–3.13 virtualenvs, and lets students see the exact JSON travelling over HTTP!</li>
+            <li><b>Show why zero-SDK matters:</b> Using Python's built-in <code>urllib.request</code> is ~50 lines of code, needs zero <code>pip install</code>, never breaks across Python 3.10–3.13 virtualenvs, and lets students see the exact JSON travelling over HTTP!</li>
             <li><b>Gemini 3 detail worth mentioning:</b> Gemini 3 attaches an opaque <code>thoughtSignature</code> to <code>functionCall</code> parts. Preserving and echoing it back on the assistant turn takes 2 lines and avoids multi-turn 400 errors.</li>
           </ul>
         </div>
@@ -632,53 +654,10 @@ footer {
       <div class="step">
         <div class="stepnum">Concept 03</div>
         <h3>Thought &#8594; Action &#8594; Observation (plus 3 guards)</h3>
-        <div class="diagram-card">
-          
-<svg viewBox="0 0 820 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Day 1 Agent Loop Flowchart">
-  <defs>
-    <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B1A17"/>
-    </marker>
-  </defs>
-  <rect x="18" y="96" width="125" height="62" rx="10" fill="#F5F2E9" stroke="#1B1A17" stroke-width="1.6"/>
-  <text x="80" y="123" text-anchor="middle" font-size="12.5" font-weight="700">User Task</text>
-  <text x="80" y="142" text-anchor="middle" font-family="monospace" font-size="11" fill="#6E6A60">messages=[user]</text>
-
-  <rect x="182" y="88" width="155" height="78" rx="10" fill="#FDF3EA" stroke="#B85D19" stroke-width="2"/>
-  <text x="260" y="116" text-anchor="middle" font-size="12.5" font-weight="700" fill="#B85D19">1. Thought</text>
-  <text x="260" y="135" text-anchor="middle" font-family="monospace" font-size="11.5">chat(messages, tools)</text>
-  <text x="260" y="153" text-anchor="middle" font-size="10.5" fill="#6E6A60">append assistant turn</text>
-
-  <polygon points="435,80 505,127 435,174 365,127" fill="#FFFEFB" stroke="#1B1A17" stroke-width="1.8"/>
-  <text x="435" y="124" text-anchor="middle" font-size="11.5" font-weight="700">tool_calls?</text>
-  <text x="435" y="140" text-anchor="middle" font-size="10" fill="#6E6A60">empty or present</text>
-
-  <rect x="370" y="204" width="130" height="44" rx="9" fill="#EFF7F1" stroke="#2E6F40" stroke-width="1.8"/>
-  <text x="435" y="231" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2E6F40">Return Answer</text>
-
-  <rect x="548" y="88" width="118" height="78" rx="10" fill="#FDF2F0" stroke="#A63A2B" stroke-width="1.8"/>
-  <text x="607" y="115" text-anchor="middle" font-size="11.5" font-weight="700" fill="#A63A2B">Stuck Check</text>
-  <text x="607" y="133" text-anchor="middle" font-size="10.5" fill="#6E6A60">Same call 2x?</text>
-  <text x="607" y="150" text-anchor="middle" font-size="10.5" fill="#A63A2B">Stop: "stuck"</text>
-
-  <rect x="694" y="88" width="112" height="78" rx="10" fill="#EEF7F5" stroke="#1B6B63" stroke-width="2"/>
-  <text x="750" y="114" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1B6B63">2. Action &amp;</text>
-  <text x="750" y="130" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1B6B63">3. Observation</text>
-  <text x="750" y="149" text-anchor="middle" font-size="10" fill="#6E6A60">try / except -&gt; msg</text>
-
-  <line x1="143" y1="127" x2="180" y2="127" stroke="#1B1A17" stroke-width="1.7" marker-end="url(#a2)"/>
-  <line x1="337" y1="127" x2="363" y2="127" stroke="#1B1A17" stroke-width="1.7" marker-end="url(#a2)"/>
-  <line x1="435" y1="174" x2="435" y2="202" stroke="#2E6F40" stroke-width="1.8" marker-end="url(#a2)"/>
-  <text x="415" y="193" font-size="10.5" font-weight="700" fill="#2E6F40">No</text>
-  <line x1="505" y1="127" x2="546" y2="127" stroke="#1B1A17" stroke-width="1.7" marker-end="url(#a2)"/>
-  <text x="524" y="119" text-anchor="middle" font-size="10.5" font-weight="700">Yes</text>
-  <line x1="666" y1="127" x2="692" y2="127" stroke="#1B1A17" stroke-width="1.7" marker-end="url(#a2)"/>
-  <path d="M 750 88 L 750 34 L 260 34 L 260 86" fill="none" stroke="#1B6B63" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#a2)"/>
-  <text x="505" y="25" text-anchor="middle" font-size="11" font-weight="600" fill="#1B6B63">Append tool observation (or Error string) &amp; repeat up to max_turns</text>
-</svg>
-
-          <div class="diagram-cap">Figure 1.2 — Every turn prints Thought, Action, Observation. Notice the three guards: no-crash error capture, duplicate-call stuck stop, and max_turns cap.</div>
-        </div>
+        <figure class="editorial-fig">
+          <img src="figures/day1-loop-guards.jpg" alt="loop.py Thought Action Observation cycle and three safety rails: Error as Observation, Stuck Guard, and max_turns Cap">
+          <figcaption><b>Figure 1.3 — The Core Loop &amp; Its Three Safety Rails:</b> Tool failures become observations, repeated calls trip the stuck guard, and <code>max_turns=10</code> caps runaway execution.</figcaption>
+        </figure>
 
         <ol>
           <li><b>Errors become observations, never crashes:</b> When the model asks for <code>read_file("wrong_name.py")</code>, Python raises <code>FileNotFoundError</code>. If your loop crashes, the run dies. If you catch the exception and send <code>"Error: FileNotFoundError: ..."</code> back as the tool result, the model says <i>"Aha, wrong filename!"</i> and self-corrects on the next turn.</li>
@@ -711,14 +690,6 @@ footer {
             </div>
           </div>
         </div>
-
-        <div class="instructor-note">
-          <div class="in-badge">&#127908; Live Demo Idea for Your Room</div>
-          <ul>
-            <li>Click through all 3 scenarios in the simulator above on the projector before students touch Antigravity!</li>
-            <li>Ask participants: <i>"In Scenario 2, why didn't Python exit with a traceback when <code>config.yml</code> didn't exist?"</i> Because to an agent, an exception is just another observation string!</li>
-          </ul>
-        </div>
       </div>
     </section>
 
@@ -750,31 +721,21 @@ footer {
 
     <!-- ACT IV -->
     <section class="act" id="act4">
-      <div class="actlabel">Act IV · 60–90 min · Build Along</div>
-      <h2 class="acttitle">Build Day 1 Together in Antigravity</h2>
-      <p class="actq">Follow these four steps as a group so every student leaves with green tests and tag <code>day-1</code> pushed.</p>
-
-      <div class="instructor-note">
-        <div class="in-badge">&#127891; Step-by-Step Build-With-Me Facilitation Script</div>
-        <ul>
-          <li><b>Minute 60–65 (Repo setup):</b> Have every participant create an empty GitHub repo named <code>rosetta</code>, clone it locally, and open that folder as their workspace in <b>Antigravity</b>.</li>
-          <li><b>Minute 65–75 (Prompt &amp; inspect):</b> Have them click <b>Copy Prompt</b> below and paste it into Antigravity. Tell them: <i>"Do NOT blind-commit! Open <code>loop.py</code> and point to the exact line that catches tool errors and the exact line that checks duplicate calls."</i></li>
-          <li><b>Minute 75–82 (Verify constraints):</b> Have everyone run <code>wc -l rosetta/*.py tests/test_loop.py</code> (must be &lt; 200 lines!) and run the test suite. Then export <code>GEMINI_API_KEY</code> in their terminal and run one real live prompt: <code>python3 -c 'from rosetta import run; print(run("Read README.md and summarize it in 10 words"))'</code>.</li>
-          <li><b>Minute 82–90 (Tag &amp; push):</b> Run a quick <code>git status</code> check (ensure <code>.env</code> is NOT staged!), then run the End-of-Day tag &amp; push command below. Ask everyone to paste their repo URL into the workshop chat for your evening <code>day-1</code> check!</li>
-        </ul>
-      </div>
+      <div class="actlabel">Act IV · 60–90 min · Build Along &amp; Solution Review</div>
+      <h2 class="acttitle">Day 1 Answer &amp; Antigravity Prompt</h2>
+      <p class="actq">Review the annotated reference solution below line-by-line, compare how you structured each guard, and make sure your <code>day-1</code> tag passes every check before starting Day 2.</p>
     </section>
 
     
     <section class="vault-section" id="build-vault">
       <div class="vault-tabs">
         <div class="vault-tab-group">
-          <button class="vtab on" data-tab="prompt" onclick="openVaultTab('prompt')">Show Prompt <span class="lock-pill open">Ready</span></button>
-          <button class="vtab" data-tab="solution" onclick="openVaultTab('solution')">Show Solution <span class="lock-pill locked">Locked</span></button>
+          <button class="vtab" data-tab="prompt" onclick="openVaultTab('prompt')">Show Prompt <span class="lock-pill open">Ready</span></button>
+          <button class="vtab on" data-tab="solution" onclick="openVaultTab('solution')">Show Solution <span class="lock-pill open">Unlocked</span></button>
         </div>
         <span style="font-size:12px;color:var(--mut);font-family:var(--mono);">Antigravity Build &amp; Reference</span>
       </div>
-      <div class="vault-pane on" id="pane-prompt">
+      <div class="vault-pane" id="pane-prompt">
         
         <p style="font-size:14.5px;color:var(--mut);">Paste this prompt directly into <b>Antigravity</b>. Read every file it generates, run the tests yourself, and ask Antigravity follow-up questions until you can explain every line.</p>
         <div class="codeblock">
@@ -818,16 +779,269 @@ Keep it under 200 lines in total. Run the tests and show me they pass.</pre>
         
       </div>
       
-            <div class="vault-pane" id="pane-solution">
-              <div class="locked-card">
-                <div class="locked-icon">&#128274;</div>
-                <h3>Day 1 Reference Solution is Locked</h3>
-                <p>Build your own harness first by pasting today's prompt into Antigravity, running your tests, and pushing tag <code>day-1</code>. The instructor unlocks reference solutions after evening tag verification.</p>
-              </div>
+            <div class="vault-pane on" id="pane-solution">
+              
+<div style="margin-bottom:24px;">
+  <h3 style="font-family:var(--serif);font-size:24px;font-weight:400;">Day 1 Answer Explained — How 192 Lines Become a Working Agent</h3>
+  <p style="font-size:14.5px;color:var(--mut);margin-top:6px;max-width:72ch;">
+    Compare your Antigravity build against the verified reference solution below. The entire 7-file repository totals <b>192 lines</b> (<b>114 lines</b> inside <code>rosetta/</code>), uses <b>zero external packages</b>, and passes all 5 offline fake-provider tests in <b>0.007 seconds</b>.
+  </p>
+
+  <figure class="editorial-fig" style="margin-top:18px;">
+    <img src="figures/day1-solution-blueprint.jpg" alt="Day 1 Reference Solution Blueprint showing the 4-file Rosetta core (114 lines) and 5 offline tests">
+    <figcaption><b>Figure 1.4 — The Day 1 Answer at a Glance:</b> Every responsibility stays cleanly isolated in one file — wire translation in <code>provider.py</code>, tool dispatch in <code>tools.py</code>, control flow and guards in <code>loop.py</code>, and deterministic testing in <code>tests/test_loop.py</code>.</figcaption>
+  </figure>
+
+  <div class="explain-grid">
+    <div class="explain-card">
+      <h4>rosetta/provider.py <span>55 lines</span></h4>
+      <p>The single vendor boundary between Rosetta's neutral message dicts and Gemini's REST API.</p>
+      <ul>
+        <li><b>Key safety:</b> reads <code>os.environ.get("GEMINI_API_KEY")</code> and sends it in the <code>x-goog-api-key</code> header — never in URL query strings or files.</li>
+        <li><b>Wire mapping (<code>_to_wire</code>):</b> lifts <code>system</code> into <code>systemInstruction</code>, maps <code>assistant</code> to Gemini's <code>model</code> role, echoes <code>thoughtSignature</code> for Gemini 3 compatibility, and converts <code>tool</code> results into a <code>user</code> turn carrying <code>functionResponse</code>.</li>
+        <li><b>Clean output:</b> filters out private <code>part.get("thought")</code> text and returns one plain dict: <code>{"text", "tool_calls", "usage"}</code>.</li>
+      </ul>
+    </div>
+
+    <div class="explain-card">
+      <h4>rosetta/tools.py <span>16 lines</span></h4>
+      <p>Today's single hand: reading a UTF-8 file from disk plus its Gemini JSON schema.</p>
+      <ul>
+        <li><code>read_file(path)</code> opens and returns the file text (letting <code>FileNotFoundError</code> raise naturally so <code>loop.py</code> can demonstrate error recovery!).</li>
+        <li><code>TOOL_SPECS</code> declares the JSON parameter contract Gemini reads; <code>TOOLS</code> maps <code>"read_file"</code> to the Python callable.</li>
+      </ul>
+    </div>
+
+    <div class="explain-card">
+      <h4>rosetta/loop.py <span>40 lines</span></h4>
+      <p>The entire Thought &#8594; Action &#8594; Observation engine with all three safety rails.</p>
+      <ul>
+        <li><b>Dependency injection:</b> <code>chat_fn=None</code> defaults to <code>provider.chat</code>, so tests can pass a fake provider directly OR mock <code>rosetta.provider.chat</code>.</li>
+        <li><b>Stuck detector:</b> normalizes each turn's calls with <code>json.dumps(args, sort_keys=True)</code> so identical consecutive calls (across turns or back-to-back) halt immediately with <code>"Stopped: agent is stuck..."</code>.</li>
+        <li><b>No-crash execution:</b> wraps tool execution in <code>try/except Exception</code>, appends <code>f"Error: {type(exc).__name__}: {exc}"</code> as a <code>tool</code> message, and caps the loop at <code>max_turns=10</code>.</li>
+      </ul>
+    </div>
+
+    <div class="explain-card">
+      <h4>tests/test_loop.py <span>53 lines</span></h4>
+      <p>Proves every single loop requirement offline in 7 milliseconds with zero API keys.</p>
+      <ul>
+        <li><code>fake_provider(responses)</code> pops scripted replies from a queue and records every <code>messages</code> snapshot sent to the model in <code>fake.seen</code>.</li>
+        <li>Asserts all 5 required behaviors: plain answer, real temp-file <code>read_file</code> round-trip, <code>max_turns=3</code> ceiling, <code>FileNotFoundError</code> sent back as <code>"Error: ..."</code> observation, and identical consecutive call returning <code>"stuck"</code>.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+              <h4 style="font-size:15px;margin-bottom:4px;">Complete Reference Source Code (Day 1)</h4>
+              <p style="font-size:13.5px;color:var(--mut);">Click any file tab below to inspect or copy the verified implementation:</p>
+              <div class="file-tabs"><button class="ftab on" data-group="day1" onclick="openFileTab('day1', 0)">rosetta/provider.py (55L)</button><button class="ftab" data-group="day1" onclick="openFileTab('day1', 1)">rosetta/tools.py (16L)</button><button class="ftab" data-group="day1" onclick="openFileTab('day1', 2)">rosetta/loop.py (40L)</button><button class="ftab" data-group="day1" onclick="openFileTab('day1', 3)">rosetta/__init__.py (3L)</button><button class="ftab" data-group="day1" onclick="openFileTab('day1', 4)">tests/test_loop.py (53L)</button><button class="ftab" data-group="day1" onclick="openFileTab('day1', 5)">.gitignore (6L)</button><button class="ftab" data-group="day1" onclick="openFileTab('day1', 6)">README.md (19L)</button></div>
+              <div class="file-pane on" data-group="day1"><div class="codeblock"><div class="codelabel"><span>rosetta/provider.py · 55 lines</span><button class="copybtn" onclick="copyBlock(this, 'sol-day1-0')">Copy File</button></div><pre id="sol-day1-0">import json, os, urllib.error, urllib.request
+
+MODEL = &quot;gemini-3.1-flash-lite&quot;
+API_ROOT = &quot;https://generativelanguage.googleapis.com/v1beta/models&quot;
+
+
+def _to_wire(messages):
+    sys_parts, contents = [], []
+    for msg in messages:
+        role, text = msg[&quot;role&quot;], msg.get(&quot;content&quot;, &quot;&quot;)
+        if role == &quot;system&quot; and text:
+            sys_parts.append({&quot;text&quot;: text})
+        elif role == &quot;user&quot;:
+            contents.append({&quot;role&quot;: &quot;user&quot;, &quot;parts&quot;: [{&quot;text&quot;: text}]})
+        elif role == &quot;assistant&quot;:
+            parts = [{&quot;text&quot;: text}] if text else []
+            for tc in msg.get(&quot;tool_calls&quot;) or []:
+                part = {&quot;functionCall&quot;: {&quot;name&quot;: tc[&quot;name&quot;], &quot;args&quot;: tc.get(&quot;args&quot;) or {}}}
+                if tc.get(&quot;signature&quot;):
+                    part[&quot;thoughtSignature&quot;] = tc[&quot;signature&quot;]
+                parts.append(part)
+            contents.append({&quot;role&quot;: &quot;model&quot;, &quot;parts&quot;: parts or [{&quot;text&quot;: &quot;&quot;}]})
+        elif role == &quot;tool&quot;:
+            resp = {&quot;name&quot;: msg[&quot;name&quot;], &quot;response&quot;: {&quot;result&quot;: text}}
+            contents.append({&quot;role&quot;: &quot;user&quot;, &quot;parts&quot;: [{&quot;functionResponse&quot;: resp}]})
+    return sys_parts, contents
+
+
+def chat(messages, tools=None, model=MODEL):
+    key = os.environ.get(&quot;GEMINI_API_KEY&quot;)
+    if not key:
+        raise RuntimeError(&quot;Missing GEMINI_API_KEY environment variable.&quot;)
+    sys_parts, contents = _to_wire(messages)
+    body = {&quot;contents&quot;: contents}
+    if sys_parts:
+        body[&quot;systemInstruction&quot;] = {&quot;parts&quot;: sys_parts}
+    if tools:
+        body[&quot;tools&quot;] = [{&quot;functionDeclarations&quot;: list(tools)}]
+    req = urllib.request.Request(
+        f&quot;{API_ROOT}/{model}:generateContent&quot;,
+        data=json.dumps(body).encode(&quot;utf-8&quot;),
+        headers={&quot;Content-Type&quot;: &quot;application/json&quot;, &quot;x-goog-api-key&quot;: key},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=120) as resp:
+            data = json.loads(resp.read().decode(&quot;utf-8&quot;))
+    except urllib.error.HTTPError as err:
+        raise RuntimeError(f&quot;Gemini HTTP {err.code}: {err.read().decode(&#x27;utf-8&#x27;, &#x27;replace&#x27;)[:300]}&quot;) from None
+    parts = (data.get(&quot;candidates&quot;) or [{}])[0].get(&quot;content&quot;, {}).get(&quot;parts&quot;) or []
+    texts = [p[&quot;text&quot;] for p in parts if &quot;text&quot; in p and not p.get(&quot;thought&quot;)]
+    calls = [{&quot;name&quot;: p[&quot;functionCall&quot;].get(&quot;name&quot;, &quot;&quot;), &quot;args&quot;: p[&quot;functionCall&quot;].get(&quot;args&quot;) or {},
+              &quot;signature&quot;: p.get(&quot;thoughtSignature&quot;)} for p in parts if &quot;functionCall&quot; in p]
+    usage = data.get(&quot;usageMetadata&quot;) or {}
+    return {&quot;text&quot;: &quot;&quot;.join(texts).strip(), &quot;tool_calls&quot;: calls,
+            &quot;usage&quot;: {&quot;input&quot;: usage.get(&quot;promptTokenCount&quot;, 0), &quot;output&quot;: usage.get(&quot;candidatesTokenCount&quot;, 0)}}
+</pre></div></div><div class="file-pane" data-group="day1"><div class="codeblock"><div class="codelabel"><span>rosetta/tools.py · 16 lines</span><button class="copybtn" onclick="copyBlock(this, 'sol-day1-1')">Copy File</button></div><pre id="sol-day1-1">def read_file(path: str) -&gt; str:
+    with open(path, &quot;r&quot;, encoding=&quot;utf-8&quot;) as fh:
+        return fh.read()
+
+
+TOOL_SPECS = [{
+    &quot;name&quot;: &quot;read_file&quot;,
+    &quot;description&quot;: &quot;Read UTF-8 text from a file at path.&quot;,
+    &quot;parameters&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;properties&quot;: {&quot;path&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;File path to read&quot;}},
+        &quot;required&quot;: [&quot;path&quot;],
+    },
+}]
+
+TOOLS = {&quot;read_file&quot;: read_file}
+</pre></div></div><div class="file-pane" data-group="day1"><div class="codeblock"><div class="codelabel"><span>rosetta/loop.py · 40 lines</span><button class="copybtn" onclick="copyBlock(this, 'sol-day1-2')">Copy File</button></div><pre id="sol-day1-2">import json
+from . import provider
+from .tools import TOOL_SPECS, TOOLS
+
+
+def run(task: str, max_turns: int = 10, chat_fn=None, tools=None, tool_specs=None) -&gt; str:
+    ask = chat_fn or provider.chat
+    active_tools = TOOLS if tools is None else tools
+    specs = TOOL_SPECS if tool_specs is None else tool_specs
+    messages = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: task}]
+    prev_sig = None
+
+    for _ in range(max_turns):
+        reply = ask(messages, specs)
+        text = reply.get(&quot;text&quot;, &quot;&quot;)
+        calls = reply.get(&quot;tool_calls&quot;) or []
+        print(f&quot;Thought: {text}&quot;)
+        messages.append({&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: text, &quot;tool_calls&quot;: calls})
+        if not calls:
+            return text
+
+        sig = [(c[&quot;name&quot;], json.dumps(c.get(&quot;args&quot;) or {}, sort_keys=True)) for c in calls]
+        if sig == prev_sig or any(sig[i] == sig[i - 1] for i in range(1, len(sig))):
+            print(&quot;Observation: stuck repeating identical tool call&quot;)
+            return &quot;Stopped: agent is stuck repeating the same tool call.&quot;
+        prev_sig = sig
+
+        for call in calls:
+            name, args = call[&quot;name&quot;], call.get(&quot;args&quot;) or {}
+            print(f&quot;Action: {name}({json.dumps(args)})&quot;)
+            try:
+                if name not in active_tools:
+                    raise KeyError(f&quot;Unknown tool: {name}&quot;)
+                obs = str(active_tools[name](**args))
+            except Exception as exc:
+                obs = f&quot;Error: {type(exc).__name__}: {exc}&quot;
+            print(f&quot;Observation: {obs}&quot;)
+            messages.append({&quot;role&quot;: &quot;tool&quot;, &quot;name&quot;: name, &quot;content&quot;: obs})
+
+    return f&quot;Stopped: reached max_turns ({max_turns}).&quot;
+</pre></div></div><div class="file-pane" data-group="day1"><div class="codeblock"><div class="codelabel"><span>rosetta/__init__.py · 3 lines</span><button class="copybtn" onclick="copyBlock(this, 'sol-day1-3')">Copy File</button></div><pre id="sol-day1-3">from .loop import run
+
+__all__ = [&quot;run&quot;]
+</pre></div></div><div class="file-pane" data-group="day1"><div class="codeblock"><div class="codelabel"><span>tests/test_loop.py · 53 lines</span><button class="copybtn" onclick="copyBlock(this, 'sol-day1-4')">Copy File</button></div><pre id="sol-day1-4">import os, tempfile, unittest
+from unittest.mock import patch
+from rosetta.loop import run
+
+
+def fake_provider(responses):
+    queue, seen = list(responses), []
+    def _chat(messages, tools=None):
+        seen.append(list(messages))
+        return queue.pop(0)
+    _chat.seen = seen
+    return _chat
+
+
+class LoopTests(unittest.TestCase):
+    def test_plain_answer(self):
+        fake = fake_provider([{&quot;text&quot;: &quot;Hello world&quot;, &quot;tool_calls&quot;: []}])
+        with patch(&quot;rosetta.provider.chat&quot;, fake):
+            self.assertEqual(run(&quot;Say hi&quot;), &quot;Hello world&quot;)
+
+    def test_tool_call_then_answer(self):
+        with tempfile.NamedTemporaryFile(&quot;w&quot;, delete=False, encoding=&quot;utf-8&quot;) as tmp:
+            tmp.write(&quot;secret-42&quot;)
+            path = tmp.name
+        self.addCleanup(lambda: os.path.exists(path) and os.remove(path))
+        fake = fake_provider([
+            {&quot;text&quot;: &quot;Reading&quot;, &quot;tool_calls&quot;: [{&quot;name&quot;: &quot;read_file&quot;, &quot;args&quot;: {&quot;path&quot;: path}}]},
+            {&quot;text&quot;: &quot;Found secret-42&quot;, &quot;tool_calls&quot;: []},
+        ])
+        self.assertEqual(run(&quot;Read it&quot;, chat_fn=fake), &quot;Found secret-42&quot;)
+        self.assertEqual(fake.seen[1][-1][&quot;content&quot;], &quot;secret-42&quot;)
+
+    def test_turn_cap(self):
+        fake = fake_provider([{&quot;text&quot;: f&quot;S{i}&quot;, &quot;tool_calls&quot;: [{&quot;name&quot;: &quot;read_file&quot;, &quot;args&quot;: {&quot;path&quot;: f&quot;{i}&quot;}}]} for i in range(5)])
+        self.assertIn(&quot;max_turns&quot;, run(&quot;Loop&quot;, max_turns=3, chat_fn=fake))
+        self.assertEqual(len(fake.seen), 3)
+
+    def test_tool_error_sent_back_as_result(self):
+        fake = fake_provider([
+            {&quot;text&quot;: &quot;Try&quot;, &quot;tool_calls&quot;: [{&quot;name&quot;: &quot;read_file&quot;, &quot;args&quot;: {&quot;path&quot;: &quot;/no/such/file&quot;}}]},
+            {&quot;text&quot;: &quot;Recovered&quot;, &quot;tool_calls&quot;: []},
+        ])
+        self.assertEqual(run(&quot;Missing&quot;, chat_fn=fake), &quot;Recovered&quot;)
+        self.assertIn(&quot;Error:&quot;, fake.seen[1][-1][&quot;content&quot;])
+
+    def test_same_call_twice_stops_stuck(self):
+        call = {&quot;name&quot;: &quot;read_file&quot;, &quot;args&quot;: {&quot;path&quot;: &quot;same.txt&quot;}}
+        fake = fake_provider([{&quot;text&quot;: &quot;1&quot;, &quot;tool_calls&quot;: [call]}, {&quot;text&quot;: &quot;2&quot;, &quot;tool_calls&quot;: [call]}])
+        self.assertIn(&quot;stuck&quot;, run(&quot;Repeat&quot;, chat_fn=fake).lower())
+
+
+if __name__ == &quot;__main__&quot;:
+    unittest.main()
+</pre></div></div><div class="file-pane" data-group="day1"><div class="codeblock"><div class="codelabel"><span>.gitignore · 6 lines</span><button class="copybtn" onclick="copyBlock(this, 'sol-day1-5')">Copy File</button></div><pre id="sol-day1-5">.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.rosetta/
+workspace/
+</pre></div></div><div class="file-pane" data-group="day1"><div class="codeblock"><div class="codelabel"><span>README.md · 19 lines</span><button class="copybtn" onclick="copyBlock(this, 'sol-day1-6')">Copy File</button></div><pre id="sol-day1-6"># Rosetta
+
+Minimal coding-agent harness in Python (zero third-party dependencies).
+
+## How to Run
+
+```bash
+export GEMINI_API_KEY=&quot;your-key-here&quot;
+python3 -c &#x27;from rosetta import run; print(run(&quot;Read README.md and summarize it in one line.&quot;))&#x27;
+python3 -m unittest discover -s tests -v
+```
+
+## Day 1
+
+What works today:
+- `rosetta/provider.py`: `chat(messages, tools)` calling `gemini-3.1-flash-lite` via REST using `GEMINI_API_KEY`.
+- `rosetta/tools.py`: `read_file(path)` tool and JSON schema declaration.
+- `rosetta/loop.py`: `run(task, max_turns=10)` printing Thought / Action / Observation, feeding tool errors back as observations, enforcing `max_turns`, and stopping when stuck on duplicate consecutive tool calls.
+- `tests/test_loop.py`: offline unit tests covering plain answers, tool round-trips, turn caps, tool exceptions, and duplicate-call detection.
+</pre></div></div>
             </div>
             
     </section>
     
+    
+        <div style="margin-top:40px;padding:22px 24px;border:1.5px solid var(--teal);border-radius:12px;background:var(--teal-soft);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
+          <div>
+            <div class="eyebrow" style="color:var(--teal);">Ready for Day 2?</div>
+            <p style="font-size:15px;margin-top:4px;">Once you've compared your Day 1 build against the revealed answer above, continue to <b>Day 2: Six Tools, Workspace Jail, 60% Compaction, Memory &amp; Skills</b>.</p>
+          </div>
+          <a class="btn solid" href="day2.html">Go to Day 2 &#8594;</a>
+        </div>
+        
 
     <div class="pace" id="pace">
       <div class="pacehead"><span id="paceclock">0:00</span><button id="pacebtn" onclick="paceToggle()">Start class</button></div>
@@ -835,7 +1049,7 @@ Keep it under 200 lines in total. Run the tests and show me they pass.</pre>
         <div class="pacerow" data-start="0" data-end="15"><span>Act I · Consultant Booth</span><span>0–15m</span></div>
         <div class="pacerow" data-start="15" data-end="35"><span>Act II · provider.py</span><span>15–35m</span></div>
         <div class="pacerow" data-start="35" data-end="60"><span>Act III · loop.py &amp; Guards</span><span>35–60m</span></div>
-        <div class="pacerow" data-start="60" data-end="90"><span>Act IV · Build &amp; Tag day-1</span><span>60–90m</span></div>
+        <div class="pacerow" data-start="60" data-end="90"><span>Act IV · Build &amp; Review</span><span>60–90m</span></div>
       </div>
     </div>
     

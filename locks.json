@@ -2,11 +2,11 @@
   "day1": {
     "tutorial": true,
     "show_prompt": true,
-    "show_solution": false
+    "show_solution": true
   },
   "day2": {
-    "tutorial": false,
-    "show_prompt": false,
+    "tutorial": true,
+    "show_prompt": true,
     "show_solution": false
   },
   "day3": {

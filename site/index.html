@@ -223,7 +223,7 @@ h1.page-title {
 .step p { margin-top: 12px; font-size: 16px; max-width: 72ch; color: var(--ink); }
 .step ul, .step ol { margin: 12px 0 0 22px; max-width: 70ch; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; }
 
-/* Visual Diagram Frame */
+/* Visual Diagram Frame & Generated Editorial Figures */
 .diagram-card {
   margin: 26px 0; border: 1px solid var(--line); border-radius: 12px;
   background: var(--paper); padding: 20px; overflow-x: auto;
@@ -232,6 +232,65 @@ h1.page-title {
 .diagram-cap {
   margin-top: 12px; font-size: 13px; color: var(--mut);
   text-align: center; font-weight: 500;
+}
+.editorial-fig {
+  margin: 26px 0; border: 1px solid var(--line); border-radius: 14px;
+  background: var(--paper); overflow: hidden;
+  box-shadow: 0 4px 18px rgba(27,26,23,0.04);
+}
+.editorial-fig img {
+  width: 100%; height: auto; display: block;
+}
+.editorial-fig figcaption {
+  padding: 12px 18px; border-top: 1px solid var(--line); background: var(--soft);
+  font-size: 13px; color: var(--mut); line-height: 1.55;
+}
+.editorial-fig figcaption b { color: var(--ink); }
+
+/* Solution Walkthrough Explanation Cards */
+.explain-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px; margin: 18px 0 24px;
+}
+.explain-card {
+  border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px;
+  background: var(--bg);
+}
+.explain-card h4 {
+  font-family: var(--mono); font-size: 13.5px; color: var(--ink);
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+}
+.explain-card h4 span {
+  font-size: 11px; color: var(--accent); background: var(--accent-soft);
+  padding: 2px 7px; border-radius: 6px;
+}
+.explain-card p { font-size: 13.5px; color: var(--mut); margin-top: 8px; line-height: 1.58; }
+.explain-card ul { margin: 8px 0 0 16px; font-size: 13px; color: var(--ink); display: flex; flex-direction: column; gap: 5px; }
+
+/* Day 2 Live Gate & Compaction Simulators */
+.gate-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.gate-btn {
+  padding: 7px 11px; border-radius: 7px; border: 1px solid var(--line);
+  background: var(--bg); font: 500 12px var(--mono); cursor: pointer; color: var(--ink);
+  transition: 0.12s;
+}
+.gate-btn:hover { border-color: var(--ink); background: var(--soft); }
+.gate-verdict {
+  margin-top: 14px; padding: 13px 15px; border-radius: 9px;
+  font: 13px/1.6 var(--mono); border: 1px solid var(--line); background: var(--soft);
+}
+.gate-verdict.allow { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+.gate-verdict.deny { background: var(--no-bg); border-color: var(--no); color: var(--no); }
+.gate-verdict.ask { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.meter-track {
+  height: 18px; border-radius: 9px; background: var(--soft-2); overflow: hidden;
+  position: relative; margin: 12px 0; border: 1px solid var(--line);
+}
+.meter-fill { height: 100%; background: var(--teal); transition: width 0.25s, background 0.25s; }
+.meter-fill.warn { background: var(--accent); }
+.meter-fill.hot { background: var(--no); }
+.meter-mark {
+  position: absolute; left: 60%; top: 0; bottom: 0; width: 2px; background: var(--ink);
 }
 
 /* Callouts & Instructor Teaching Notes */
@@ -448,7 +507,7 @@ footer {
 <div class="railwrap">
   <div class="rail">
     <span class="raillabel">3-Day Build</span>
-    <a class="lay " href="tutorials/day1.html"><span class="laynum">1</span>The Loop <span class="lock-pill open">Open</span></a><a class="lay " href="tutorials/day2.html"><span class="laynum">2</span>Tools, Safety & Context <span class="lock-pill locked">Locked</span></a><a class="lay " href="tutorials/day3.html"><span class="laynum">3</span>Durability & Subagents <span class="lock-pill locked">Locked</span></a><a class="lay " href="tutorials/capstone.html"><span class="laynum">C</span>Spring Java Capstone <span class="lock-pill locked">Locked</span></a>
+    <a class="lay " href="tutorials/day1.html"><span class="laynum">1</span>The Loop <span class="lock-pill open">Open</span></a><a class="lay " href="tutorials/day2.html"><span class="laynum">2</span>Tools, Safety & Context <span class="lock-pill open">Open</span></a><a class="lay " href="tutorials/day3.html"><span class="laynum">3</span>Durability & Subagents <span class="lock-pill locked">Locked</span></a><a class="lay " href="tutorials/capstone.html"><span class="laynum">C</span>Spring Java Capstone <span class="lock-pill locked">Locked</span></a>
   </div>
 </div>
 <main class="wide">
@@ -458,59 +517,16 @@ footer {
       <h1 class="display">Build your own coding agent,<br>one layer a day.</h1>
       <p class="lede"><b>Rosetta</b> is a complete coding-agent harness in <b>770 lines of pure Python</b> with zero third-party packages — modelled on the Odysseus workshop and fitted to an intensive 3-day cohort using <b>Antigravity</b> and <code>gemini-3.1-flash-lite</code>.</p>
       <div style="margin-top:28px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
-        <a class="btn solid" href="tutorials/day1.html">Start Day 1 · The Loop &#8594;</a>
-        <a class="btn" href="tutorials/index.html">View 3-Day Curriculum &amp; Capstone</a>
+        <a class="btn solid" href="tutorials/day2.html">Continue to Day 2 · Tools, Safety & Context &#8594;</a>
+        <a class="btn" href="tutorials/day1.html#build-vault">Review Day 1 Solution</a>
+        <a class="btn" href="tutorials/index.html">Curriculum Overview</a>
       </div>
     </section>
 
-    <div class="diagram-card" style="margin-top:36px;">
-      
-<svg viewBox="0 0 820 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Consultant in the booth metaphor">
-  <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B1A17"/>
-    </marker>
-  </defs>
-  <rect x="14" y="20" width="235" height="225" rx="14" fill="#FDF3EA" stroke="#B85D19" stroke-width="2"/>
-  <text x="131" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#B85D19" letter-spacing="1.5">SOUNDPROOF BOOTH (LLM)</text>
-  <rect x="42" y="66" width="180" height="86" rx="10" fill="#FFFEFB" stroke="#E6E1D5"/>
-  <text x="132" y="96" text-anchor="middle" font-size="15" font-weight="600" fill="#1B1A17">gemini-3.1-flash-lite</text>
-  <text x="132" y="118" text-anchor="middle" font-size="12" fill="#6E6A60">Stateless text function</text>
-  <text x="132" y="137" text-anchor="middle" font-size="11.5" fill="#A63A2B">No hands · No disk · No memory</text>
-  <text x="132" y="182" text-anchor="middle" font-size="12" fill="#6E6A60">Can only emit:</text>
-  <text x="132" y="203" text-anchor="middle" font-family="monospace" font-size="11.5" fill="#1B1A17">{"text", "tool_calls"}</text>
-
-  <rect x="315" y="20" width="245" height="225" rx="14" fill="#EEF7F5" stroke="#1B6B63" stroke-width="2"/>
-  <text x="437" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#1B6B63" letter-spacing="1.5">ROSETTA HARNESS (PYTHON)</text>
-  <rect x="338" y="66" width="200" height="46" rx="8" fill="#FFFEFB" stroke="#E6E1D5"/>
-  <text x="438" y="88" text-anchor="middle" font-family="monospace" font-size="12.5" font-weight="600" fill="#1B1A17">provider.chat()</text>
-  <text x="438" y="104" text-anchor="middle" font-size="11" fill="#6E6A60">Wire translator + API key</text>
-
-  <rect x="338" y="124" width="200" height="52" rx="8" fill="#FFFEFB" stroke="#E6E1D5"/>
-  <text x="438" y="147" text-anchor="middle" font-family="monospace" font-size="12.5" font-weight="600" fill="#1B1A17">loop.run() + messages[]</text>
-  <text x="438" y="165" text-anchor="middle" font-size="11" fill="#6E6A60">while True · stuck guard · cap</text>
-
-  <rect x="338" y="186" width="200" height="42" rx="8" fill="#FFFEFB" stroke="#E6E1D5"/>
-  <text x="438" y="211" text-anchor="middle" font-family="monospace" font-size="12.5" font-weight="600" fill="#1B1A17">tools.read_file(path)</text>
-
-  <rect x="620" y="55" width="184" height="155" rx="14" fill="#F5F2E9" stroke="#1B1A17" stroke-width="1.6"/>
-  <text x="712" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#6E6A60" letter-spacing="1.5">REAL WORLD</text>
-  <text x="712" y="116" text-anchor="middle" font-family="monospace" font-size="13" fill="#1B1A17">Files &amp; Codebase</text>
-  <text x="712" y="142" text-anchor="middle" font-family="monospace" font-size="12" fill="#6E6A60">Shell &amp; Tests</text>
-  <text x="712" y="168" text-anchor="middle" font-family="monospace" font-size="12" fill="#6E6A60">Errors &amp; Exit Codes</text>
-
-  <line x1="315" y1="95" x2="252" y2="95" stroke="#1B1A17" stroke-width="1.8" marker-end="url(#arr)"/>
-  <text x="283" y="87" text-anchor="middle" font-size="10.5" fill="#1B1A17">messages</text>
-  <line x1="250" y1="155" x2="313" y2="155" stroke="#1B1A17" stroke-width="1.8" marker-end="url(#arr)"/>
-  <text x="282" y="172" text-anchor="middle" font-size="10.5" fill="#B85D19">tool_call</text>
-
-  <line x1="560" y1="196" x2="618" y2="165" stroke="#1B1A17" stroke-width="1.8" marker-end="url(#arr)"/>
-  <line x1="618" y1="125" x2="562" y2="148" stroke="#1B1A17" stroke-width="1.8" marker-end="url(#arr)"/>
-  <text x="592" y="118" text-anchor="middle" font-size="10.5" fill="#1B6B63">observation</text>
-</svg>
-
-      <div class="diagram-cap">The core mental model of Rosetta: the LLM is a stateless consultant locked in a booth; your Python harness is its hands, eyes, safety boundary, memory, and crash recovery.</div>
-    </div>
+    <figure class="editorial-fig" style="margin-top:34px;">
+      <img src="tutorials/figures/day1-consultant-booth.jpg" alt="The Consultant in the Soundproof Booth: LLM inside a glass booth interacting with the Rosetta Python harness and real computer">
+      <figcaption><b>The core mental model of Rosetta:</b> the LLM is a stateless consultant locked in a glass booth; your Python harness is its hands, eyes, safety boundary, memory, and crash recovery.</figcaption>
+    </figure>
 
     <section style="margin-top:52px;">
       <div class="eyebrow">Why Build Small?</div>
@@ -538,7 +554,7 @@ footer {
         <div style="border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--paper);">
           <div class="eyebrow">Step 1 · Learn &amp; Break</div>
           <h3 style="font-size:17px;margin-top:6px;">Understand the layer visually</h3>
-          <p style="font-size:14px;color:var(--mut);margin-top:6px;">Walk through the interactive diagrams and checkpoints together so you know <i>why</i> each file exists before generating a single line.</p>
+          <p style="font-size:14px;color:var(--mut);margin-top:6px;">Walk through the illustrated diagrams, live simulators, and checkpoints together so you know <i>why</i> each file exists before generating a single line.</p>
         </div>
         <div style="border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--paper);">
           <div class="eyebrow">Step 2 · Build in Antigravity</div>
@@ -562,13 +578,13 @@ footer {
         <span class="bday">Day 1</span>
         <span class="bfiles">provider.py · tools.py (read_file) · loop.py · test_loop.py</span>
         <span class="bcount">114 pkg / 192 all</span>
-        <span class="bmark"><span class="lock-pill open">Open</span></span>
+        <span class="bmark"><span class="lock-pill open">Answer Open</span></span>
       </div>
-      <div class="brow ahead">
+      <div class="brow now">
         <span class="bday">Day 2</span>
         <span class="bfiles">tools.py (6 tools + @tool) · security.py · context.py · memory.py · skills.py</span>
         <span class="bcount">512 pkg lines</span>
-        <span class="bmark"><span class="lock-pill locked">Locked</span></span>
+        <span class="bmark"><span class="lock-pill open">Live Today</span></span>
       </div>
       <div class="brow ahead">
         <span class="bday">Day 3</span>

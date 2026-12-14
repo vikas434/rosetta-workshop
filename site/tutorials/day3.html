@@ -223,7 +223,7 @@ h1.page-title {
 .step p { margin-top: 12px; font-size: 16px; max-width: 72ch; color: var(--ink); }
 .step ul, .step ol { margin: 12px 0 0 22px; max-width: 70ch; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; }
 
-/* Visual Diagram Frame */
+/* Visual Diagram Frame & Generated Editorial Figures */
 .diagram-card {
   margin: 26px 0; border: 1px solid var(--line); border-radius: 12px;
   background: var(--paper); padding: 20px; overflow-x: auto;
@@ -232,6 +232,65 @@ h1.page-title {
 .diagram-cap {
   margin-top: 12px; font-size: 13px; color: var(--mut);
   text-align: center; font-weight: 500;
+}
+.editorial-fig {
+  margin: 26px 0; border: 1px solid var(--line); border-radius: 14px;
+  background: var(--paper); overflow: hidden;
+  box-shadow: 0 4px 18px rgba(27,26,23,0.04);
+}
+.editorial-fig img {
+  width: 100%; height: auto; display: block;
+}
+.editorial-fig figcaption {
+  padding: 12px 18px; border-top: 1px solid var(--line); background: var(--soft);
+  font-size: 13px; color: var(--mut); line-height: 1.55;
+}
+.editorial-fig figcaption b { color: var(--ink); }
+
+/* Solution Walkthrough Explanation Cards */
+.explain-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px; margin: 18px 0 24px;
+}
+.explain-card {
+  border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px;
+  background: var(--bg);
+}
+.explain-card h4 {
+  font-family: var(--mono); font-size: 13.5px; color: var(--ink);
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+}
+.explain-card h4 span {
+  font-size: 11px; color: var(--accent); background: var(--accent-soft);
+  padding: 2px 7px; border-radius: 6px;
+}
+.explain-card p { font-size: 13.5px; color: var(--mut); margin-top: 8px; line-height: 1.58; }
+.explain-card ul { margin: 8px 0 0 16px; font-size: 13px; color: var(--ink); display: flex; flex-direction: column; gap: 5px; }
+
+/* Day 2 Live Gate & Compaction Simulators */
+.gate-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.gate-btn {
+  padding: 7px 11px; border-radius: 7px; border: 1px solid var(--line);
+  background: var(--bg); font: 500 12px var(--mono); cursor: pointer; color: var(--ink);
+  transition: 0.12s;
+}
+.gate-btn:hover { border-color: var(--ink); background: var(--soft); }
+.gate-verdict {
+  margin-top: 14px; padding: 13px 15px; border-radius: 9px;
+  font: 13px/1.6 var(--mono); border: 1px solid var(--line); background: var(--soft);
+}
+.gate-verdict.allow { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+.gate-verdict.deny { background: var(--no-bg); border-color: var(--no); color: var(--no); }
+.gate-verdict.ask { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.meter-track {
+  height: 18px; border-radius: 9px; background: var(--soft-2); overflow: hidden;
+  position: relative; margin: 12px 0; border: 1px solid var(--line);
+}
+.meter-fill { height: 100%; background: var(--teal); transition: width 0.25s, background 0.25s; }
+.meter-fill.warn { background: var(--accent); }
+.meter-fill.hot { background: var(--no); }
+.meter-mark {
+  position: absolute; left: 60%; top: 0; bottom: 0; width: 2px; background: var(--ink);
 }
 
 /* Callouts & Instructor Teaching Notes */
@@ -448,7 +507,7 @@ footer {
 <div class="railwrap">
   <div class="rail">
     <span class="raillabel">3-Day Build</span>
-    <a class="lay " href="day1.html"><span class="laynum">1</span>The Loop <span class="lock-pill open">Open</span></a><a class="lay " href="day2.html"><span class="laynum">2</span>Tools, Safety & Context <span class="lock-pill locked">Locked</span></a><a class="lay on" href="day3.html"><span class="laynum">3</span>Durability & Subagents <span class="lock-pill locked">Locked</span></a><a class="lay " href="capstone.html"><span class="laynum">C</span>Spring Java Capstone <span class="lock-pill locked">Locked</span></a>
+    <a class="lay " href="day1.html"><span class="laynum">1</span>The Loop <span class="lock-pill open">Open</span></a><a class="lay " href="day2.html"><span class="laynum">2</span>Tools, Safety & Context <span class="lock-pill open">Open</span></a><a class="lay on" href="day3.html"><span class="laynum">3</span>Durability & Subagents <span class="lock-pill locked">Locked</span></a><a class="lay " href="capstone.html"><span class="laynum">C</span>Spring Java Capstone <span class="lock-pill locked">Locked</span></a>
   </div>
 </div>
 <main>
