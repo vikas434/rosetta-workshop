@@ -13,6 +13,7 @@ import argparse
 import copy
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 
@@ -46,6 +47,21 @@ def _write_site(target_dir: Path, locks: dict, solutions: dict, instructor_editi
 
     tut_dir = target_dir / "tutorials"
     tut_dir.mkdir(parents=True, exist_ok=True)
+    src_figs = VAULT_DIR / "figures"
+    dst_figs = tut_dir / "figures"
+    if dst_figs.exists():
+        shutil.rmtree(dst_figs)
+    if src_figs.exists():
+        dst_figs.mkdir(parents=True, exist_ok=True)
+        for img in sorted(src_figs.glob("*")):
+            if not img.is_file():
+                continue
+            prefix = img.name.split("-", 1)[0]
+            if prefix in locks and not locks[prefix].get("tutorial", False):
+                continue
+            if img.name == "day1-solution-blueprint.jpg" and not locks["day1"].get("show_solution", False):
+                continue
+            shutil.copy2(img, dst_figs / img.name)
     (target_dir / "index.html").write_text(
         pages_data.render_landing_page(locks, solutions, instructor_edition=instructor_edition),
         encoding="utf-8",
