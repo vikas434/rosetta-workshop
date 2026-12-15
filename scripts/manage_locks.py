@@ -61,6 +61,10 @@ def _write_site(target_dir: Path, locks: dict, solutions: dict, instructor_editi
                 continue
             if img.name == "day1-solution-blueprint.jpg" and not locks["day1"].get("show_solution", False):
                 continue
+            if img.name == "day2-solution-blueprint.jpg" and not locks["day2"].get("show_solution", False):
+                continue
+            if img.name == "day3-solution-blueprint.jpg" and not locks["day3"].get("show_solution", False):
+                continue
             shutil.copy2(img, dst_figs / img.name)
     (target_dir / "index.html").write_text(
         pages_data.render_landing_page(locks, solutions, instructor_edition=instructor_edition),

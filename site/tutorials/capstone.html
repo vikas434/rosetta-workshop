@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Spring Java Microservice Challenge · Rosetta Workshop</title>
+<title>Capstone · Spring Java Microservice · Rosetta Workshop</title>
 <style>
 :root {
   --bg: #FCFBF7;
@@ -501,33 +501,255 @@ footer {
       <a href="day3.html" class="">Day 3</a>
       <a href="capstone.html" class="on">Capstone</a>
     </nav>
-    
+    <button class="teach-toggle active" onclick="toggleTeach(this)">Hide Teaching Notes</button>
   </div>
 </header>
 <div class="railwrap">
   <div class="rail">
     <span class="raillabel">3-Day Build</span>
-    <a class="lay " href="day1.html"><span class="laynum">1</span>The Loop <span class="lock-pill open">Open</span></a><a class="lay " href="day2.html"><span class="laynum">2</span>Tools, Safety & Context <span class="lock-pill open">Open</span></a><a class="lay " href="day3.html"><span class="laynum">3</span>Durability & Subagents <span class="lock-pill locked">Locked</span></a><a class="lay on" href="capstone.html"><span class="laynum">C</span>Spring Java Capstone <span class="lock-pill locked">Locked</span></a>
+    <a class="lay " href="day1.html"><span class="laynum">1</span>The Loop <span class="lock-pill open">Open</span></a><a class="lay " href="day2.html"><span class="laynum">2</span>Tools, Safety & Context <span class="lock-pill open">Open</span></a><a class="lay " href="day3.html"><span class="laynum">3</span>Durability & Subagents <span class="lock-pill open">Open</span></a><a class="lay on" href="capstone.html"><span class="laynum">C</span>Spring Java Capstone <span class="lock-pill open">Open</span></a>
   </div>
 </div>
 <main>
 
-    <div style="margin-top:24px;">
-      <div class="eyebrow">Capstone · Session Locked</div>
-      <h1 class="page-title">The Spring Java Microservice Challenge</h1>
-      <p class="lede">Point your own python -m rosetta harness at vikas434/spring-java-microservice-demo, ship a live feature until mvn test passes, and compare total tokens &amp; turns.</p>
-      <p class="meta-strip"><span>Modules: <code>python -m rosetta · mvn test · scoreboard</code></span></p>
-    </div>
+    <nav class="actnav" style="margin:-28px -28px 28px;">
+      <div class="actnavin">
+        <a href="#warmup"><b>A</b> 5-Min Simple Example (Warm-Up)</a>
+        <a href="#official"><b>B</b> Scored Capstone (SAVE10 / FLAT20)</a>
+        <a href="#memory-skill"><b>C</b> ROSETTA.md &amp; Skill Templates</a>
+        <a href="#scoreboard"><b>D</b> Live Cohort Scoreboard</a>
+        <a href="#build-vault"><b>&#9889;</b> Official Prompt</a>
+      </div>
+    </nav>
 
-    <div class="locked-card" style="margin-top:38px;padding:52px 28px;">
-      <div class="locked-icon">&#128274;</div>
-      <h3>Locked Until Capstone</h3>
-      <p>Your instructor releases one layer a day so everyone builds, tests, tags, and understands each layer before stacking the next one on top.</p>
-      <div style="margin-top:22px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-        <a class="btn solid" href="day1.html">Go to Day 1 · The Loop</a>
-        <a class="btn" href="index.html">Back to Curriculum Overview</a>
+    <div>
+      <div class="eyebrow">Final Afternoon · Live Proof of Agency</div>
+      <h1 class="page-title">Capstone: Your Rosetta Harness vs. a Real Spring Boot Microservice</h1>
+      <p class="lede">The moment of truth: close Antigravity, open your terminal, and point <b>your own 770-line <code>python -m rosetta</code></b> at <a href="https://github.com/vikas434/spring-java-microservice-demo" target="_blank" style="color:var(--accent);text-decoration:underline;"><code>vikas434/spring-java-microservice-demo</code></a> until Maven tests turn green!</p>
+      <div class="meta-strip">
+        <span>Target Repo: <code>vikas434/spring-java-microservice-demo</code></span>
+        <span>·</span>
+        <span>Stack: <code>Java 17 · Spring Boot 3 · Maven</code></span>
+        <span>·</span>
+        <span>Winner: <b>Qualify (Tests Pass) &#8594; Fewest Tokens &#8594; Fewest Turns</b></span>
       </div>
     </div>
+
+    <figure class="editorial-fig" style="margin-top:26px;">
+      <img src="figures/capstone-spring-workflow.jpg" alt="Rosetta Capstone 4-stage workflow: Prepare Workspace, Run python -m rosetta, Self-Verify Loop with mvn test, and Scoreboard">
+      <figcaption><b>Figure 4.1 — The End-to-End Capstone Loop:</b> Every layer you built across Days 1–3 (loop, 6 tools, path jail, 60% compaction, <code>ROSETTA.md</code>, lazy skills, JSONL crash recovery, and subagents) comes together on one real codebase.</figcaption>
+    </figure>
+
+    <!-- PART A: SIMPLE WARM-UP EXAMPLE -->
+    <section class="act" id="warmup">
+      <div class="actlabel" style="color:var(--teal);">Track A · 10-Minute Guided Warm-Up (Everyone Runs This First!)</div>
+      <h2 class="acttitle">Simple Example: Add <code>GET /api/products/count</code> with Rosetta</h2>
+      <p class="actq">Before launching the full multi-service Capstone, run this tiny 1-module feature so every participant sees their own Rosetta harness read Java, edit a Spring controller, write a JUnit test, and pass <code>mvn test</code> in under 2 minutes!</p>
+
+      <div class="step">
+        <div class="stepnum">Step 1 · Clone into your Rosetta workspace/ jail</div>
+        <div class="codeblock">
+          <div class="codelabel"><span>Terminal · Inside your rosetta/ repo</span><button class="copybtn" onclick="copyBlock(this, 'cap-clone')">Copy</button></div>
+          <pre id="cap-clone">export GEMINI_API_KEY="your-key-here"
+git clone https://github.com/vikas434/spring-java-microservice-demo workspace
+(cd workspace && mvn -B -pl common-lib,product-service -am test)</pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="stepnum">Step 2 · Run your own Rosetta CLI on the Simple Example</div>
+        <p>This simple task touches only <b>two files</b> inside <code>product-service/</code> (<code>ProductController.java</code> and <code>ProductControllerTest.java</code>) — usually finishing in <b>4–6 turns</b>:</p>
+        <div class="codeblock">
+          <div class="codelabel"><span>Terminal · Simple Example Run with python3 -m rosetta</span><button class="copybtn" onclick="copyBlock(this, 'cap-warmup')">Copy Command</button></div>
+          <pre id="cap-warmup">python3 -m rosetta \
+  &quot;In product-service, add a GET /api/products/count endpoint in ProductController that returns ApiResponse.ok(repository.findAll(null, null).size()). Add a MockMvc test in ProductControllerTest verifying GET /api/products/count returns 200 and the seeded product count. Run mvn -B -pl product-service test and keep fixing until it passes. Print total tokens and turns at the end.&quot; \
+  --mode allow --max-turns 15</pre>
+        </div>
+
+        <div class="cal cal-metaphor" style="margin-top:20px;">
+          <div class="calhead">What Success Looks Like in Your Terminal</div>
+          <div class="calbody">
+            <code>Thought: Let me read ProductController.java and ProductControllerTest.java first...</code><br>
+            <code>Action: read_file({"path": "product-service/src/main/java/com/demo/ecommerce/product/ProductController.java"})</code><br>
+            <code>Action: edit_file(...)</code> &#8594; adds <code>@GetMapping("/count")</code> + MockMvc assertion<br>
+            <code>Action: run_shell({"command": "mvn -B -pl product-service test"})</code> &#8594; <code>exit=0 · Tests run: 5, Failures: 0</code><br>
+            <b><code>[Rosetta] session=20261216-... | turns=5 | total_tokens=9420 (in=8100, out=1320)</code></b>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART B: OFFICIAL SCORED CAPSTONE -->
+    <section class="act" id="official">
+      <div class="actlabel">Track B · Official Scored Capstone (60 Minutes)</div>
+      <h2 class="acttitle">Feature Challenge: Coupon Codes at Checkout (<code>CAPSTONE.md</code>)</h2>
+      <p class="actq">Now reset your clone cleanly (<code>cd workspace && git checkout -- . && git clean -fd</code>) and unleash Rosetta headless on the real cross-service feature shipped inside <code>CAPSTONE.md</code>!</p>
+
+      <div class="explain-grid" style="margin-top:22px;">
+        <div class="explain-card">
+          <h4>SAVE10 <span>10% Off</span></h4>
+          <p>Takes <b>10% off the subtotal</b>, rounded to cents (<code>RoundingMode.HALF_UP</code>). Works on any subtotal. Forgiving input: <code>"  save10 "</code> trims and uppercases to <code>"SAVE10"</code>.</p>
+        </div>
+        <div class="explain-card">
+          <h4>FLAT20 <span>$20.00 Off</span></h4>
+          <p>Takes <b>20.00 off</b> only when subtotal is <b>&ge; 100.00</b>. Below 100.00 returns <b>409 Conflict</b> (<code>success: false</code>, message naming <code>FLAT20</code>) with zero stock/cart changes.</p>
+        </div>
+        <div class="explain-card">
+          <h4>Unknown / Blank Code <span>Early Fail</span></h4>
+          <p>Unknown code (e.g. <code>"BOGUS"</code>) fails <b>before</b> reserving stock or charging payment (409 Conflict). Missing/blank code gives <code>couponCode=null</code>, <code>discountAmount=0</code>.</p>
+        </div>
+      </div>
+
+      <section class="plan" style="margin-top:24px;">
+        <div class="planhead"><h2>Exact 4-Step Scored Capstone Runbook</h2><span class="plantotal">60 Minutes</span></div>
+        <div class="planrow">
+          <div class="planact">Step 1</div>
+          <div>
+            <div class="plantitle">Reset workspace &amp; warm the Maven cache once</div>
+            <div class="planq"><code>cd workspace && git checkout -- . && git clean -fd && mvn -B -Pcapstone test</code><br><i>(6 acceptance tests fail at baseline — that confirms the cache is warm and the tests are wired!)</i></div>
+          </div>
+        </div>
+        <div class="planrow">
+          <div class="planact">Step 2</div>
+          <div>
+            <div class="plantitle">Add your <code>ROSETTA.md</code> &amp; <code>skills/spring-capstone/SKILL.md</code> (Context Engineering!)</div>
+            <div class="planq">This is where Day 2 pays off: two students using the exact same model (<code>gemini-3.1-flash-lite</code>) often differ by <b>2x–3x in tokens</b> depending on how crisp their memory &amp; skill files are!</div>
+          </div>
+        </div>
+        <div class="planrow">
+          <div class="planact">Step 3</div>
+          <div>
+            <div class="plantitle">Run Rosetta headless until <code>mvn -B -Pcapstone test</code> passes (6/6 acceptance)</div>
+            <div class="planq">If your harness hits max turns or crashes, resume the same session with <code>python3 -m rosetta --resume latest --mode allow</code> (turns &amp; tokens add up).</div>
+          </div>
+        </div>
+        <div class="planrow">
+          <div class="planact">Step 4</div>
+          <div>
+            <div class="plantitle">Score your run &amp; post on the Cohort Scoreboard</div>
+            <div class="planq"><code>cd workspace && python3 scripts/capstone_score.py --name &lt;your-name&gt; --tokens &lt;total_tokens&gt; --turns &lt;turns&gt; --offline</code></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="step">
+        <div class="stepnum">Ready-to-Run Phased Prompt for Coupon Checkout</div>
+        <div class="codeblock">
+          <div class="codelabel"><span>Phased Capstone Prompt (Pass to python3 -m rosetta)</span><button class="copybtn" onclick="copyBlock(this, 'cap-coupon-prompt')">Copy Prompt</button></div>
+          <pre id="cap-coupon-prompt">Read CAPSTONE.md and e2e-tests/src/test/java/com/demo/ecommerce/e2e/capstone/CouponCheckoutAcceptanceTest.java first.
+Then implement the Coupon Codes at Checkout feature (SAVE10 and FLAT20) cleanly across common-lib DTOs and order-service:
+1. Plan the exact file edits before modifying code.
+2. Update CheckoutCartRequest, CreateOrderRequest, OrderDto (preserving backwards compatibility where needed) and OrderOrchestrationService.
+3. Validate coupon codes BEFORE reserving stock or charging payment; return 409 Conflict via BusinessRuleException naming the rejected code on unknown codes or FLAT20 below 100.00.
+4. Keep every existing test untouched and run `mvn -B -Pcapstone test` until all 11 tests (including 6/6 acceptance tests) pass.</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART C: MEMORY & SKILL TEMPLATES -->
+    <section class="act" id="memory-skill">
+      <div class="actlabel" style="color:var(--plum);">Track C · Context Engineering Multiplier</div>
+      <h2 class="acttitle">Starter <code>ROSETTA.md</code> &amp; <code>skills/spring-capstone/SKILL.md</code></h2>
+      <p class="actq">Drop these two files into your Rosetta root folder before running the Capstone and watch how much faster Rosetta converges!</p>
+
+      <div class="codeblock">
+        <div class="codelabel"><span>ROSETTA.md (Always-On Project Memory)</span><button class="copybtn" onclick="copyBlock(this, 'cap-mem')">Copy File</button></div>
+        <pre id="cap-mem"># ROSETTA.md — Project Memory for spring-java-microservice-demo
+- Java 17 + Spring Boot 3 multi-module Maven monorepo (common-lib, product-service, order-service, e2e-tests, etc.).
+- Fast module test command: `mvn -B -o -pl &lt;module&gt; test` (after warming Maven cache once).
+- Full Capstone verifier: `mvn -B -o -Pcapstone test` (runs 11 tests including 6 CouponCheckoutAcceptanceTest cases).
+- Always run `mvn -B -o -pl common-lib -am install -DskipTests` if you modify DTO Java records in `common-lib/`.
+- NEVER edit, delete, or skip any existing test file in `e2e-tests/`.</pre>
+      </div>
+
+      <div class="codeblock" style="margin-top:18px;">
+        <div class="codelabel"><span>skills/spring-capstone/SKILL.md (Lazy-Loaded Playbook)</span><button class="copybtn" onclick="copyBlock(this, 'cap-skill')">Copy File</button></div>
+        <pre id="cap-skill">---
+name: spring-capstone
+description: Exact build commands, DTO locations, and Coupon acceptance rules for spring-java-microservice-demo.
+---
+# Spring Capstone Playbook
+
+## Where the Code Lives
+1. `common-lib/src/main/java/com/demo/ecommerce/common/dto/`:
+   - `CheckoutCartRequest.java` (add optional `couponCode`)
+   - `CreateOrderRequest.java` (add optional `couponCode`)
+   - `OrderDto.java` (add `couponCode` and `discountAmount`)
+2. `order-service/src/main/java/com/demo/ecommerce/order/OrderOrchestrationService.java`:
+   - Validate coupon BEFORE reserving inventory or charging payment!
+   - `SAVE10`: 10% off subtotal rounded HALF_UP to 2 decimals.
+   - `FLAT20`: 20.00 off only when subtotal &gt;= 100.00; else throw `BusinessRuleException` (409 Conflict) mentioning `FLAT20`.
+   - Unknown code: throw `BusinessRuleException` (409 Conflict) mentioning the code.
+   - Blank/null code: `couponCode=null`, `discountAmount=BigDecimal.ZERO`.
+
+## Verification Command
+Run `mvn -B -o -Pcapstone test` until all 11 tests (6/6 acceptance tests) pass.</pre>
+      </div>
+    </section>
+
+    <!-- PART D: INTERACTIVE COHORT SCOREBOARD -->
+    <section class="act" id="scoreboard">
+      <div class="actlabel" style="color:var(--ok);">Track D · Live Classroom Leaderboard</div>
+      <h2 class="acttitle">Cohort Scoreboard (Qualified &#8594; Fewest Tokens &#8594; Fewest Turns)</h2>
+      <p class="actq">Add each student's result live on the projector as they finish! Rows automatically rank qualified <code>PASS</code> runs by fewest total tokens.</p>
+
+      <form onsubmit="addScoreRow(event)" style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--paper);">
+        <input id="sb-name" placeholder="Student name" required style="flex:1;min-width:140px;padding:9px 12px;border:1px solid var(--line);border-radius:7px;font:14px var(--sans);">
+        <select id="sb-status" style="padding:9px 12px;border:1px solid var(--line);border-radius:7px;font:14px var(--sans);background:#fff;">
+          <option value="PASS">mvn test: PASS</option>
+          <option value="FAIL">mvn test: FAIL</option>
+        </select>
+        <input id="sb-tokens" type="number" min="0" placeholder="Total tokens" required style="width:145px;padding:9px 12px;border:1px solid var(--line);border-radius:7px;font:14px var(--mono);">
+        <input id="sb-turns" type="number" min="1" placeholder="Turns" required style="width:100px;padding:9px 12px;border:1px solid var(--line);border-radius:7px;font:14px var(--mono);">
+        <button type="submit" class="btn solid">Add to Board</button>
+      </form>
+
+      <div style="margin-top:16px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper);">
+        <table style="width:100%;border-collapse:collapse;font-size:14.5px;">
+          <thead>
+            <tr style="background:var(--soft);border-bottom:1px solid var(--line);text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:0.12em;color:var(--mut);">
+              <th style="padding:12px 14px;">Rank</th>
+              <th style="padding:12px 14px;">Participant</th>
+              <th style="padding:12px 14px;">mvn test</th>
+              <th style="padding:12px 14px;text-align:right;">Total Tokens</th>
+              <th style="padding:12px 14px;text-align:right;">Turns</th>
+            </tr>
+          </thead>
+          <tbody id="cap-board-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="instructor-note" style="margin-top:32px;">
+      <div class="in-badge">&#127908; Instructor Closing Debrief (Final 15 Minutes)</div>
+      <ul>
+        <li><b>Run Track A first (10 min):</b> Have everyone succeed on the tiny <code>GET /api/products/count</code> warm-up so nobody gets stuck on Java/Maven setup during the scored run!</li>
+        <li><b>Compare the top two rows on the Scoreboard:</b> Ask the student with the lowest token count to show their <code>ROSETTA.md</code>, <code>SKILL.md</code>, and whether they used <code>delegate()</code> or truncated noisy Maven output. That comparison is the single best lesson in harness engineering!</li>
+      </ul>
+    </div>
+
+    
+    <section class="vault-section" id="build-vault">
+      <div class="vault-tabs">
+        <div class="vault-tab-group">
+          <button class="vtab on" data-tab="prompt" onclick="openVaultTab('prompt')">Show Prompt <span class="lock-pill open">Ready</span></button>
+          
+        </div>
+        <span style="font-size:12px;color:var(--mut);font-family:var(--mono);">Antigravity Build &amp; Reference</span>
+      </div>
+      <div class="vault-pane on" id="pane-prompt">
+        
+        <p style="font-size:14.5px;color:var(--mut);">Paste this prompt directly into <b>Antigravity</b>. Read every file it generates, run the tests yourself, and ask Antigravity follow-up questions until you can explain every line.</p>
+        <div class="codeblock">
+          <div class="codelabel"><span>Capstone Prompt · Paste into Antigravity</span><button class="copybtn" onclick="copyBlock(this, 'prompt-capstone')">Copy Prompt</button></div>
+          <pre id="prompt-capstone">Use Rosetta (python -m rosetta) on the repo vikas434/spring-java-microservice-demo to build this feature: &lt;feature from the instructor&gt;. Keep going until mvn test passes. At the end, print the total tokens and turns.</pre>
+        </div>
+        
+        
+      </div>
+      
+    </section>
+    
     
 </main>
 <footer>
@@ -615,6 +837,46 @@ function paceToggle() {
   paceTick = setInterval(upd, 1000); upd();
 }
 
+
+var boardRows = [
+  { name: 'Reference Baseline (No Skill)', ok: true, turns: 23, tokens: 155550 },
+  { name: 'Reference + ROSETTA.md + Skill', ok: true, turns: 11, tokens: 64200 }
+];
+function renderBoard() {
+  var tbody = document.getElementById('cap-board-body');
+  if (!tbody) return;
+  var sorted = boardRows.slice().sort(function(a, b){
+    if (a.ok !== b.ok) return a.ok ? -1 : 1;
+    if (a.tokens !== b.tokens) return a.tokens - b.tokens;
+    return a.turns - b.turns;
+  });
+  tbody.innerHTML = sorted.map(function(r, i){
+    var badge = r.ok
+      ? '<span class="lock-pill open">PASS (6/6)</span>'
+      : '<span class="lock-pill locked" style="background:var(--no-bg);color:var(--no);">FAIL</span>';
+    return '<tr style="border-bottom:1px solid var(--line);">' +
+      '<td style="padding:10px 14px;font-family:var(--mono);font-size:13px;">#' + (i + 1) + '</td>' +
+      '<td style="padding:10px 14px;font-weight:600;">' + r.name.replace(/</g,'&lt;') + '</td>' +
+      '<td style="padding:10px 14px;">' + badge + '</td>' +
+      '<td style="padding:10px 14px;font-family:var(--mono);text-align:right;">' + r.tokens.toLocaleString() + '</td>' +
+      '<td style="padding:10px 14px;font-family:var(--mono);text-align:right;">' + r.turns + '</td>' +
+      '</tr>';
+  }).join('');
+}
+function addScoreRow(e) {
+  e.preventDefault();
+  var name = document.getElementById('sb-name').value.trim();
+  var ok = document.getElementById('sb-status').value === 'PASS';
+  var tokens = parseInt(document.getElementById('sb-tokens').value, 10) || 0;
+  var turns = parseInt(document.getElementById('sb-turns').value, 10) || 0;
+  if (!name) return;
+  boardRows.push({ name: name, ok: ok, tokens: tokens, turns: turns });
+  document.getElementById('sb-name').value = '';
+  document.getElementById('sb-tokens').value = '';
+  document.getElementById('sb-turns').value = '';
+  renderBoard();
+}
+window.addEventListener('DOMContentLoaded', function(){ renderBoard(); });
 </script>
 </body>
 </html>

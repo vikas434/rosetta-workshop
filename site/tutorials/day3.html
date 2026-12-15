@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Durability &amp; Orchestration · Rosetta Workshop</title>
+<title>Day 3 · Durability &amp; Orchestration · Rosetta Workshop</title>
 <style>
 :root {
   --bg: #FCFBF7;
@@ -501,31 +501,313 @@ footer {
       <a href="day3.html" class="on">Day 3</a>
       <a href="capstone.html" class="">Capstone</a>
     </nav>
-    
+    <button class="teach-toggle active" onclick="toggleTeach(this)">Hide Teaching Notes</button>
   </div>
 </header>
 <div class="railwrap">
   <div class="rail">
     <span class="raillabel">3-Day Build</span>
-    <a class="lay " href="day1.html"><span class="laynum">1</span>The Loop <span class="lock-pill open">Open</span></a><a class="lay " href="day2.html"><span class="laynum">2</span>Tools, Safety & Context <span class="lock-pill open">Open</span></a><a class="lay on" href="day3.html"><span class="laynum">3</span>Durability & Subagents <span class="lock-pill locked">Locked</span></a><a class="lay " href="capstone.html"><span class="laynum">C</span>Spring Java Capstone <span class="lock-pill locked">Locked</span></a>
+    <a class="lay " href="day1.html"><span class="laynum">1</span>The Loop <span class="lock-pill open">Open</span></a><a class="lay " href="day2.html"><span class="laynum">2</span>Tools, Safety & Context <span class="lock-pill open">Open</span></a><a class="lay on" href="day3.html"><span class="laynum">3</span>Durability & Subagents <span class="lock-pill open">Open</span></a><a class="lay " href="capstone.html"><span class="laynum">C</span>Spring Java Capstone <span class="lock-pill open">Open</span></a>
   </div>
 </div>
 <main>
 
-    <div style="margin-top:24px;">
-      <div class="eyebrow">Day 03 · Session Locked</div>
-      <h1 class="page-title">Durability &amp; Orchestration</h1>
-      <p class="lede">Append-only JSONL sessions that survive kill -9, isolated delegate subagents, the unified Harness class, and python -m rosetta CLI.</p>
-      <p class="meta-strip"><span>Modules: <code>session.py · subagent.py · harness.py · cli.py · __main__.py</code></span></p>
+    <nav class="actnav" style="margin:-28px -28px 28px;">
+      <div class="actnavin">
+        <a href="#act1"><b>I</b> JSONL &amp; Kill -9 Recovery</a>
+        <a href="#act2"><b>II</b> Subagent Isolation (delegate)</a>
+        <a href="#act3"><b>III</b> Unified Harness &amp; CLI</a>
+        <a href="#act4"><b>IV</b> Build &amp; Tag day-3</a>
+        <a href="#build-vault"><b>&#9889;</b> Show Prompt</a>
+      </div>
+    </nav>
+
+    <div>
+      <div class="eyebrow">Day 03 · Final Build Layer · Durability &amp; Orchestration</div>
+      <h1 class="page-title">Surviving Crashes, Delegating Work &amp; Shipping the CLI</h1>
+      <p class="lede">Today all 8 modules snap together into <b>770 lines of pure Python</b>. Your harness will survive <code>kill -9</code> mid-tool-call, resume cleanly without losing a thought, delegate noisy code exploration to isolated subagents, and ship as <code>python -m rosetta</code> — ready for this afternoon's Spring Java Capstone.</p>
+      <div class="meta-strip">
+        <span>Files: <code>session.py · subagent.py · harness.py · cli.py · __main__.py</code></span>
+        <span>·</span>
+        <span>Tag today: <code>day-3</code></span>
+        <span>·</span>
+        <span>Rule: <b>Days 1 &amp; 2 stay 100% green</b></span>
+      </div>
     </div>
 
-    <div class="locked-card" style="margin-top:38px;padding:52px 28px;">
-      <div class="locked-icon">&#128274;</div>
-      <h3>Locked Until Day 03</h3>
-      <p>Your instructor releases one layer a day so everyone builds, tests, tags, and understands each layer before stacking the next one on top.</p>
-      <div style="margin-top:22px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-        <a class="btn solid" href="day1.html">Go to Day 1 · The Loop</a>
-        <a class="btn" href="index.html">Back to Curriculum Overview</a>
+    <div class="action-strip">
+      <div class="action-strip-info"><b>Final Build Day:</b> Wire Days 1–3 into <code>python -m rosetta</code>, prove real <code>kill -9</code> recovery, then run the Capstone!</div>
+      <div class="action-btns">
+        <button class="btn accent" onclick="openVaultTab('prompt')">Show Day 3 Prompt</button>
+        <a class="btn" href="capstone.html">Preview Capstone &#8594;</a>
+        <button class="btn" onclick="openVaultTab('solution')">Show Solution <span class="lock-pill locked">Locked</span></button>
+      </div>
+    </div>
+
+    <section class="plan">
+      <div class="planhead"><h2>Day 3 Morning Lecture &amp; Build Plan</h2><span class="plantotal">95 Minutes</span></div>
+      <div class="planrow">
+        <div class="planact">Act I</div>
+        <div>
+          <div class="plantitle">Crash-proof durability: <code>session.py</code> &amp; live <code>kill -9</code> simulator <span class="planmin">25 min</span></div>
+          <div class="planq">Why append-only JSONL instead of <code>session.json</code>, and how do we heal a dangling <code>tool_call</code> after <code>SIGKILL</code>?</div>
+          <div class="planout">Outcome: Everyone understands <code>fsync</code> JSONL logs + <code>repair_and_load()</code> crash healing.</div>
+        </div>
+      </div>
+      <div class="planrow">
+        <div class="planact">Act II</div>
+        <div>
+          <div class="plantitle">Context hygiene with <code>delegate()</code> subagents <span class="planmin">20 min</span></div>
+          <div class="planq">How do we inspect 15 Java microservices files without filling 70% of our main context window?</div>
+          <div class="planout">Outcome: Ephemeral child loop inheriting parent <code>SecurityPolicy</code> and returning ONLY its final answer.</div>
+        </div>
+      </div>
+      <div class="planrow">
+        <div class="planact">Act III</div>
+        <div>
+          <div class="plantitle">Wiring everything into <code>Harness</code> &amp; <code>python -m rosetta</code> <span class="planmin">20 min</span></div>
+          <div class="planq">How does <code>harness.py</code> compose 8 modules cleanly and emit token + turn stats for the Capstone?</div>
+          <div class="planout">Outcome: Clean CLI supporting <code>"task"</code>, <code>--resume ID</code>, <code>--mode allow|ask|deny</code>, and telemetry output.</div>
+        </div>
+      </div>
+      <div class="planrow">
+        <div class="planact">Act IV</div>
+        <div>
+          <div class="plantitle">Build Day 3 in Antigravity, kill-test &amp; push <code>day-3</code> <span class="planmin">30 min</span></div>
+          <div class="planq">Can your test suite spawn a real subprocess, <code>SIGKILL</code> it mid-task, and resume to completion?</div>
+          <div class="planout">Outcome: Every student tags <code>day-3</code> and is ready for the afternoon Spring Java Capstone!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT I -->
+    <section class="act" id="act1">
+      <div class="actlabel">Act I · 0–25 min</div>
+      <h2 class="acttitle">Crash-Proof Durability: <code>session.py</code></h2>
+      <p class="actq">Why JSONL instead of a single <code>session.json</code> file — and what breaks if the process dies right in the middle of a tool call?</p>
+      <div class="step">
+        <div class="stepnum">Concept 01</div>
+        <h3>Append-only JSONL + Dangling Tool-Call Healing</h3>
+        <p>If you overwrite a single <code>session.json</code> file on every turn and your laptop sleeps or crashes mid-write, you corrupt the entire history. With <b>JSON Lines (<code>.rosetta/sessions/&lt;id&gt;.jsonl</code>)</b>, every message is appended as a single line followed by <code>flush()</code> + <code>os.fsync()</code>. Even a hard <code>kill -9</code> (<code>SIGKILL</code>) leaves every earlier turn intact on disk.</p>
+
+        <figure class="editorial-fig">
+          <img src="figures/day3-session-recovery.jpg" alt="Day 3 session.py diagram showing append-only JSONL, SIGKILL mid-tool crash, and repair_and_load healing on --resume">
+          <figcaption><b>Figure 3.1 — Surviving <code>kill -9</code>:</b> Append-only JSONL preserves prior turns; on <code>--resume</code>, <code>repair_and_load()</code> heals any unanswered tail <code>tool_call</code> so Gemini accepts the resumed conversation cleanly.</figcaption>
+        </figure>
+
+        <div class="cal cal-trap">
+          <div class="calhead">The Subtle Crash Bug Most Engineers Miss</div>
+          <div class="calbody">Suppose Turn 3 logs the assistant message <code>tool_calls: [run_shell("mvn test")]</code> to JSONL, starts running Maven, and gets killed with <code>kill -9</code> <b>before</b> the tool observation is logged. When you run <code>--resume</code>, the transcript ends with an unanswered <code>functionCall</code>! If you hand that straight to Gemini, the API rejects the conversation. <b>Solution:</b> <code>repair_and_load()</code> detects any unanswered <code>tool_calls</code> at the tail of the JSONL and appends a synthetic observation: <code>"Interrupted: process crashed while running run_shell. Inspect current files before retrying."</code></div>
+        </div>
+
+        <!-- Interactive Day 3 Crash & Resume Simulator -->
+        <div class="sim-box">
+          <div class="sim-top">
+            <span class="sim-title">&#9889; Interactive Crash &amp; Resume Simulator · Watch JSONL Survive kill -9</span>
+            <div class="sim-controls">
+              <button onclick="d3Go(0)">1. Start Run</button>
+              <button onclick="d3Go(1)" style="background:#A63A2B;color:#fff;">2. Send kill -9!</button>
+              <button onclick="d3Go(2)" style="background:#1B6B63;color:#fff;">3. --resume Heal</button>
+              <button onclick="d3Go(3)" style="background:#2E6F40;color:#fff;">4. Finish Task</button>
+            </div>
+          </div>
+          <div class="sim-body">
+            <div class="sim-col">
+              <div class="sim-col-label">.rosetta/sessions/20261216-a1b2.jsonl (<span id="d3-step-lbl">Step 1</span>)</div>
+              <div id="d3-jsonl"></div>
+            </div>
+            <div class="sim-col">
+              <div class="sim-col-label">Terminal Output</div>
+              <div class="sim-term" id="d3-term"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="instructor-note">
+          <div class="in-badge">&#127908; How to Teach Act I Live (Board Script + Demo)</div>
+          <ul>
+            <li>Click through buttons <b>1 &#8594; 2 &#8594; 3 &#8594; 4</b> in the simulator above on the projector! Pause at Step 2 and ask: <i>"If we send lines 1–3 directly to Gemini right now, what happens?"</i> (Gemini rejects it because line 3's <code>functionCall</code> has no matching <code>functionResponse</code>!).</li>
+            <li>Then click <b>3. --resume Heal</b> so the room sees why synthetic <code>"Interrupted: process crashed..."</code> recovery is strictly safer than blindly re-executing a half-finished shell command!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT II -->
+    <section class="act" id="act2">
+      <div class="actlabel">Act II · 25–45 min</div>
+      <h2 class="acttitle">Subagent Isolation: <code>subagent.py</code></h2>
+      <p class="actq">Why spin up a second loop inside the same Python process when the parent already has every tool?</p>
+      <div class="step">
+        <div class="stepnum">Concept 02</div>
+        <h3>Context hygiene via <code>delegate(subtask)</code></h3>
+        <p>In this afternoon's Capstone, <code>spring-java-microservice-demo</code> has <b>9 Maven modules and 50+ Java files</b>. If your main agent reads 15 DTOs and controllers directly in the main loop, your context window fills up with raw Java boilerplate before you write a single edit. Calling <code>delegate("Inspect common-lib DTOs and OrderOrchestrationService and report exact field names")</code> spins up a <b>fresh loop with a small context</b>, lets the subagent do all the noisy reading, discards its scratchpad, and returns <b>only a concise final answer</b> to the parent!</p>
+
+        <figure class="editorial-fig">
+          <img src="figures/day3-subagent-isolation.jpg" alt="Day 3 subagent.py diagram showing Parent Harness delegating noisy file searches to an ephemeral Fresh Subagent Loop">
+          <figcaption><b>Figure 3.2 — Context Isolation with <code>delegate()</code>:</b> Subagents inherit the parent's <code>SecurityPolicy</code> (same <code>workspace/</code> jail!), never write to <code>.rosetta/sessions/</code>, and return only their final answer.</figcaption>
+        </figure>
+
+        <div class="instructor-note">
+          <div class="in-badge">&#127908; Teaching Analogy for Subagents</div>
+          <ul>
+            <li><b>Say at the board:</b> <i>"Delegation is sending a junior engineer into the archives for 10 minutes and asking them to come back with a 3-bullet memo — NOT dumping 15 filing cabinets onto your desk!"</i></li>
+            <li><b>Two non-negotiable invariants to highlight:</b> (1) Subagents inherit the parent's <code>SecurityPolicy</code> so delegation is never a jailbreak; (2) Subagents never write a JSONL session file so <code>--resume latest</code> always resumes the parent!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT III -->
+    <section class="act" id="act3">
+      <div class="actlabel">Act III · 45–65 min</div>
+      <h2 class="acttitle">Composing <code>Harness</code> &amp; <code>python -m rosetta</code></h2>
+      <p class="actq">Notice how <code>harness.py</code> invents zero new algorithms — it simply wires your 8 small modules into one clean object and CLI.</p>
+      <div class="step">
+        <div class="stepnum">Concept 03</div>
+        <h3>770 lines, 13 files, one command line</h3>
+
+        <figure class="editorial-fig">
+          <img src="figures/day3-harness-architecture.jpg" alt="Day 3 Complete 770-Line Rosetta Architecture showing __main__.py -> cli.py -> Harness wiring all 8 modules">
+          <figcaption><b>Figure 3.3 — The Complete Rosetta Architecture:</b> Every layer from Days 1, 2, and 3 composes cleanly inside <code>Harness</code> and runs headlessly from <code>python -m rosetta</code>.</figcaption>
+        </figure>
+
+        <div class="codeblock">
+          <div class="codelabel"><span>CLI Invocation &amp; Capstone Telemetry</span></div>
+          <pre>python3 -m rosetta "Add GET /api/products/count and run mvn test" --mode allow
+python3 -m rosetta --resume latest --mode allow
+python3 -m rosetta "Inspect order-service without changing files" --mode deny
+
+# Prints at completion (ready for Capstone scoring!):
+[Rosetta] session=20261216-052500-a1b2c3d4 | turns=6 | total_tokens=5420 (in=4610, out=810)</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHECKPOINT -->
+    <section class="check">
+      <div class="ckhead">
+        <h3>Day 3 Quick Check</h3>
+        <span class="cknote">Score: <b id="score">0</b> / 4 · Answer before copying the Day 3 prompt</span>
+      </div>
+      <div class="item" id="d3q1">
+        <p class="q">1. Why shouldn't a <code>delegate</code> subagent create its own session JSONL file in <code>.rosetta/sessions/</code>?</p>
+        <div class="opts">
+          <button class="opt" data-ok="1" onclick="pick(this,'d3q1')"><span class="optltr">A</span>Because <code>--resume latest</code> would accidentally wake up inside a finished or partial child helper instead of the user's main task</button>
+          <button class="opt" data-ok="0" onclick="pick(this,'d3q1')"><span class="optltr">B</span>Because Python only allows one open file per directory</button>
+          <button class="opt" data-ok="0" onclick="pick(this,'d3q1')"><span class="optltr">C</span>Because subagents do not use messages[]</button>
+        </div>
+        <div class="why" hidden><b>Exactly:</b> Subagents are ephemeral function calls from the parent's perspective; only the parent's <code>delegate</code> call and final answer belong in the durable session log.</div>
+      </div>
+      <div class="item" id="d3q2">
+        <p class="q">2. When a process is killed with <code>SIGKILL</code> mid-tool-call, what does <code>Session.repair_and_load()</code> do on <code>--resume</code>?</p>
+        <div class="opts">
+          <button class="opt" data-ok="0" onclick="pick(this,'d3q2')"><span class="optltr">A</span>Deletes the entire session file and starts over from Turn 1</button>
+          <button class="opt" data-ok="1" onclick="pick(this,'d3q2')"><span class="optltr">B</span>Appends an <code>"Interrupted: process crashed..."</code> tool observation for any dangling <code>tool_calls</code> so the transcript stays valid and the model can inspect workspace state</button>
+          <button class="opt" data-ok="0" onclick="pick(this,'d3q2')"><span class="optltr">C</span>Automatically re-runs every shell command from Turn 1</button>
+        </div>
+        <div class="why" hidden><b>Right:</b> Blindly re-running an interrupted command could double-apply side effects; telling the model it was interrupted lets it inspect current files and resume safely.</div>
+      </div>
+      <div class="item" id="d3q3">
+        <p class="q">3. If the parent Harness is running in <code>--mode deny</code> and calls <code>delegate("Edit OrderController.java")</code>, what must happen?</p>
+        <div class="opts">
+          <button class="opt" data-ok="0" onclick="pick(this,'d3q3')"><span class="optltr">A</span>The subagent edits the file because it has its own fresh loop</button>
+          <button class="opt" data-ok="1" onclick="pick(this,'d3q3')"><span class="optltr">B</span>The edit is blocked — subagents inherit the parent's <code>SecurityPolicy</code> so delegation can never bypass the jail or permission mode</button>
+          <button class="opt" data-ok="0" onclick="pick(this,'d3q3')"><span class="optltr">C</span>The parent automatically upgrades to <code>allow</code> mode</button>
+        </div>
+        <div class="why" hidden><b>Correct:</b> Security boundaries are inherited down the delegation tree!</div>
+      </div>
+      <div class="item" id="d3q4">
+        <p class="q">4. Why do we track token usage across BOTH the parent loop AND subagents in <code>Harness</code>?</p>
+        <div class="opts">
+          <button class="opt" data-ok="1" onclick="pick(this,'d3q4')"><span class="optltr">A</span>Because subagents still call Gemini and consume real tokens — accurate Capstone scoring counts total tokens across the whole run</button>
+          <button class="opt" data-ok="0" onclick="pick(this,'d3q4')"><span class="optltr">B</span>Because subagent calls are free on Gemini</button>
+          <button class="opt" data-ok="0" onclick="pick(this,'d3q4')"><span class="optltr">C</span>Only to display colorful terminal output</button>
+        </div>
+        <div class="why" hidden><b>Spot on:</b> Honest engineering telemetry accounts for every API call, parent and child alike!</div>
+      </div>
+    </section>
+
+    <!-- ACT IV -->
+    <section class="act" id="act4">
+      <div class="actlabel">Act IV · 65–95 min · Build Together &amp; Tag day-3</div>
+      <h2 class="acttitle">Build Day 3 in Antigravity, Kill-Test &amp; Ship <code>day-3</code></h2>
+      <p class="actq">Paste the Day 3 prompt below into Antigravity on top of your green Day 2 repo. Before heading to the Capstone, confirm all 3 days' tests pass together!</p>
+
+      <div class="instructor-note">
+        <div class="in-badge">&#127891; Step-by-Step Build-With-Me Facilitation (Minutes 65–95)</div>
+        <ul>
+          <li><b>Minute 65–78 (Generate &amp; inspect):</b> Have students paste the Day 3 Prompt into Antigravity. Walk around and verify their crash test actually spawns a real child process, calls <code>proc.kill()</code> (<code>SIGKILL</code>), and resumes from <code>.rosetta/sessions/</code>!</li>
+          <li><b>Minute 78–86 (Live CLI smoke test):</b> Have every student run <code>python3 -m rosetta "List files in workspace and summarize" --mode deny</code> and confirm it prints turns &amp; total tokens at the end.</li>
+          <li><b>Minute 86–95 (Tag &amp; push <code>day-3</code>):</b> Run the End-of-Day command below, then transition directly to the <a href="capstone.html"><b>Spring Java Capstone</b></a>!</li>
+        </ul>
+      </div>
+    </section>
+
+    
+    <section class="vault-section" id="build-vault">
+      <div class="vault-tabs">
+        <div class="vault-tab-group">
+          <button class="vtab on" data-tab="prompt" onclick="openVaultTab('prompt')">Show Prompt <span class="lock-pill open">Ready</span></button>
+          <button class="vtab" data-tab="solution" onclick="openVaultTab('solution')">Show Solution <span class="lock-pill locked">Locked</span></button>
+        </div>
+        <span style="font-size:12px;color:var(--mut);font-family:var(--mono);">Antigravity Build &amp; Reference</span>
+      </div>
+      <div class="vault-pane on" id="pane-prompt">
+        
+        <p style="font-size:14.5px;color:var(--mut);">Paste this prompt directly into <b>Antigravity</b>. Read every file it generates, run the tests yourself, and ask Antigravity follow-up questions until you can explain every line.</p>
+        <div class="codeblock">
+          <div class="codelabel"><span>Day 3 Prompt · Paste into Antigravity</span><button class="copybtn" onclick="copyBlock(this, 'prompt-day3')">Copy Prompt</button></div>
+          <pre id="prompt-day3">Continue Rosetta. Today is Day 3. Keep Days 1 and 2 working.
+
+session.py: write every message to an append-only JSONL file in .rosetta/sessions/. A run can resume after a crash. Test it by killing the process mid-task and resuming.
+
+subagent.py: a delegate tool that starts a fresh loop with its own small context and returns only its final answer.
+
+harness.py: one Harness class that wires together provider, loop, tools, security, context, memory, skills and session.
+
+cli.py and __main__.py: python -m rosetta &quot;task&quot; [--resume ID] [--mode allow|ask|deny]
+
+Add tests. Update the README with a &quot;Day 3&quot; section. Run all tests and show me they pass.</pre>
+        </div>
+        
+            <h4 style="margin-top:22px;font-size:14.5px;">End-of-Day Commit, Tag &amp; Push</h4>
+            <p style="font-size:13.5px;color:var(--mut);margin-top:4px;">Run this only after all unit tests pass and you've verified no API key is in any file:</p>
+            <div class="codeblock">
+              <div class="codelabel"><span>Terminal · End of Day 3</span><button class="copybtn" onclick="copyBlock(this, 'eod-day3')">Copy Command</button></div>
+              <pre id="eod-day3">git add . &amp;&amp; git commit -m &quot;Day 3: sessions, subagents, CLI&quot; &amp;&amp; git tag day-3 &amp;&amp; git push origin main --tags</pre>
+            </div>
+            
+        
+      </div>
+      
+            <div class="vault-pane" id="pane-solution">
+              <div class="locked-card">
+                <div class="locked-icon">&#128274;</div>
+                <h3>Day 3 Reference Solution is Locked</h3>
+                <p>Build your own harness first by pasting today's prompt into Antigravity, running your tests, and pushing tag <code>day-3</code>. The instructor unlocks reference solutions after evening tag verification.</p>
+              </div>
+            </div>
+            
+    </section>
+    
+    
+        <div style="margin-top:40px;padding:24px 26px;border:2px solid var(--ok);border-radius:12px;background:var(--ok-bg);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
+          <div>
+            <div class="eyebrow" style="color:var(--ok);">Final Afternoon · Live Proof of Agency</div>
+            <p style="font-size:15.5px;margin-top:4px;">Once your <code>day-3</code> tests pass and <code>python3 -m rosetta</code> runs cleanly, head straight to the <b>Spring Java Capstone</b> — try the 5-minute warm-up example, then run the scored <code>SAVE10 / FLAT20</code> challenge!</p>
+          </div>
+          <a class="btn solid" href="capstone.html">Open Capstone Challenge &#8594;</a>
+        </div>
+        
+
+    <div class="pace" id="pace">
+      <div class="pacehead"><span id="paceclock">0:00</span><button id="pacebtn" onclick="paceToggle()">Start class</button></div>
+      <div class="pacelist">
+        <div class="pacerow" data-start="0" data-end="25"><span>Act I · JSONL &amp; Kill -9</span><span>0–25m</span></div>
+        <div class="pacerow" data-start="25" data-end="45"><span>Act II · Subagent delegate()</span><span>25–45m</span></div>
+        <div class="pacerow" data-start="45" data-end="65"><span>Act III · Harness &amp; CLI</span><span>45–65m</span></div>
+        <div class="pacerow" data-start="65" data-end="95"><span>Act IV · Build &amp; Tag day-3</span><span>65–95m</span></div>
       </div>
     </div>
     
@@ -615,6 +897,75 @@ function paceToggle() {
   paceTick = setInterval(upd, 1000); upd();
 }
 
+
+var D3_STEPS = [
+  {
+    lbl: 'Step 1 · Normal Turn 1 Running',
+    jsonl: [
+      {cls:'tool', txt:'1. {"role":"system","content":"You are Rosetta..."}'},
+      {cls:'user', txt:'2. {"role":"user","content":"Add GET /api/products/count and run mvn test"}'},
+      {cls:'assistant', txt:'3. {"role":"assistant","tool_calls":[{"name":"run_shell","args":{"command":"mvn test"}}]}'}
+    ],
+    term: '> python3 -m rosetta "Add GET /api/products/count and run mvn test"\n' +
+          '[session=20261216-a1b2] fsync line 1..3 to .rosetta/sessions/20261216-a1b2.jsonl\n' +
+          'Thought: Let me run mvn test first to see the baseline.\n' +
+          'Action: run_shell({"command": "mvn test"})\n' +
+          '... Maven is currently compiling in child process (PID 48219) ...'
+  },
+  {
+    lbl: 'Step 2 · SIGKILL (kill -9) Hits Mid-Tool!',
+    jsonl: [
+      {cls:'tool', txt:'1. {"role":"system","content":"You are Rosetta..."}'},
+      {cls:'user', txt:'2. {"role":"user","content":"Add GET /api/products/count and run mvn test"}'},
+      {cls:'assistant', txt:'3. {"role":"assistant","tool_calls":[{"name":"run_shell",...}]}  <-- DANGLING! NO TOOL RESULT!'}
+    ],
+    term: '$ kill -9 48219\n' +
+          'Killed: 9   (Process died abruptly before tool observation was written!)\n\n' +
+          'Notice: Lines 1-3 survived safely on disk thanks to append-only JSONL + os.fsync(),\n' +
+          'but line 3 ends on an unanswered tool_call — Gemini would reject this transcript if sent raw!'
+  },
+  {
+    lbl: 'Step 3 · --resume Heals Dangling Call',
+    jsonl: [
+      {cls:'tool', txt:'1. {"role":"system","content":"You are Rosetta..."}'},
+      {cls:'user', txt:'2. {"role":"user","content":"Add GET /api/products/count and run mvn test"}'},
+      {cls:'assistant', txt:'3. {"role":"assistant","tool_calls":[{"name":"run_shell",...}]}'},
+      {cls:'tool', txt:'4. {"role":"tool","name":"run_shell","content":"Interrupted: process crashed while running run_shell. Inspect current files before retrying."}'}
+    ],
+    term: '> python3 -m rosetta --resume latest --mode allow\n' +
+          '[Session.repair_and_load()] Detected 1 unanswered tool_call at tail of 20261216-a1b2.jsonl\n' +
+          '[Session.repair_and_load()] Appended synthetic recovery observation (line 4) & fsynced.\n' +
+          'Transcript is now 100% valid — sending back to gemini-3.1-flash-lite!'
+  },
+  {
+    lbl: 'Step 4 · Agent Recovers & Finishes Cleanly',
+    jsonl: [
+      {cls:'tool', txt:'1..3. [Original prompt + assistant call preserved]'},
+      {cls:'tool', txt:'4. {"role":"tool","content":"Interrupted: process crashed..."}'},
+      {cls:'assistant', txt:'5. {"role":"assistant","tool_calls":[{"name":"edit_file",...},{"name":"run_shell","args":{"command":"mvn test"}}]}'},
+      {cls:'tool', txt:'6. {"role":"tool","content":"exit=0\\nTests run: 6, Failures: 0"}'},
+      {cls:'assistant', txt:'7. {"role":"assistant","content":"Recovered after interruption. Endpoint added and mvn test passed!"}'}
+    ],
+    term: 'Thought: The previous run crashed mid-test. Let me finish editing and re-run mvn test.\n' +
+          'Action: run_shell({"command": "mvn test"})\n' +
+          'Observation: exit=0  Tests run: 6, Failures: 0\n' +
+          'Answer: Recovered after interruption. Endpoint added and mvn test passed!\n' +
+          '[Rosetta] session=20261216-a1b2 | turns=3 | total_tokens=4180 (in=3520, out=660)'
+  }
+];
+var d3Idx = 0;
+function renderD3Sim() {
+  var el = document.getElementById('d3-jsonl');
+  if (!el) return;
+  var s = D3_STEPS[d3Idx];
+  document.getElementById('d3-step-lbl').textContent = s.lbl;
+  el.innerHTML = s.jsonl.map(function(m){
+    return '<div class="msg-pill ' + m.cls + '">' + m.txt.replace(/</g,'&lt;') + '</div>';
+  }).join('');
+  document.getElementById('d3-term').textContent = s.term;
+}
+function d3Go(idx) { d3Idx = idx; renderD3Sim(); }
+window.addEventListener('DOMContentLoaded', function(){ renderD3Sim(); });
 </script>
 </body>
 </html>

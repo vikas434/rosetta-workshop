@@ -7,15 +7,15 @@
   "day2": {
     "tutorial": true,
     "show_prompt": true,
-    "show_solution": false
+    "show_solution": true
   },
   "day3": {
-    "tutorial": false,
-    "show_prompt": false,
+    "tutorial": true,
+    "show_prompt": true,
     "show_solution": false
   },
   "capstone": {
-    "tutorial": false,
-    "show_prompt": false
+    "tutorial": true,
+    "show_prompt": true
   }
 }
