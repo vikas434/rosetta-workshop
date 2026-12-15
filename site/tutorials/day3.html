@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Durability &amp; Orchestration · Rosetta Workshop</title>
+<title>Day 3 · Durability &amp; Orchestration · Rosetta Workshop</title>
 <style>
 :root {
   --bg: #FCFBF7;
@@ -501,34 +501,354 @@ footer {
       <a href="day3.html" class="on">Day 3</a>
       <a href="capstone.html" class="">Capstone</a>
     </nav>
-    
+    <button class="teach-toggle active" onclick="toggleTeach(this)">Hide Teaching Notes</button>
   </div>
 </header>
 <div class="railwrap">
   <div class="rail">
     <span class="raillabel">3-Day Build</span>
-    <a class="lay " href="day1.html"><span class="laynum">1</span>The Loop <span class="lock-pill open">Open</span></a><a class="lay " href="day2.html"><span class="laynum">2</span>Tools, Safety & Context <span class="lock-pill open">Open</span></a><a class="lay on" href="day3.html"><span class="laynum">3</span>Durability & Subagents <span class="lock-pill locked">Locked</span></a><a class="lay " href="capstone.html"><span class="laynum">C</span>Spring Java Capstone <span class="lock-pill locked">Locked</span></a>
+    <a class="lay " href="day1.html"><span class="laynum">1</span>The Loop <span class="lock-pill open">Open</span></a><a class="lay " href="day2.html"><span class="laynum">2</span>Tools, Safety & Context <span class="lock-pill open">Open</span></a><a class="lay on" href="day3.html"><span class="laynum">3</span>Durability & Subagents <span class="lock-pill open">Open</span></a><a class="lay " href="capstone.html"><span class="laynum">C</span>Spring Java Capstone <span class="lock-pill open">Open</span></a>
   </div>
 </div>
 <main>
 
-    <div style="margin-top:24px;">
-      <div class="eyebrow">Day 03 · Session Locked</div>
-      <h1 class="page-title">Durability &amp; Orchestration</h1>
-      <p class="lede">Append-only JSONL sessions that survive kill -9, isolated delegate subagents, the unified Harness class, and python -m rosetta CLI.</p>
-      <p class="meta-strip"><span>Modules: <code>session.py · subagent.py · harness.py · cli.py · __main__.py</code></span></p>
-    </div>
+    <nav class="actnav" style="margin:-28px -28px 28px;">
+      <div class="actnavin">
+        <a href="#act1"><b>I</b> Sub-agents</a>
+        <a href="#act2"><b>II</b> Triage and fix loop</a>
+        <a href="#act3"><b>III</b> Sessions, Harness, CLI</a>
+        <a href="#act4"><b>IV</b> The verifier</a>
+        <a href="#act5"><b>V</b> Capstone</a>
+        <a href="#build-vault"><b>&#9889;</b> Show Prompts</a>
+      </div>
+    </nav>
 
-    <div class="locked-card" style="margin-top:38px;padding:52px 28px;">
-      <div class="locked-icon">&#128274;</div>
-      <h3>Locked Until Day 03</h3>
-      <p>Your instructor releases one layer a day so everyone builds, tests, tags, and understands each layer before stacking the next one on top.</p>
-      <div style="margin-top:22px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-        <a class="btn solid" href="day1.html">Go to Day 1 · The Loop</a>
-        <a class="btn" href="index.html">Back to Curriculum Overview</a>
+    <div>
+      <div class="eyebrow">Day 03 · Layer 3 · Durability &amp; Orchestration</div>
+      <h1 class="page-title">Sub-agents, a Triage and Fix Loop, Sessions &amp; a Headless CLI</h1>
+      <p class="lede">After Day 2, Rosetta can read, edit and run commands safely. Today it learns to hand a messy job to a <b>sub-agent</b> with a clean context, to work through an issue as a <b>small graph</b> where code decides what runs next, to <b>survive a crash</b> by writing every message to a JSONL session, and to run <b>headless</b> from one command. At 2:00 you point it at a real Spring Boot repo for the capstone.</p>
+      <div class="meta-strip">
+        <span>Files: <code>subagent.py · flow.py · session.py · harness.py · client.py · __main__.py</code></span>
+        <span>·</span>
+        <span>Tag before the capstone: <code>day-3</code></span>
+        <span>·</span>
+        <span>Rule: <b>All Day 1 and Day 2 tests stay green</b></span>
       </div>
     </div>
-    
+
+    <div class="action-strip">
+      <div class="action-strip-info"><b>Today's Build:</b> three prompts, one per morning session. Paste each into Antigravity when its session starts, and keep every earlier test passing.</div>
+      <div class="action-btns">
+        <button class="btn accent" onclick="openVaultTab('prompt')">Show Day 3 Prompts</button>
+        <button class="btn" onclick="openVaultTab('solution')">Show Solution <span class="lock-pill locked">Locked</span></button>
+      </div>
+    </div>
+
+    <section class="plan">
+      <div class="planhead"><h2>Today's Plan</h2><span class="plantotal">9:50 to 3:00</span></div>
+      <div class="planrow">
+        <div class="planact">9:50</div>
+        <div>
+          <div class="plantitle">Sub-agents: <code>subagent.py</code> <span class="planmin">Prompt A</span></div>
+          <div class="planq">How does a child agent explore forty files without filling the parent's window?</div>
+          <div class="planout">Outcome: a <code>delegate(task)</code> tool. The child starts empty, and only its final report comes back.</div>
+        </div>
+      </div>
+      <div class="planrow">
+        <div class="planact">10:40</div>
+        <div>
+          <div class="plantitle">Loop to graph: the triage and fix loop, <code>flow.py</code> <span class="planmin">Prompt B</span></div>
+          <div class="planq">When should code, not the model, decide what happens next?</div>
+          <div class="planout">Outcome: TRIAGE, FIX, VERIFY, and back to FIX with the failing output, a fixed number of times.</div>
+        </div>
+      </div>
+      <div class="planrow">
+        <div class="planact">11:30</div>
+        <div>
+          <div class="plantitle">Durability: <code>session.py</code>, <code>harness.py</code>, <code>client.py</code> <span class="planmin">Prompt C</span></div>
+          <div class="planq">What does Rosetta need to pick up after <code>kill -9</code>, and to run with nobody watching?</div>
+          <div class="planout">Outcome: JSONL sessions with resume, one <code>Harness</code> class, and <code>python -m rosetta -p ... --stats</code>.</div>
+        </div>
+      </div>
+      <div class="planrow">
+        <div class="planact">1:30</div>
+        <div>
+          <div class="plantitle">Evals: the verifier is code</div>
+          <div class="planq">Who decides that the work is done: the model, or a test?</div>
+          <div class="planout">Outcome: you know exactly which command will judge your capstone run.</div>
+        </div>
+      </div>
+      <div class="planrow">
+        <div class="planact">2:00</div>
+        <div>
+          <div class="plantitle">Capstone: your harness builds a feature in a Java repo, headless</div>
+          <div class="planq">Same feature, same model for everyone. Whose harness passes the tests with the fewest tokens?</div>
+          <div class="planout">Outcome: a SCORE line in the class chat. See the <a href="capstone.html">capstone page</a>.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT I -->
+    <section class="act" id="act1">
+      <div class="actlabel">Act I · 9:50 · Prompt A</div>
+      <h2 class="acttitle">Sub-agents: a fresh context for a messy job (<code>subagent.py</code>)</h2>
+      <p class="actq">Exploring a repo means reading many files that turn out not to matter. Why should the parent pay for them on every later turn?</p>
+
+      <div class="step">
+        <div class="stepnum">Concept 01</div>
+        <h3>The child explores. The parent gets the report.</h3>
+        <p>Remember Day 1: the model is stateless, so every turn sends the whole message list again. If the main agent reads forty files to find one bug, those forty files ride along on every turn after that. A <b>sub-agent</b> is a second run of the same loop with its <b>own empty message list</b>. The parent calls a tool, <code>delegate(task)</code>. The child reads what it needs, and only its <b>final answer</b> comes back as the tool result. The forty files never enter the parent's window.</p>
+        <p>Three rules keep it safe and cheap:</p>
+        <ul style="margin:8px 0 0 20px;font-size:14.5px;display:flex;flex-direction:column;gap:6px;">
+          <li>The child cannot see the conversation, so the task must say everything it needs: the goal, the files, the limits and what to report.</li>
+          <li>The child gets the same tools and the same security gate, except <code>delegate</code> itself. No grandchildren: a depth cap keeps one bad plan from spawning a tree of agents.</li>
+          <li>The child uses the same chat function, so its calls count in the same totals. A sub-agent saves context, not money: you still pay for what it reads.</li>
+        </ul>
+
+        <div class="cal cal-metaphor">
+          <div class="calhead">When to delegate</div>
+          <div class="calbody">Delegate a job whose <i>work</i> is long but whose <i>answer</i> is short: "find where checkout prices are computed and name the method". Do not delegate a job whose answer is the whole point of the conversation, such as an edit you then need to reason about line by line.</div>
+        </div>
+
+        <div class="instructor-note">
+          <div class="in-badge">&#127908; How to Teach Act I</div>
+          <ul>
+            <li><b>Show the window:</b> run the same "find the bug" task twice, once directly and once through <code>delegate</code>, and compare the parent's input tokens on its last turn.</li>
+            <li><b>Ask the room:</b> <i>"The child read 40 files. Did we save tokens overall?"</i> No: the child paid for them once. We saved them on every later turn of the parent.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT II -->
+    <section class="act" id="act2">
+      <div class="actlabel">Act II · 10:40 · Prompt B</div>
+      <h2 class="acttitle">From loop to graph: the triage and fix loop (<code>flow.py</code>)</h2>
+      <p class="actq">The loop lets the model decide everything. For a known kind of job, which decisions should move into code?</p>
+
+      <div class="step">
+        <div class="stepnum">Concept 02</div>
+        <h3>Three steps. Code picks the next one.</h3>
+        <p>Fixing an issue always has the same shape, so we write the shape down as a tiny graph:</p>
+        <div class="explain-grid">
+          <div class="explain-card">
+            <h4>TRIAGE <span>read-only child</span></h4>
+            <p>Reads the issue and the code, and returns a short plan: which files to change and why. It runs in <code>deny</code> mode, so it cannot edit anything.</p>
+          </div>
+          <div class="explain-card">
+            <h4>FIX <span>child with write tools</span></h4>
+            <p>Gets the issue, the plan and, from round 2 on, the last failing test output. It changes the code.</p>
+          </div>
+          <div class="explain-card">
+            <h4>VERIFY <span>plain code, no model</span></h4>
+            <p>Runs the test command. Exit code 0 means done. Anything else sends the last 3,000 characters of output back to FIX.</p>
+          </div>
+          <div class="explain-card">
+            <h4>STOP <span>a fixed budget</span></h4>
+            <p>At most <code>max_rounds</code> FIX and VERIFY rounds. Then it reports what passed, what did not, and the last output.</p>
+          </div>
+        </div>
+        <p style="margin-top:16px;">The model still does the hard part, reading and writing code. What changed is who decides "are we done?". In a loop the model says so. In <code>flow.py</code> the test command says so, and the model cannot talk its way past a red test.</p>
+
+        <div class="cal cal-trap">
+          <div class="calhead">The usual mistake</div>
+          <div class="calbody">Letting FIX run the tests and report "all green" in its own words, then trusting that sentence. Always run VERIFY yourself, in code, and read the exit code.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT III -->
+    <section class="act" id="act3">
+      <div class="actlabel">Act III · 11:30 · Prompt C</div>
+      <h2 class="acttitle">Durability and a headless CLI (<code>session.py</code>, <code>harness.py</code>, <code>client.py</code>)</h2>
+      <p class="actq">A long run dies at turn 27. What must be on disk so that the next start carries on instead of starting over?</p>
+
+      <div class="step">
+        <div class="stepnum">Concept 03</div>
+        <h3>One JSON line per message, written before anything else happens</h3>
+        <p><code>session.py</code> appends every message to <code>.rosetta/sessions/&lt;id&gt;.jsonl</code> the moment it exists, then flushes and calls <code>fsync</code>, so a crash loses at most the line being written. Loading the file back needs two repairs:</p>
+        <ul style="margin:8px 0 0 20px;font-size:14.5px;display:flex;flex-direction:column;gap:6px;">
+          <li><b>A torn last line.</b> If the process died halfway through writing, the last line is not valid JSON. Drop it.</li>
+          <li><b>A tool call that never ran.</b> If the last assistant message asked for tools and the process died before they ran, answer each one with "interrupted before this ran". Gemini rejects a conversation where a tool call has no result.</li>
+        </ul>
+      </div>
+
+      <div class="step">
+        <div class="stepnum">Concept 04</div>
+        <h3>One <code>Harness</code>, one command</h3>
+        <p><code>harness.py</code> wires the pieces from all three days into one class: provider, tools, the security jail at the work folder, compaction, <code>ROSETTA.md</code>, skills from <code>skills/</code>, <code>delegate</code> and the session. It also <b>counts</b>: one turn per model call in the main loop, and input and output tokens for every call, children included. <code>client.py</code> puts a command line on top:</p>
+        <div class="codeblock">
+          <div class="codelabel"><span>Terminal · headless run</span><button class="copybtn" onclick="copyBlock(this, 'cmd-headless')">Copy</button></div>
+          <pre id="cmd-headless">python -m rosetta -p "Add a unit test for read_file" --workdir workspace/demo --mode allow --session demo --stats 2&gt; run.log</pre>
+        </div>
+        <p>With <code>-p</code> there is nobody to answer an <code>ask</code> prompt, so <code>ask</code> becomes <code>deny</code>. A headless run must never wait for input. <code>--stats</code> prints one JSON line on stderr at the end, which the capstone scorer reads:</p>
+        <div class="codeblock">
+          <div class="codelabel"><span>The last line of run.log</span></div>
+          <pre>{"turns": 23, "input_tokens": 151240, "output_tokens": 4310}</pre>
+        </div>
+
+        <div class="instructor-note">
+          <div class="in-badge">&#127908; Live demo: kill it, resume it</div>
+          <ul>
+            <li>Start a task with <code>--session demo</code>, press Ctrl+C (or <code>kill -9</code> the process) in the middle, then run the same command again. The second run reads the session, repairs it and carries on.</li>
+            <li>Open the JSONL file and show the class one line per message. Ask: <i>"What would we lose if we wrote the file only at the end?"</i></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT IV -->
+    <section class="act" id="act4">
+      <div class="actlabel">Act IV · 1:30 · Evals</div>
+      <h2 class="acttitle">The verifier is code</h2>
+      <p class="actq">Your harness says "done". How do you know?</p>
+
+      <div class="step">
+        <div class="stepnum">Concept 05</div>
+        <h3>Check with code first, a model only for what code cannot see</h3>
+        <p>The 1:30 session builds a checker in the course lab. The lesson for Rosetta is the same one as VERIFY in <code>flow.py</code>: the cheapest and most honest judge is a command with an exit code. In the capstone that command is <code>mvn -B -Pcapstone test</code>. Put it at the end of your prompt, and in your skill, so your harness runs it before it stops.</p>
+      </div>
+    </section>
+
+    <!-- CHECKPOINT -->
+    <section class="check">
+      <div class="ckhead">
+        <h3>Day 3 Quick Check</h3>
+        <span class="cknote">Score: <b id="score">0</b> / 4</span>
+      </div>
+      <div class="item" id="d3q1">
+        <p class="q">1. A sub-agent reads 40 files and finds the bug. What goes into the parent's messages?</p>
+        <div class="opts">
+          <button class="opt" data-ok="0" onclick="pick(this,'d3q1')"><span class="optltr">A</span>All 40 files, so the parent can check the child's work</button>
+          <button class="opt" data-ok="1" onclick="pick(this,'d3q1')"><span class="optltr">B</span>Only the child's final report, as the result of the <code>delegate</code> call</button>
+          <button class="opt" data-ok="0" onclick="pick(this,'d3q1')"><span class="optltr">C</span>Nothing at all</button>
+        </div>
+        <div class="why" hidden><b>Right:</b> the child's messages stay in the child. The parent pays only for the report, on every later turn.</div>
+      </div>
+      <div class="item" id="d3q2">
+        <p class="q">2. In <code>flow.py</code>, who decides whether to go back to FIX?</p>
+        <div class="opts">
+          <button class="opt" data-ok="0" onclick="pick(this,'d3q2')"><span class="optltr">A</span>The FIX agent, when it says the tests pass</button>
+          <button class="opt" data-ok="1" onclick="pick(this,'d3q2')"><span class="optltr">B</span>Plain code, from the test command's exit code, up to <code>max_rounds</code></button>
+          <button class="opt" data-ok="0" onclick="pick(this,'d3q2')"><span class="optltr">C</span>The TRIAGE agent</button>
+        </div>
+        <div class="why" hidden><b>Right:</b> moving that one decision into code is what turns the loop into a graph.</div>
+      </div>
+      <div class="item" id="d3q3">
+        <p class="q">3. Rosetta is killed while it writes a line to the session file. What happens on the next start?</p>
+        <div class="opts">
+          <button class="opt" data-ok="0" onclick="pick(this,'d3q3')"><span class="optltr">A</span>The session is lost and the task starts over</button>
+          <button class="opt" data-ok="0" onclick="pick(this,'d3q3')"><span class="optltr">B</span>The loader crashes on the broken JSON</button>
+          <button class="opt" data-ok="1" onclick="pick(this,'d3q3')"><span class="optltr">C</span>The torn last line is dropped, unanswered tool calls get an "interrupted" result, and the run carries on</button>
+        </div>
+        <div class="why" hidden><b>Right:</b> append, flush and fsync each line, then repair on load. That is the whole trick.</div>
+      </div>
+      <div class="item" id="d3q4">
+        <p class="q">4. Why does <code>-p</code> turn <code>ask</code> mode into <code>deny</code>?</p>
+        <div class="opts">
+          <button class="opt" data-ok="1" onclick="pick(this,'d3q4')"><span class="optltr">A</span>Nobody is there to answer, and a headless run must never wait for input</button>
+          <button class="opt" data-ok="0" onclick="pick(this,'d3q4')"><span class="optltr">B</span>To save tokens</button>
+          <button class="opt" data-ok="0" onclick="pick(this,'d3q4')"><span class="optltr">C</span>Because <code>ask</code> is slower than <code>deny</code></button>
+        </div>
+        <div class="why" hidden><b>Right:</b> for the capstone you choose <code>allow</code> on purpose, inside your own clone. The deny list and the jail still hold.</div>
+      </div>
+    </section>
+
+    <!-- ACT V -->
+    <section class="act" id="act5">
+      <div class="actlabel">Act V · 2:00 · Capstone</div>
+      <h2 class="acttitle">Point Rosetta at a real repo</h2>
+      <p class="actq">Same feature, same model for everyone: coupon codes at checkout in a Spring Boot repo with eight services. The tests decide.</p>
+
+      <div class="step">
+        <p>Tag <code>day-3</code> before 2:00, so your capstone run uses the harness you built today. Then read the brief, <a href="https://github.com/vikas434/spring-java-microservice-demo/blob/main/CAPSTONE.md" target="_blank" rel="noopener">CAPSTONE.md</a> in <code>vikas434/spring-java-microservice-demo</code>, and open the <a href="capstone.html">capstone page</a> for the steps, the rules and the scoring.</p>
+        <div class="codeblock">
+          <div class="codelabel"><span>Terminal · before the capstone</span><button class="copybtn" onclick="copyBlock(this, 'eod-day3-preview')">Copy Command</button></div>
+          <pre id="eod-day3-preview">git add . &amp;&amp; git commit -m "Day 3: subagents, flow, sessions, harness, CLI" &amp;&amp; git tag day-3 &amp;&amp; git push origin main --tags</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="vault-section" id="build-vault">
+      <div class="vault-tabs">
+        <div class="vault-tab-group">
+          <button class="vtab on" data-tab="prompt" onclick="openVaultTab('prompt')">Show Prompts <span class="lock-pill open">Ready</span></button>
+          <button class="vtab" data-tab="solution" onclick="openVaultTab('solution')">Show Solution <span class="lock-pill locked">Locked</span></button>
+        </div>
+        <span style="font-size:12px;color:var(--mut);font-family:var(--mono);">Antigravity Build &amp; Reference</span>
+      </div>
+      <div class="vault-pane on" id="pane-prompt">
+        <p style="font-size:14.5px;color:var(--mut);">Paste each prompt into <b>Antigravity</b> in your Rosetta repo when its session starts. Read every file it writes, run the tests yourself, and ask follow-up questions until you can explain each guard.</p>
+
+        <div class="codeblock">
+          <div class="codelabel"><span>Prompt A · 9:50 · subagent.py</span><button class="copybtn" onclick="copyBlock(this, 'prompt-day3a')">Copy Prompt</button></div>
+          <pre id="prompt-day3a">Continue Rosetta. Today is Day 3. Keep every Day 1 and Day 2 test passing.
+
+subagent.py: a delegate(task) tool.
+- It starts a child agent with a new, empty message list. The child uses the same chat function, workspace and security mode as the parent.
+- The child gets the same tools except delegate, so it cannot start children of its own.
+- The child runs its own loop with its own max_turns and returns only its final answer. None of its messages go into the parent's messages.
+- The tool description tells the model that the child cannot see the conversation, so the task must say everything the child needs: goal, files, limits, what to report.
+
+Add tests with the fake provider: the child starts with no parent messages, only its final answer comes back to the parent, the child has no delegate tool, and the child's calls go through the same chat function. Run all tests and show me they pass.</pre>
+        </div>
+
+        <div class="codeblock">
+          <div class="codelabel"><span>Prompt B · 10:40 · flow.py</span><button class="copybtn" onclick="copyBlock(this, 'prompt-day3b')">Copy Prompt</button></div>
+          <pre id="prompt-day3b">Continue Rosetta. Keep every earlier test passing.
+
+flow.py: fix_issue(issue, test_cmd, workdir, max_rounds=3), a small graph where code, not the model, decides what runs next.
+- TRIAGE: a child agent in deny mode (reads only) reads the issue and the code and returns a short plan: the files to change and why.
+- FIX: a child agent with write tools gets the issue, the plan and, from round 2 on, the last test output. It changes the code.
+- VERIFY: plain code, no model. Run test_cmd in workdir. Exit code 0 means done.
+- If VERIFY fails, go back to FIX with the last 3,000 characters of the test output, up to max_rounds rounds.
+- Return a report: rounds used, passed or not, and the last test output.
+- Print each step as it happens: TRIAGE, FIX round n, VERIFY passed or failed.
+
+Tests with the fake provider and fake test commands (one that exits 0, one that exits 1): it passes in round 1; it fails, then passes in round 2, and the second FIX task contains the failing output; it stops after max_rounds; TRIAGE runs in deny mode. Run all tests and show me they pass.</pre>
+        </div>
+
+        <div class="codeblock">
+          <div class="codelabel"><span>Prompt C · 11:30 · session.py, harness.py, client.py</span><button class="copybtn" onclick="copyBlock(this, 'prompt-day3c')">Copy Prompt</button></div>
+          <pre id="prompt-day3c">Continue Rosetta. Keep every earlier test passing.
+
+session.py: durability.
+- Append every message as one JSON line to .rosetta/sessions/&lt;session-id&gt;.jsonl the moment it is created, then flush and fsync.
+- load(path) reads it back. Drop a torn last line (the process died while writing it). If the last assistant message asked for tools that never ran, add a tool result "interrupted before this ran" for each one, and append those results to the file too.
+
+harness.py: class Harness(workdir, mode="ask", session_id=None, max_turns=30).
+- Wire everything together: provider, tools, the security jail at workdir, context compaction, ROSETTA.md memory from workdir, skills from workdir/skills, delegate, and the session file.
+- run(task) continues the session if one exists and returns the final answer.
+- Count turns (one per model call in the main loop) and input and output tokens for every call, children included. stats() returns {"turns": ..., "input_tokens": ..., "output_tokens": ...}.
+
+client.py and __main__.py, so that python -m rosetta works:
+- -p "task" runs one task headless and prints the answer. Without -p, an interactive prompt.
+- --workdir, --mode (allow, ask, deny), --session, --max-turns.
+- With -p there is no one to answer, so ask mode becomes deny.
+- --stats prints stats() as one JSON line on stderr at the end.
+
+Tests with the fake provider: a session survives a torn last line; a tool call that never ran gets the interrupted result; stats() counts a child's tokens; python -m rosetta -p ... --stats prints a JSON line with turns and tokens.
+
+Update the README with a "Day 3" section. Run all tests and show me they pass.</pre>
+        </div>
+
+        <h4 style="margin-top:22px;font-size:14.5px;">Tag Before the Capstone</h4>
+        <p style="font-size:13.5px;color:var(--mut);margin-top:4px;">Run this only after all unit tests pass and you've checked that no API key is in any file:</p>
+        <div class="codeblock">
+          <div class="codelabel"><span>Terminal · Day 3</span><button class="copybtn" onclick="copyBlock(this, 'eod-day3')">Copy Command</button></div>
+          <pre id="eod-day3">git add . &amp;&amp; git commit -m "Day 3: subagents, flow, sessions, harness, CLI" &amp;&amp; git tag day-3 &amp;&amp; git push origin main --tags</pre>
+        </div>
+      </div>
+
+      <div class="vault-pane" id="pane-solution">
+        <div class="locked-card">
+          <div class="locked-icon">&#128274;</div>
+          <h3>Day 3 Reference Solution is Locked</h3>
+          <p>Build your own harness first with today's three prompts, run your tests, and push tag <code>day-3</code>. The instructor opens reference solutions after the tag check.</p>
+        </div>
+      </div>
+    </section>
+
 </main>
 <footer>
   <span>Rosetta · Build Your Own Coding-Agent Harness in 3 Days</span>

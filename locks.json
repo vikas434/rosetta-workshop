@@ -10,12 +10,12 @@
     "show_solution": false
   },
   "day3": {
-    "tutorial": false,
-    "show_prompt": false,
+    "tutorial": true,
+    "show_prompt": true,
     "show_solution": false
   },
   "capstone": {
-    "tutorial": false,
-    "show_prompt": false
+    "tutorial": true,
+    "show_prompt": true
   }
 }

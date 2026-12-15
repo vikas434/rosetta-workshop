@@ -25,10 +25,11 @@ It is small enough to read every line in one sitting, and real enough to autonom
 ```mermaid
 flowchart LR
   subgraph L3["Day 3 · Durability & Orchestration"]
-    CLI["cli.py / __main__.py<br/>python -m rosetta"]
+    CLI["client.py / __main__.py<br/>python -m rosetta"]
     HAR["harness.py<br/>Unified Harness"]
     SES["session.py<br/>.rosetta/sessions/*.jsonl"]
     SUB["subagent.py<br/>delegate() fresh context"]
+    FLO["flow.py<br/>triage, fix, verify"]
   end
 
   subgraph L2["Day 2 · Agency, Safety & Context"]
@@ -52,6 +53,7 @@ flowchart LR
   LP --> SEC
   SEC --> TLS
   TLS --> SUB
+  FLO --> SUB
 ```
 
 ---
@@ -64,8 +66,8 @@ Future days and reference code solutions are **progressively unlocked** by the i
 | :--- | :--- | :--- | :--- | :--- |
 | **Day 1** | **The Loop** *(`< 200` lines total)* | `provider.py`, `tools.py` (`read_file`), `loop.py`, `tests/test_loop.py` | Call `gemini-3.1-flash-lite` over REST, print Thought / Action / Observation, feed tool errors back as observations instead of crashing, stop at `max_turns`, and detect stuck duplicate calls. | `day-1` |
 | **Day 2** | **Tools, Safety, Context, Memory & Skills** | `tools.py` (6 tools + `@tool`), `security.py`, `context.py`, `memory.py`, `skills.py` | Read/write/edit files, grep, and run shell commands safely inside a `workspace/` path jail with a shell deny list and `allow\|ask\|deny` modes; compact history past 60% of the window; load `ROSETTA.md` memory; lazily load `skills/*/SKILL.md`. | `day-2` |
-| **Day 3** | **Durability & Orchestration** | `session.py`, `subagent.py`, `harness.py`, `cli.py`, `__main__.py` | Persist every turn to append-only `.rosetta/sessions/*.jsonl` and survive `kill -9` (`SIGKILL`) mid-task; isolate noisy research with `delegate` subagents; compose everything into `Harness` and `python -m rosetta`. | `day-3` |
-| **Capstone** | **Real Repo Challenge** | Run your own `python -m rosetta` | Clone [`vikas434/spring-java-microservice-demo`](https://github.com/vikas434/spring-java-microservice-demo) into `workspace/`, build the instructor's live feature until `mvn test` passes, and report **`mvn test` pass/fail + total tokens + turns**. | Scoreboard |
+| **Day 3** | **Durability & Orchestration** | `subagent.py`, `flow.py`, `session.py`, `harness.py`, `client.py`, `__main__.py` | Isolate noisy research with `delegate` subagents; run an issue as a small graph (triage, fix, verify) where code decides what runs next; persist every message to append-only `.rosetta/sessions/*.jsonl` and resume after `kill -9` (`SIGKILL`); compose everything into `Harness` and a headless `python -m rosetta -p ... --stats`. | `day-3` |
+| **Capstone** | **Real Repo Challenge** | Run your own `python -m rosetta` | Clone [`vikas434/spring-java-microservice-demo`](https://github.com/vikas434/spring-java-microservice-demo) into `workspace/` and let Rosetta build coupon codes at checkout (brief: `CAPSTONE.md` in that repo), headless. Qualify when `mvn -Pcapstone test` passes; rank by fewest tokens, then fewest turns. | Scoreboard |
 
 ---
 
@@ -101,7 +103,7 @@ You will build Rosetta in **your own GitHub repository** (not by forking solutio
    git add . && git commit -m "Day 2: tools, safety, context, memory, skills" && git tag day-2 && git push origin main --tags
 
    # End of Day 3
-   git add . && git commit -m "Day 3: sessions, subagents, CLI" && git tag day-3 && git push origin main --tags
+   git add . && git commit -m "Day 3: subagents, flow, sessions, harness, CLI" && git tag day-3 && git push origin main --tags
    ```
 
 ---

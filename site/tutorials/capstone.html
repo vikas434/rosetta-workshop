@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Spring Java Microservice Challenge · Rosetta Workshop</title>
+<title>Capstone · The Spring Java Microservice Challenge · Rosetta Workshop</title>
 <style>
 :root {
   --bg: #FCFBF7;
@@ -501,34 +501,218 @@ footer {
       <a href="day3.html" class="">Day 3</a>
       <a href="capstone.html" class="on">Capstone</a>
     </nav>
-    
+    <button class="teach-toggle active" onclick="toggleTeach(this)">Hide Teaching Notes</button>
   </div>
 </header>
 <div class="railwrap">
   <div class="rail">
     <span class="raillabel">3-Day Build</span>
-    <a class="lay " href="day1.html"><span class="laynum">1</span>The Loop <span class="lock-pill open">Open</span></a><a class="lay " href="day2.html"><span class="laynum">2</span>Tools, Safety & Context <span class="lock-pill open">Open</span></a><a class="lay " href="day3.html"><span class="laynum">3</span>Durability & Subagents <span class="lock-pill locked">Locked</span></a><a class="lay on" href="capstone.html"><span class="laynum">C</span>Spring Java Capstone <span class="lock-pill locked">Locked</span></a>
+    <a class="lay " href="day1.html"><span class="laynum">1</span>The Loop <span class="lock-pill open">Open</span></a><a class="lay " href="day2.html"><span class="laynum">2</span>Tools, Safety & Context <span class="lock-pill open">Open</span></a><a class="lay " href="day3.html"><span class="laynum">3</span>Durability & Subagents <span class="lock-pill open">Open</span></a><a class="lay on" href="capstone.html"><span class="laynum">C</span>Spring Java Capstone <span class="lock-pill open">Open</span></a>
   </div>
 </div>
 <main>
 
-    <div style="margin-top:24px;">
-      <div class="eyebrow">Capstone · Session Locked</div>
-      <h1 class="page-title">The Spring Java Microservice Challenge</h1>
-      <p class="lede">Point your own python -m rosetta harness at vikas434/spring-java-microservice-demo, ship a live feature until mvn test passes, and compare total tokens &amp; turns.</p>
-      <p class="meta-strip"><span>Modules: <code>python -m rosetta · mvn test · scoreboard</code></span></p>
-    </div>
+    <nav class="actnav" style="margin:-28px -28px 28px;">
+      <div class="actnavin">
+        <a href="#feature"><b>1</b> The feature</a>
+        <a href="#prepare"><b>2</b> Prepare</a>
+        <a href="#run"><b>3</b> Run headless</a>
+        <a href="#score"><b>4</b> Score</a>
+        <a href="#build-vault"><b>&#9889;</b> Starter templates</a>
+      </div>
+    </nav>
 
-    <div class="locked-card" style="margin-top:38px;padding:52px 28px;">
-      <div class="locked-icon">&#128274;</div>
-      <h3>Locked Until Capstone</h3>
-      <p>Your instructor releases one layer a day so everyone builds, tests, tags, and understands each layer before stacking the next one on top.</p>
-      <div style="margin-top:22px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-        <a class="btn solid" href="day1.html">Go to Day 1 · The Loop</a>
-        <a class="btn" href="index.html">Back to Curriculum Overview</a>
+    <div>
+      <div class="eyebrow">Capstone · Day 3 · 2:00 to 3:00</div>
+      <h1 class="page-title">The Spring Java Microservice Challenge</h1>
+      <p class="lede">Your own <code>python -m rosetta</code> builds one feature in a Spring Boot repo with eight services, with nobody typing into it. Same repo, same feature, same model for everyone. To qualify, every test must pass. Then the fewest tokens wins, and the fewest turns breaks a tie.</p>
+      <div class="meta-strip">
+        <span>Repo: <code>vikas434/spring-java-microservice-demo</code></span>
+        <span>·</span>
+        <span>Brief: <code>CAPSTONE.md</code></span>
+        <span>·</span>
+        <span>Model: <code>gemini-3.1-flash-lite</code></span>
       </div>
     </div>
-    
+
+    <section class="plan">
+      <div class="planhead"><h2>The Hour</h2><span class="plantotal">60 Minutes</span></div>
+      <div class="planrow">
+        <div class="planact">2:00</div>
+        <div>
+          <div class="plantitle">The brief <span class="planmin">10 min</span></div>
+          <div class="planq">The feature, the six acceptance tests, the rules and the scoring.</div>
+        </div>
+      </div>
+      <div class="planrow">
+        <div class="planact">2:10</div>
+        <div>
+          <div class="plantitle">Prepare <span class="planmin">15 min</span></div>
+          <div class="planq">Goal, then what matters, then a skill, a phased prompt and the verifier.</div>
+        </div>
+      </div>
+      <div class="planrow">
+        <div class="planact">2:25</div>
+        <div>
+          <div class="plantitle">Run headless <span class="planmin">25 min</span></div>
+          <div class="planq">Start Rosetta and keep your hands off it.</div>
+        </div>
+      </div>
+      <div class="planrow">
+        <div class="planact">2:50</div>
+        <div>
+          <div class="plantitle">Score and post <span class="planmin">10 min</span></div>
+          <div class="planq">Run the scorer and post your SCORE line in the class chat. The prize is given at 3:15.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="act" id="feature">
+      <div class="actlabel">1 · The feature</div>
+      <h2 class="acttitle">Coupon codes at checkout</h2>
+      <p class="actq">Customers enter a coupon code when they order. The order service checks it, takes the discount off, and charges the discounted total.</p>
+
+      <div class="step">
+        <div class="explain-grid">
+          <div class="explain-card">
+            <h4>SAVE10 <span>10% off</span></h4>
+            <p>10% of the subtotal, rounded to cents (half up).</p>
+          </div>
+          <div class="explain-card">
+            <h4>FLAT20 <span>20.00 off</span></h4>
+            <p>Only when the subtotal is at least 100.00.</p>
+          </div>
+        </div>
+        <ul style="margin:16px 0 0 20px;font-size:14.5px;display:flex;flex-direction:column;gap:6px;">
+          <li>Both order endpoints take an optional <code>couponCode</code>: <code>POST /api/orders/checkout/{customerId}</code> and <code>POST /api/orders</code>.</li>
+          <li>Codes are trimmed and case-insensitive. The order shows the code in upper case, the <code>discountAmount</code>, and a <code>totalAmount</code> with the discount taken off. The payment is for that total.</li>
+          <li>An unknown code, or <code>FLAT20</code> under the minimum, is refused with <b>409</b> and a message that names the code, before any stock is reserved or any payment is made.</li>
+          <li>No code, or a blank one, means no discount, exactly as today. Every existing test keeps passing.</li>
+        </ul>
+        <p style="margin-top:14px;">The full brief, with example requests and responses, where to look in the code and the gotchas, is <a href="https://github.com/vikas434/spring-java-microservice-demo/blob/main/CAPSTONE.md" target="_blank" rel="noopener">CAPSTONE.md</a>. There are no hidden tests. The verifier is <code>CouponCheckoutAcceptanceTest</code>, in the repo: six tests, one per acceptance criterion.</p>
+      </div>
+    </section>
+
+    <section class="act" id="prepare">
+      <div class="actlabel">2 · Prepare · 2:10</div>
+      <h2 class="acttitle">Goals first, then what matters</h2>
+      <p class="actq">Every fact you write down is a turn your harness does not spend finding it.</p>
+
+      <div class="step">
+        <ol style="margin:8px 0 0 20px;font-size:14.5px;display:flex;flex-direction:column;gap:8px;">
+          <li><b>Goal.</b> One sentence: what done looks like.</li>
+          <li><b>What matters.</b> The build tool, the exact test command, the file where the feature goes, and the gotchas from the brief. Read section 5 of the brief twice.</li>
+          <li><b>Skill.</b> Put those facts in <code>skills/coupon-checkout/SKILL.md</code> inside the repo folder your harness works in. Its name and one-line description go in every system prompt; the body only when the model loads it. Short facts that are true on every run can go in <code>ROSETTA.md</code> instead.</li>
+          <li><b>Prompt in phases.</b> Plan, build, test, verify, in that order, and say what "done" means.</li>
+          <li><b>Verifier at the end.</b> The last phase runs the acceptance tests, reads what failed, fixes the code (never a test) and runs them again until all six pass. Or run it as <code>flow.py</code>: FIX, then VERIFY in code.</li>
+          <li><b>Headless.</b> Check that your <code>run_shell</code> timeout is long enough for a Maven build, and that <code>--stats</code> counts the tokens of sub-agents too.</li>
+        </ol>
+
+        <div class="cal cal-trap">
+          <div class="calhead">Before the clock starts</div>
+          <div class="calbody">The first Maven build downloads everything and takes a few minutes. Run <code>mvn -B -Pcapstone test</code> once in your clone before 2:25. Six acceptance tests fail on that run; that is expected. After it, <code>-o</code> (offline) builds are fast.</div>
+        </div>
+
+        <div class="instructor-note">
+          <div class="in-badge">&#127908; Running the hour</div>
+          <ul>
+            <li><b>2:00:</b> walk through the brief and the scoring. Show the acceptance test file so nobody thinks there are hidden tests.</li>
+            <li><b>2:10:</b> walk the room and read skills. The best ones are short and name the exact test command.</li>
+            <li><b>2:25:</b> everyone starts. Hands off keyboards except to restart a crashed run with the same <code>--session</code>.</li>
+            <li><b>2:50:</b> collect SCORE lines from the chat and rank them: qualified first, then tokens, then turns.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="act" id="run">
+      <div class="actlabel">3 · Run headless · 2:25</div>
+      <h2 class="acttitle">Start it. Hands off.</h2>
+      <p class="actq">Your harness works only inside your own clone, in <code>allow</code> mode, because nobody is there to approve. The deny list and the jail still hold.</p>
+
+      <div class="step">
+        <div class="codeblock">
+          <div class="codelabel"><span>Terminal · from your Rosetta repo</span><button class="copybtn" onclick="copyBlock(this, 'cmd-capstone')">Copy</button></div>
+          <pre id="cmd-capstone">mkdir -p workspace
+git clone https://github.com/vikas434/spring-java-microservice-demo workspace/spring-java-microservice-demo
+(cd workspace/spring-java-microservice-demo &amp;&amp; mvn -B -Pcapstone test)   # warm the cache: 6 tests fail, that is fine
+
+python -m rosetta -p "$(cat prompt.txt)" \
+  --workdir workspace/spring-java-microservice-demo \
+  --mode allow --session capstone --max-turns 60 --stats 2&gt; run.log</pre>
+        </div>
+        <p>If the run crashes, run the same command again: the <code>capstone</code> session resumes, and its turns and tokens add up. That is the only time you touch it.</p>
+      </div>
+    </section>
+
+    <section class="act" id="score">
+      <div class="actlabel">4 · Score · 2:50</div>
+      <h2 class="acttitle">One line in the class chat</h2>
+      <p class="actq">The scorer checks the rules, runs every test and reads your turns and tokens from <code>run.log</code>.</p>
+
+      <div class="step">
+        <div class="codeblock">
+          <div class="codelabel"><span>Terminal · score it</span><button class="copybtn" onclick="copyBlock(this, 'cmd-score')">Copy</button></div>
+          <pre id="cmd-score">cd workspace/spring-java-microservice-demo
+python3 scripts/capstone_score.py --name &lt;you&gt; --harness &lt;your Rosetta repo link&gt; --stats ../../run.log --offline</pre>
+        </div>
+        <div class="codeblock">
+          <div class="codelabel"><span>It prints · paste this line in the class chat</span></div>
+          <pre>SCORE | you | qualified yes | tests 11/11 | acceptance 6/6 | tokens 155,550 | turns 23 | https://github.com/you/rosetta</pre>
+        </div>
+
+        <div class="explain-grid" style="margin-top:18px;">
+          <div class="explain-card">
+            <h4>Qualify <span>the gate</span></h4>
+            <ul>
+              <li>Every test passes with <code>mvn -B -Pcapstone test</code>, 6 of 6 acceptance tests included.</li>
+              <li>No test is changed, removed, skipped or disabled. The scorer checks.</li>
+            </ul>
+          </div>
+          <div class="explain-card">
+            <h4>Rank <span>among qualified runs</span></h4>
+            <ul>
+              <li>Fewest tokens first: input plus output for the whole run, sub-agents included.</li>
+              <li>Then fewest turns.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="vault-section" id="build-vault">
+      <div class="vault-tabs">
+        <div class="vault-tab-group">
+          <button class="vtab on" data-tab="prompt" onclick="openVaultTab('prompt')">Starter Templates <span class="lock-pill open">Ready</span></button>
+        </div>
+        <span style="font-size:12px;color:var(--mut);font-family:var(--mono);">Fill in the blanks yourself</span>
+      </div>
+      <div class="vault-pane on" id="pane-prompt">
+        <p style="font-size:14.5px;color:var(--mut);">These are shapes, not answers. Filling them in is the capstone.</p>
+        <div class="codeblock">
+          <div class="codelabel"><span>skills/coupon-checkout/SKILL.md</span><button class="copybtn" onclick="copyBlock(this, 'tpl-skill')">Copy</button></div>
+          <pre id="tpl-skill">---
+name: coupon-checkout
+description: (one line: when to load this skill)
+---
+- Build and layout: (Java version, Maven modules, where the feature goes)
+- Verifier: (the exact command that runs only the acceptance tests)
+- Gotchas: (from section 5 of CAPSTONE.md, one line each)
+- Never edit, delete or skip a test.</pre>
+        </div>
+        <div class="codeblock">
+          <div class="codelabel"><span>prompt.txt</span><button class="copybtn" onclick="copyBlock(this, 'tpl-prompt')">Copy</button></div>
+          <pre id="tpl-prompt">(The feature in one line, and where the brief is.)
+
+1. PLAN: (what to read first, and what to list before changing anything)
+2. BUILD: (the smallest change that meets the six criteria)
+3. TEST: (the verifier command)
+4. VERIFY: (if a test fails: read it, fix the code, never a test, run again; stop when all six pass)
+(What to report at the end.)</pre>
+        </div>
+      </div>
+    </section>
+
 </main>
 <footer>
   <span>Rosetta · Build Your Own Coding-Agent Harness in 3 Days</span>
