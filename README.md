@@ -106,6 +106,37 @@ You will build Rosetta in **your own GitHub repository** (not by forking solutio
 
 ---
 
+## Step-by-Step Capstone Walkthrough (Run Your Own Rosetta Harness!)
+
+Once your Day 3 `python3 -m rosetta` CLI passes all unit tests, run it autonomously on [`vikas434/spring-java-microservice-demo`](https://github.com/vikas434/spring-java-microservice-demo) to build the **Coupon Codes at Checkout (`SAVE10` / `FLAT20`)** feature defined in `CAPSTONE.md`:
+
+```bash
+# 1. Inside your rosetta/ repo, export your Gemini API key & verify Day 3 tests
+export GEMINI_API_KEY="your-gemini-key-here"
+python3 -m unittest discover -s tests -v
+
+# 2. Clone the Spring Boot microservices repo into Rosetta's workspace/ jail & warm Maven once
+rm -rf workspace
+git clone https://github.com/vikas434/spring-java-microservice-demo workspace
+(cd workspace && mvn -B -Pcapstone test || true)   # 5 pass, 6 coupon acceptance tests fail at baseline
+
+# 3. (Recommended) Copy starter ROSETTA.md and skills/spring-capstone/SKILL.md from:
+#    https://vikas434.github.io/rosetta-workshop/tutorials/capstone.html#memory-skill
+
+# 4. Run Rosetta headless until mvn -B -Pcapstone test passes (6/6 acceptance tests)
+python3 -m rosetta "$(cat capstone_prompt.txt)" --mode allow --max-turns 35 | tee run.log
+
+# 5. If paused by max-turns or a free-tier HTTP 429, resume from Day 3's JSONL black box
+python3 -m rosetta --resume latest --mode allow --max-turns 20 | tee -a run.log
+
+# 6. Score your run and share the SCORE line!
+(cd workspace && python3 scripts/capstone_score.py --name YOUR_NAME --stats ../run.log --offline)
+```
+
+> **Tip:** Make sure your Day 3 `rosetta/cli.py` prints a JSON stats line like `{"turns": 14, "input_tokens": 58400, "output_tokens": 2150}` at the end (so `--stats ../run.log` parses it automatically), and set `run_shell` timeout to `180` seconds so full multi-module Maven runs never time out.
+
+---
+
 ## Evening Verification Checklist (Self-Check Before Pushing!)
 
 Every evening, each participant repository is verified against four gates:

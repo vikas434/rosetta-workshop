@@ -657,41 +657,83 @@ git clone https://github.com/vikas434/spring-java-microservice-demo workspace
       </div>
 
       <section class="plan" style="margin-top:24px;">
-        <div class="planhead"><h2>Exact 4-Step Scored Capstone Runbook</h2><span class="plantotal">60 Minutes</span></div>
+        <div class="planhead"><h2>Step-by-Step Copy-Paste Runbook (Follow Steps 1 &#8594; 6 in Order)</h2><span class="plantotal">60 Minutes</span></div>
         <div class="planrow">
           <div class="planact">Step 1</div>
           <div>
-            <div class="plantitle">Reset workspace &amp; warm the Maven cache once</div>
-            <div class="planq"><code>cd workspace && git checkout -- . && git clean -fd && mvn -B -Pcapstone test</code><br><i>(6 acceptance tests fail at baseline — that confirms the cache is warm and the tests are wired!)</i></div>
+            <div class="plantitle">Verify your Day 3 Rosetta CLI &amp; set <code>GEMINI_API_KEY</code></div>
+            <div class="planq">Inside your <code>rosetta/</code> repo folder, confirm Day 3 tests pass and export your key (never commit it!).</div>
           </div>
         </div>
         <div class="planrow">
           <div class="planact">Step 2</div>
           <div>
-            <div class="plantitle">Add your <code>ROSETTA.md</code> &amp; <code>skills/spring-capstone/SKILL.md</code> (Context Engineering!)</div>
-            <div class="planq">This is where Day 2 pays off: two students using the exact same model (<code>gemini-3.1-flash-lite</code>) often differ by <b>2x–3x in tokens</b> depending on how crisp their memory &amp; skill files are!</div>
+            <div class="plantitle">Clone fresh <code>spring-java-microservice-demo</code> into <code>workspace/</code> &amp; warm Maven once</div>
+            <div class="planq">Run <code>mvn -B -Pcapstone test</code> once before starting Rosetta: 5 existing tests pass and 6 coupon acceptance tests fail at baseline, warming the Maven cache.</div>
           </div>
         </div>
         <div class="planrow">
           <div class="planact">Step 3</div>
           <div>
-            <div class="plantitle">Run Rosetta headless until <code>mvn -B -Pcapstone test</code> passes (6/6 acceptance)</div>
-            <div class="planq">If your harness hits max turns or crashes, resume the same session with <code>python3 -m rosetta --resume latest --mode allow</code> (turns &amp; tokens add up).</div>
+            <div class="plantitle">Create <code>ROSETTA.md</code> &amp; <code>skills/spring-capstone/SKILL.md</code> (Context Engineering!)</div>
+            <div class="planq">Drop the memory + skill files in Track C into your <code>rosetta/</code> root so Rosetta immediately knows where the DTOs, service, and Maven commands live.</div>
           </div>
         </div>
         <div class="planrow">
           <div class="planact">Step 4</div>
           <div>
-            <div class="plantitle">Score your run &amp; post on the Cohort Scoreboard</div>
-            <div class="planq"><code>cd workspace && python3 scripts/capstone_score.py --name &lt;your-name&gt; --tokens &lt;total_tokens&gt; --turns &lt;turns&gt; --offline</code></div>
+            <div class="plantitle">Save your prompt &amp; launch Rosetta headless (<code>--mode allow</code>)</div>
+            <div class="planq">Pipe output through <code>tee run.log</code> so the final JSON stats line (<code>{"turns", "input_tokens", "output_tokens"}</code>) is captured for the scorer!</div>
+          </div>
+        </div>
+        <div class="planrow">
+          <div class="planact">Step 5</div>
+          <div>
+            <div class="plantitle">If paused by max turns or HTTP 429, resume seamlessly (<code>--resume latest</code>)</div>
+            <div class="planq">Day 3's JSONL black box saves every turn — append with <code>tee -a run.log</code> and keep going until all 11 tests pass.</div>
+          </div>
+        </div>
+        <div class="planrow">
+          <div class="planact">Step 6</div>
+          <div>
+            <div class="plantitle">Score your run with <code>scripts/capstone_score.py</code> &amp; post on the Scoreboard</div>
+            <div class="planq">The scorer checks no baseline test was modified, runs <code>mvn -B -Pcapstone test</code>, reads <code>run.log</code>, and prints your official <code>SCORE | ...</code> line!</div>
           </div>
         </div>
       </section>
 
       <div class="step">
-        <div class="stepnum">Ready-to-Run Phased Prompt for Coupon Checkout</div>
+        <div class="stepnum">Copy-Paste Terminal Commands · Steps 1 &#8594; 6</div>
         <div class="codeblock">
-          <div class="codelabel"><span>Phased Capstone Prompt (Pass to python3 -m rosetta)</span><button class="copybtn" onclick="copyBlock(this, 'cap-coupon-prompt')">Copy Prompt</button></div>
+          <div class="codelabel"><span>Steps 1 &amp; 2 · Setup &amp; Warm Maven Cache (inside your rosetta/ folder)</span><button class="copybtn" onclick="copyBlock(this, 'cap-step12')">Copy</button></div>
+          <pre id="cap-step12"># Step 1: Check your Day 3 harness &amp; export your API key
+export GEMINI_API_KEY="your-gemini-key-here"
+python3 -m unittest discover -s tests -v
+python3 -m rosetta --help
+
+# Step 2: Fresh clone into workspace/ jail &amp; warm Maven cache once
+rm -rf workspace
+git clone https://github.com/vikas434/spring-java-microservice-demo workspace
+(cd workspace &amp;&amp; mvn -B -Pcapstone test || true)</pre>
+        </div>
+
+        <div class="codeblock" style="margin-top:14px;">
+          <div class="codelabel"><span>Steps 4, 5 &amp; 6 · Run Headless, Resume if Needed &amp; Score!</span><button class="copybtn" onclick="copyBlock(this, 'cap-step456')">Copy</button></div>
+          <pre id="cap-step456"># Step 4: Save the phased prompt below into capstone_prompt.txt, then launch Rosetta headless!
+python3 -m rosetta "$(cat capstone_prompt.txt)" --mode allow --max-turns 35 | tee run.log
+
+# Step 5 (only if max-turns or HTTP 429 stopped it early): Resume from the JSONL black box!
+python3 -m rosetta --resume latest --mode allow --max-turns 20 | tee -a run.log
+
+# Step 6: Run the official verifier &amp; scorer (reads JSON stats from run.log)
+(cd workspace &amp;&amp; python3 scripts/capstone_score.py --name YOUR_NAME --stats ../run.log --offline)</pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="stepnum">Ready-to-Run Phased Prompt (save as <code>capstone_prompt.txt</code>)</div>
+        <div class="codeblock">
+          <div class="codelabel"><span>capstone_prompt.txt · Coupon Codes at Checkout (SAVE10 / FLAT20)</span><button class="copybtn" onclick="copyBlock(this, 'cap-coupon-prompt')">Copy Prompt</button></div>
           <pre id="cap-coupon-prompt">Read CAPSTONE.md and e2e-tests/src/test/java/com/demo/ecommerce/e2e/capstone/CouponCheckoutAcceptanceTest.java first.
 Then implement the Coupon Codes at Checkout feature (SAVE10 and FLAT20) cleanly across common-lib DTOs and order-service:
 1. Plan the exact file edits before modifying code.
