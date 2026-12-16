@@ -14,7 +14,7 @@
 
 A bare language model cannot open a file, run a test suite, remember project conventions across sessions, or recover when a process crashes. **Everything that turns a stateless LLM into a working coding agent lives in the harness around it.**
 
-**Rosetta** is a complete coding-agent harness written in **~770 lines of pure standard-library Python (zero third-party packages)**. Modelled on the [Odysseus Workshop](https://odysseus-harness.vercel.app/tutorials/index.html) and fitted to an intensive **3-day cohort + live Java Capstone**, participants build Rosetta from an empty folder — one architectural layer per day — using **Antigravity** and `gemini-3.1-flash-lite`.
+**Rosetta** is a complete coding-agent harness written in **~770 lines of pure standard-library Python (zero third-party packages)**. Sharing the same core architectural layers as minimalist open coding agents like **pi** and **Hermes**, and fitted to an intensive **3-day cohort + live Java Capstone**, participants build Rosetta from an empty folder — one architectural layer per day — using **Antigravity** and `gemini-3.1-flash-lite`.
 
 It is small enough to read every line in one sitting, and real enough to autonomously ship a feature and pass `mvn test` on a Spring Boot microservice on Day 3.
 
@@ -154,6 +154,6 @@ python3 scripts/manage_locks.py unlock day1 --solution
 
 ---
 
-## Acknowledgements
+## Further Reading & Real-World Harnesses
 
-Inspired by and modelled on the [Odysseus Workshop](https://github.com/VizuaraAI/Odysseus-Workshop) ([tutorials](https://odysseus-harness.vercel.app/tutorials/index.html)), adapted to a 3-day Python + Gemini 3.1 Flash-Lite + Spring Java Capstone format.
+Once you finish building Rosetta's 770 lines, the exact same loop, tool, compaction, memory, skill, and session patterns make larger open-source coding agents like **pi** and **Hermes** immediately readable.
