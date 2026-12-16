@@ -247,6 +247,43 @@ h1.page-title {
 }
 .editorial-fig figcaption b { color: var(--ink); }
 
+/* Plain-English Story & Self-Reader Boxes */
+.simple-box {
+  margin: 24px 0; border: 1.5px solid var(--teal); border-radius: 14px;
+  background: var(--teal-soft); padding: 20px 24px;
+}
+.simple-box-head {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--teal);
+}
+.simple-box h3 {
+  font-family: var(--serif); font-size: 22px; font-weight: 400; margin-top: 6px;
+}
+.simple-box p { font-size: 15.5px; margin-top: 8px; max-width: 72ch; color: var(--ink); line-height: 1.68; }
+.simple-box ul, .simple-box ol { margin: 10px 0 0 20px; display: flex; flex-direction: column; gap: 7px; font-size: 15px; max-width: 70ch; }
+
+.self-study {
+  margin: 26px 0; border: 1.5px solid var(--accent); border-radius: 14px;
+  background: #FFFBF4; padding: 20px 24px;
+}
+.self-study-head {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--accent);
+}
+.self-study ol { margin: 10px 0 0 20px; display: flex; flex-direction: column; gap: 8px; font-size: 14.8px; }
+
+.glossary-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px; margin: 18px 0 24px;
+}
+.gloss-card {
+  border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px;
+  background: var(--paper);
+}
+.gloss-card .gterm { font: 700 13.5px var(--mono); color: var(--accent); }
+.gloss-card .ganalogy { font-size: 12.5px; font-weight: 600; color: var(--teal); margin-top: 3px; }
+.gloss-card p { font-size: 13.5px; color: var(--mut); margin-top: 6px; line-height: 1.55; }
+
 /* Solution Walkthrough Explanation Cards */
 .explain-grid {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -543,6 +580,12 @@ footer {
       </div>
     </div>
 
+    <div class="simple-box">
+      <div class="simple-box-head">In Plain English · What You Are Building Today</div>
+      <h3>Turn a chatty text box into a helper that can actually read your files</h3>
+      <p>Normally, if you ask an AI <i>"What's inside my README?"</i>, it has to guess — it cannot open files on your computer. Today you write a tiny <b>40-line Python loop</b> that acts as the AI's hands and eyes: the AI asks to read a file, your Python code opens it and hands back the text, and the loop repeats until the AI gives you a final answer.</p>
+    </div>
+
     <section class="plan">
       <div class="planhead"><h2>How Day 1's 90-Minute Workshop Flows</h2><span class="plantotal">90 Minutes</span></div>
       <div class="planrow">
@@ -652,11 +695,18 @@ footer {
       <p class="actq">A naive 6-line <code>while True</code> loop works on happy paths — and fails catastrophically in real life. Here are the three rails that make it an engineering artifact.</p>
 
       <div class="step">
-        <div class="stepnum">Concept 03</div>
-        <h3>Thought &#8594; Action &#8594; Observation (plus 3 guards)</h3>
+        <div class="stepnum">Concept 03 · Simple Analogy First</div>
+        <h3>The Blindfolded Chef: Why a Loop Needs 3 Guardrails</h3>
+        <p>Think of your AI model as a <b>blindfolded chef</b> giving instructions to a kitchen helper (your Python loop). Without three simple rules, things quickly go wrong:</p>
+        <figure class="editorial-fig">
+          <img src="figures/day1-analogy-chef.jpg" alt="Day 1 Analogy: The Blindfolded Chef illustrating Error as Clue, Stuck Stopper, and Kitchen Timer">
+          <figcaption><b>Figure 1.3a — The Everyday Analogy:</b> (1) Missing files become clues, not crashes; (2) asking for the same drawer twice trips the stuck stopper; (3) a 10-turn timer stops runaway loops.</figcaption>
+        </figure>
+
+        <h3 style="margin-top:26px;">How That Maps to Python: Thought &#8594; Action &#8594; Observation</h3>
         <figure class="editorial-fig">
           <img src="figures/day1-loop-guards.jpg" alt="loop.py Thought Action Observation cycle and three safety rails: Error as Observation, Stuck Guard, and max_turns Cap">
-          <figcaption><b>Figure 1.3 — The Core Loop &amp; Its Three Safety Rails:</b> Tool failures become observations, repeated calls trip the stuck guard, and <code>max_turns=10</code> caps runaway execution.</figcaption>
+          <figcaption><b>Figure 1.3b — The Engineering Diagram:</b> Tool failures become observations, repeated calls trip the stuck guard, and <code>max_turns=10</code> caps runaway execution.</figcaption>
         </figure>
 
         <ol>
@@ -723,7 +773,16 @@ footer {
     <section class="act" id="act4">
       <div class="actlabel">Act IV · 60–90 min · Build Along &amp; Solution Review</div>
       <h2 class="acttitle">Day 1 Answer &amp; Antigravity Prompt</h2>
-      <p class="actq">Review the annotated reference solution below line-by-line, compare how you structured each guard, and make sure your <code>day-1</code> tag passes every check before starting Day 2.</p>
+      <p class="actq">Follow the 4 simple steps below to build Day 1 yourself — or compare your build line-by-line against the revealed reference answer.</p>
+      <div class="self-study">
+        <div class="self-study-head">&#9989; Self-Reader Build Checklist (15 Minutes)</div>
+        <ol>
+          <li>Open an empty folder called <code>rosetta/</code> in <b>Antigravity</b> and click <b>Show Day 1 Prompt &#8594; Copy Prompt</b> below.</li>
+          <li>Paste it into Antigravity. Check that <code>.gitignore</code> includes <code>.env</code> and your total code is <b>under 200 lines</b> (<code>wc -l rosetta/*.py tests/test_loop.py</code>).</li>
+          <li>Run <code>python3 -m unittest discover -s tests -v</code> — all 5 offline tests should pass in under 1 second (no internet needed!).</li>
+          <li>Export <code>GEMINI_API_KEY</code> in your terminal, try one live question (<code>python3 -c 'from rosetta import run; print(run("Summarize README.md"))'</code>), then commit and tag <code>day-1</code>.</li>
+        </ol>
+      </div>
     </section>
 
     

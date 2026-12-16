@@ -247,6 +247,43 @@ h1.page-title {
 }
 .editorial-fig figcaption b { color: var(--ink); }
 
+/* Plain-English Story & Self-Reader Boxes */
+.simple-box {
+  margin: 24px 0; border: 1.5px solid var(--teal); border-radius: 14px;
+  background: var(--teal-soft); padding: 20px 24px;
+}
+.simple-box-head {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--teal);
+}
+.simple-box h3 {
+  font-family: var(--serif); font-size: 22px; font-weight: 400; margin-top: 6px;
+}
+.simple-box p { font-size: 15.5px; margin-top: 8px; max-width: 72ch; color: var(--ink); line-height: 1.68; }
+.simple-box ul, .simple-box ol { margin: 10px 0 0 20px; display: flex; flex-direction: column; gap: 7px; font-size: 15px; max-width: 70ch; }
+
+.self-study {
+  margin: 26px 0; border: 1.5px solid var(--accent); border-radius: 14px;
+  background: #FFFBF4; padding: 20px 24px;
+}
+.self-study-head {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--accent);
+}
+.self-study ol { margin: 10px 0 0 20px; display: flex; flex-direction: column; gap: 8px; font-size: 14.8px; }
+
+.glossary-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px; margin: 18px 0 24px;
+}
+.gloss-card {
+  border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px;
+  background: var(--paper);
+}
+.gloss-card .gterm { font: 700 13.5px var(--mono); color: var(--accent); }
+.gloss-card .ganalogy { font-size: 12.5px; font-weight: 600; color: var(--teal); margin-top: 3px; }
+.gloss-card p { font-size: 13.5px; color: var(--mut); margin-top: 6px; line-height: 1.55; }
+
 /* Solution Walkthrough Explanation Cards */
 .explain-grid {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -544,6 +581,12 @@ footer {
       </div>
     </div>
 
+    <div class="simple-box">
+      <div class="simple-box-head">In Plain English · What You Are Building Today</div>
+      <h3>Give your agent a keyboard, a playground fence, a bouncer, and a tidy desk</h3>
+      <p>On Day 1 your agent could only <b>read</b>. Today you give it <b>6 real tools</b> so it can write code and run tests — plus four smart safety &amp; memory habits so it never destroys your computer, never runs out of desk space on long tasks, remembers your project rules, and only pulls big manuals off the shelf when needed.</p>
+    </div>
+
     <section class="plan">
       <div class="planhead"><h2>Today's 105-Minute Lecture &amp; Build Plan</h2><span class="plantotal">105 Minutes</span></div>
       <div class="planrow">
@@ -627,11 +670,19 @@ footer {
       <p class="actq">Never trust a prompt to enforce safety. Enforce safety in Python code <i>before</i> any tool touches the disk or shell.</p>
 
       <div class="step">
-        <div class="stepnum">Concept 02</div>
-        <h3>Every tool call must pass all three checkpoints in order</h3>
+        <div class="stepnum">Concept 02 · Simple Analogy First</div>
+        <h3>The Sandbox, The Bouncer &amp; The 3 Keycards</h3>
+        <p>Think of agent security like running an exclusive workshop with three simple rules: <b>stay inside the fenced sandbox</b> (even if someone digs a sneaky tunnel/symlink under the fence!), <b>never let dangerous commands past the bouncer</b>, and <b>hand out the right keycard</b> (hands-free, ask me first, or look-only).</p>
+
+        <figure class="editorial-fig">
+          <img src="figures/day2-analogy-security.jpg" alt="Day 2 Security Analogy: Fenced Sandbox catching a symlink mole, Club Bouncer blocking dangerous commands, and Three Keycards allow ask deny">
+          <figcaption><b>Figure 2.2a — Security in Everyday Terms:</b> Even a sneaky symlink tunneling out of <code>workspace/</code> is caught by where it really pops up!</figcaption>
+        </figure>
+
+        <h3 style="margin-top:26px;">How That Maps to Code: <code>security.py</code></h3>
         <figure class="editorial-fig">
           <img src="figures/day2-security-gates.jpg" alt="Day 2 security.py diagram: Gate 1 Path Jail workspace/, Gate 2 Shell Deny List always on, Gate 3 Permission Modes allow ask deny">
-          <figcaption><b>Figure 2.2 — The Three Independent Gates in <code>security.py</code>:</b> Path jailing and destructive shell blocking happen <i>before</i> checking the permission mode, so <code>allow</code> mode never disables core safety.</figcaption>
+          <figcaption><b>Figure 2.2b — The Three Independent Gates in <code>security.py</code>:</b> Path jailing and destructive shell blocking happen <i>before</i> checking the permission mode, so <code>allow</code> mode never disables core safety.</figcaption>
         </figure>
 
         <ol>
@@ -694,8 +745,16 @@ footer {
       <p class="actq">Why does an agent get dumber (and then crash with token-limit errors) on long debugging sessions — and why compact at 60%?</p>
 
       <div class="step">
-        <div class="stepnum">Concept 03</div>
-        <h3>Folding old turns without breaking tool-call pairs</h3>
+        <div class="stepnum">Concept 03 · One Picture That Explains Context, Memory &amp; Skills</div>
+        <h3>Your Agent's Desk: Small Desk, Sticky Note &amp; Bookshelf</h3>
+        <p>Before diving into the code for <code>context.py</code>, <code>memory.py</code>, and <code>skills.py</code>, picture one programmer's desk — every single part of Day 2's second half maps 1-to-1 to this scene:</p>
+
+        <figure class="editorial-fig">
+          <img src="figures/day2-analogy-desk.jpg" alt="Day 2 Context Analogy: Small Desk (60% Context Compaction), Sticky Note on Monitor (ROSETTA.md Memory), and Bookshelf Behind You (Lazy SKILL.md Skills)">
+          <figcaption><b>Figure 2.3a — The Everyday Workspace Analogy:</b> Fold old desk papers into 1 summary card at 60%; read your <code>ROSETTA.md</code> sticky note every morning; pull a <code>SKILL.md</code> book off the shelf only when a task actually needs it.</figcaption>
+        </figure>
+
+        <h3 style="margin-top:26px;">Folding old turns without breaking tool-call pairs</h3>
         <p>Remember Day 1: the model is stateless, so every turn re-sends the <i>entire</i> <code>messages[]</code> array. Reading five source files and two Maven stack traces can easily consume thousands of tokens. If you wait until 95% full, a single large <code>read_file</code> overflows the window — and models lose focus well before 100% anyway ("context rot").</p>
         <p>At <b>60% of the context window</b>, <code>context.py</code> keeps three exact pieces in order:</p>
         <ol>
@@ -817,6 +876,16 @@ footer {
       <div class="actlabel">Act V · 80–105 min · Build Together in Antigravity</div>
       <h2 class="acttitle">Copy the Day 2 Prompt, Test Everything &amp; Push <code>day-2</code></h2>
       <p class="actq">Paste the Day 2 prompt below into Antigravity inside your existing Day 1 repository. Do not break any Day 1 test!</p>
+
+      <div class="self-study">
+        <div class="self-study-head">&#9989; Self-Reader Build Checklist (20 Minutes)</div>
+        <ol>
+          <li>Make sure Day 1's tests pass first (<code>python3 -m unittest discover -s tests -v</code>).</li>
+          <li>Click <b>Show Day 2 Prompt &#8594; Copy Prompt</b> below and paste it into Antigravity inside your <code>rosetta/</code> repo.</li>
+          <li>Spot-check 3 things in the code Antigravity writes: (1) <code>security.py</code> uses <code>.resolve().is_relative_to()</code>, (2) <code>skills.py</code> test proves the full skill body is <i>not</i> in Turn 1's system prompt, and (3) Day 1's <code>tests/test_loop.py</code> still passes untouched!</li>
+          <li>Update <code>README.md</code> with a "Day 2" section, commit, and tag <code>day-2</code>.</li>
+        </ol>
+      </div>
 
       <div class="instructor-note">
         <div class="in-badge">&#127891; Step-by-Step Build-With-Me Facilitation Script (Minutes 80–105)</div>

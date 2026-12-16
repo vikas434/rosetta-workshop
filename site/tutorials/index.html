@@ -247,6 +247,43 @@ h1.page-title {
 }
 .editorial-fig figcaption b { color: var(--ink); }
 
+/* Plain-English Story & Self-Reader Boxes */
+.simple-box {
+  margin: 24px 0; border: 1.5px solid var(--teal); border-radius: 14px;
+  background: var(--teal-soft); padding: 20px 24px;
+}
+.simple-box-head {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--teal);
+}
+.simple-box h3 {
+  font-family: var(--serif); font-size: 22px; font-weight: 400; margin-top: 6px;
+}
+.simple-box p { font-size: 15.5px; margin-top: 8px; max-width: 72ch; color: var(--ink); line-height: 1.68; }
+.simple-box ul, .simple-box ol { margin: 10px 0 0 20px; display: flex; flex-direction: column; gap: 7px; font-size: 15px; max-width: 70ch; }
+
+.self-study {
+  margin: 26px 0; border: 1.5px solid var(--accent); border-radius: 14px;
+  background: #FFFBF4; padding: 20px 24px;
+}
+.self-study-head {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--accent);
+}
+.self-study ol { margin: 10px 0 0 20px; display: flex; flex-direction: column; gap: 8px; font-size: 14.8px; }
+
+.glossary-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px; margin: 18px 0 24px;
+}
+.gloss-card {
+  border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px;
+  background: var(--paper);
+}
+.gloss-card .gterm { font: 700 13.5px var(--mono); color: var(--accent); }
+.gloss-card .ganalogy { font-size: 12.5px; font-weight: 600; color: var(--teal); margin-top: 3px; }
+.gloss-card p { font-size: 13.5px; color: var(--mut); margin-top: 6px; line-height: 1.55; }
+
 /* Solution Walkthrough Explanation Cards */
 .explain-grid {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -513,9 +550,25 @@ footer {
 <main>
 
     <div>
-      <div class="eyebrow">The Curriculum</div>
+      <div class="eyebrow">The Curriculum · Classroom &amp; Self-Study Guide</div>
       <h1 class="page-title">Three days, one working coding agent</h1>
-      <p class="lede">Each day adds one essential architectural layer around <code>gemini-3.1-flash-lite</code>, verified with offline fake-provider tests and checked by git tag each evening.</p>
+      <p class="lede">Whether you are learning live with an instructor or reading solo at home, follow the four stepping stones below in order. Every page starts with simple pictures and analogies, followed by a ready-to-copy Antigravity prompt.</p>
+    </div>
+
+    <figure class="editorial-fig" style="margin-top:24px;">
+      <img src="figures/overview-3day-journey.jpg" alt="The 3-Day Rosetta Journey visual stepping stones">
+      <figcaption><b>How the workshop builds up:</b> Never throw away yesterday's code — each day simply adds one new safety or capability layer around Day 1's core loop.</figcaption>
+    </figure>
+
+    <div class="self-study">
+      <div class="self-study-head">&#128214; Reading Solo? How to Complete Rosetta Yourself</div>
+      <ol>
+        <li><b>Create one empty folder</b> on your laptop (<code>mkdir rosetta &amp;&amp; cd rosetta &amp;&amp; git init</code>) and open it in <b>Antigravity</b>.</li>
+        <li><b>Read the pictures &amp; analogies first</b> on Day 1 (takes 5 minutes), then test yourself on the Quick Check buttons.</li>
+        <li><b>Click "Show Prompt"</b>, copy the prompt into Antigravity, let it write the code, and run <code>python3 -m unittest discover -s tests -v</code> until every test passes.</li>
+        <li><b>Commit &amp; tag your milestone</b> (<code>day-1</code>, <code>day-2</code>, <code>day-3</code>), compare with the revealed solution when ready, then move to the next day.</li>
+        <li><b>Finish with the Capstone:</b> run your own <code>python3 -m rosetta</code> on the real Spring Boot Java repo and watch it pass <code>mvn test</code>!</li>
+      </ol>
     </div>
 
     <div class="daysgrid">

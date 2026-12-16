@@ -247,6 +247,43 @@ h1.page-title {
 }
 .editorial-fig figcaption b { color: var(--ink); }
 
+/* Plain-English Story & Self-Reader Boxes */
+.simple-box {
+  margin: 24px 0; border: 1.5px solid var(--teal); border-radius: 14px;
+  background: var(--teal-soft); padding: 20px 24px;
+}
+.simple-box-head {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--teal);
+}
+.simple-box h3 {
+  font-family: var(--serif); font-size: 22px; font-weight: 400; margin-top: 6px;
+}
+.simple-box p { font-size: 15.5px; margin-top: 8px; max-width: 72ch; color: var(--ink); line-height: 1.68; }
+.simple-box ul, .simple-box ol { margin: 10px 0 0 20px; display: flex; flex-direction: column; gap: 7px; font-size: 15px; max-width: 70ch; }
+
+.self-study {
+  margin: 26px 0; border: 1.5px solid var(--accent); border-radius: 14px;
+  background: #FFFBF4; padding: 20px 24px;
+}
+.self-study-head {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--accent);
+}
+.self-study ol { margin: 10px 0 0 20px; display: flex; flex-direction: column; gap: 8px; font-size: 14.8px; }
+
+.glossary-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px; margin: 18px 0 24px;
+}
+.gloss-card {
+  border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px;
+  background: var(--paper);
+}
+.gloss-card .gterm { font: 700 13.5px var(--mono); color: var(--accent); }
+.gloss-card .ganalogy { font-size: 12.5px; font-weight: 600; color: var(--teal); margin-top: 3px; }
+.gloss-card p { font-size: 13.5px; color: var(--mut); margin-top: 6px; line-height: 1.55; }
+
 /* Solution Walkthrough Explanation Cards */
 .explain-grid {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -513,13 +550,37 @@ footer {
 <main class="wide">
 
     <section style="padding:36px 0 20px;">
-      <div class="eyebrow">3-Day Hands-On Agent Engineering Workshop</div>
+      <div class="eyebrow">3-Day Hands-On Agent Engineering Workshop · Built for Classrooms &amp; Self-Readers</div>
       <h1 class="display">Build your own coding agent,<br>one layer a day.</h1>
-      <p class="lede"><b>Rosetta</b> is a complete coding-agent harness in <b>770 lines of pure Python</b> with zero third-party packages — modelled on the Odysseus workshop and fitted to an intensive 3-day cohort using <b>Antigravity</b> and <code>gemini-3.1-flash-lite</code>.</p>
+      <p class="lede"><b>Rosetta</b> is a real coding-agent harness in <b>770 lines of plain Python</b> with zero extra packages. Even if you have never built an AI agent before, each page explains the idea with simple pictures and everyday analogies — then lets you copy a prompt into <b>Antigravity</b> and build it yourself.</p>
       <div style="margin-top:28px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
         <a class="btn solid" href="tutorials/day3.html">Start Final Day · Day 3 & Capstone &#8594;</a>
         <a class="btn accent" href="tutorials/capstone.html">Open Capstone Challenge</a>
         <a class="btn" href="tutorials/index.html">Curriculum Overview</a>
+      </div>
+    </section>
+
+    <div class="simple-box">
+      <div class="simple-box-head">In Plain English · 30-Second Read</div>
+      <h3>What is an AI coding-agent harness?</h3>
+      <p>An AI model like Gemini is a brilliant brain locked inside a room with <b>no hands, no eyes, and no memory</b>. It can only read text you hand it and write text back. A <b>harness</b> is the simple Python wrapper you build around that brain so it can actually read your files, edit code, run tests, obey safety rules, and recover if your laptop crashes.</p>
+    </div>
+
+    <figure class="editorial-fig" style="margin-top:28px;">
+      <img src="tutorials/figures/overview-3day-journey.jpg" alt="The 3-Day Rosetta Journey roadmap: Day 1 Heartbeat, Day 2 Hands Fence and Desk, Day 3 Black Box and Helpers, Capstone Driving Test">
+      <figcaption><b>Your 3-Day Roadmap at a Glance:</b> One layer a day — from a trapped brain on Day 1 to an autonomous engineer passing real Java tests on Day 3.</figcaption>
+    </figure>
+
+    <section style="margin-top:46px;">
+      <div class="eyebrow">Zero-Jargon Dictionary</div>
+      <h2 style="font-family:var(--serif);font-size:30px;font-weight:400;margin-top:8px;">Six concepts you will master — in everyday words</h2>
+      <div class="glossary-grid">
+        <div class="gloss-card"><div class="gterm">The Loop (Day 1)</div><div class="ganalogy">Like a Blindfolded Chef + Helper</div><p>Ask the brain what to do, do that one step, report back what happened, repeat until done.</p></div>
+        <div class="gloss-card"><div class="gterm">Path Jail &amp; Deny List (Day 2)</div><div class="ganalogy">A Sandbox Fence + Club Bouncer</div><p>Keep the agent inside <code>workspace/</code> and block scary commands like <code>rm -rf /</code> no matter what.</p></div>
+        <div class="gloss-card"><div class="gterm">60% Compaction (Day 2)</div><div class="ganalogy">Tidying a Small Desk</div><p>When notes fill 60% of the model's window, fold old pages into 1 summary card so there's room to work.</p></div>
+        <div class="gloss-card"><div class="gterm">Memory vs. Skills (Day 2)</div><div class="ganalogy">Sticky Note vs. Bookshelf</div><p><code>ROSETTA.md</code> is always read at startup; <code>SKILL.md</code> books stay on the shelf until needed.</p></div>
+        <div class="gloss-card"><div class="gterm">JSONL Session (Day 3)</div><div class="ganalogy">An Airplane Black Box</div><p>Every step is saved line-by-line to disk so <code>--resume</code> continues cleanly after a crash or timeout.</p></div>
+        <div class="gloss-card"><div class="gterm">Subagent delegate() (Day 3)</div><div class="ganalogy">A Research Intern</div><p>Send a helper to read 15 messy files in another room and bring back only a 2-sentence memo.</p></div>
       </div>
     </section>
 
