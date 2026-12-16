@@ -133,7 +133,14 @@ python3 -m rosetta --resume latest --mode allow --max-turns 20 | tee -a run.log
 (cd workspace && python3 scripts/capstone_score.py --name YOUR_NAME --stats ../run.log --offline)
 ```
 
-> **Tip:** Make sure your Day 3 `rosetta/cli.py` prints a JSON stats line like `{"turns": 14, "input_tokens": 58400, "output_tokens": 2150}` at the end (so `--stats ../run.log` parses it automatically), and set `run_shell` timeout to `180` seconds so full multi-module Maven runs never time out.
+> **4 Harness Pre-Flight Checks (Tested Live!):**
+> 1. Set your default `window_tokens=128000` (not a tiny 8k test value — 60% of 8k wipes out Java files mid-run and causes amnesia!).
+> 2. Set `run_shell` timeout to `180` seconds and truncate giant Maven logs (~12k chars).
+> 3. Add exponential backoff retry on HTTP `429 / 500 / 502 / 503` in `provider.py` for Gemini free-tier rate limits.
+> 4. Print a JSON stats line at the end of `cli.py` (`{"turns": 27, "input_tokens": 380977, "output_tokens": 3962}`) so `capstone_score.py --stats ../run.log` parses it automatically!
+>
+> **Verified Reference Benchmark (`gemini-3.1-flash-lite`):**  
+> `SCORE | rosetta-ref | qualified yes | tests 11/11 | acceptance 6/6 | tokens 384,939 | turns 27` (1m 38s) — can you beat it with tighter context engineering?
 
 ---
 

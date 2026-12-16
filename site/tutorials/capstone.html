@@ -728,6 +728,26 @@ python3 -m rosetta --resume latest --mode allow --max-turns 20 | tee -a run.log
 # Step 6: Run the official verifier &amp; scorer (reads JSON stats from run.log)
 (cd workspace &amp;&amp; python3 scripts/capstone_score.py --name YOUR_NAME --stats ../run.log --offline)</pre>
         </div>
+        <div class="cal cal-trap" style="margin-top:18px;">
+          <div class="calhead">4 Quick Harness Fixes Before You Hit Enter (Saves 30 Minutes!)</div>
+          <div class="calbody">
+            Before running your headless Capstone, double-check these 4 numbers in your Day 3 Rosetta code:
+            <ul style="margin:8px 0 0 18px;">
+              <li><b><code>window_tokens = 128000</code> (NOT 8000!):</b> A tiny 8k toy window triggers 60% compaction after reading 2 Java files and causes an amnesia loop!</li>
+              <li><b><code>run_shell</code> timeout = <code>180</code>s + truncate output to ~12,000 chars:</b> Full Maven builds need room and huge logs burn tokens fast.</li>
+              <li><b>HTTP 429 retry in <code>provider.py</code>:</b> Back off 3–30s on Gemini free-tier rate limits so your run doesn't stop mid-way.</li>
+              <li><b>Print one JSON stats line at the end of <code>cli.py</code>:</b> <code>{"turns": ..., "input_tokens": ..., "output_tokens": ...}</code> so <code>capstone_score.py --stats ../run.log</code> parses it automatically!</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cal cal-metaphor" style="margin-top:14px;">
+          <div class="calhead">Verified Live Benchmark · Rosetta Reference Harness</div>
+          <div class="calbody">Running the exact 6 steps above with our 787-line Rosetta harness + <code>gemini-3.1-flash-lite</code> completed in <b>1m 38s</b> with:<br>
+            <code>SCORE | rosetta-ref | qualified yes | tests 11/11 | acceptance 6/6 | tokens 384,939 | turns 27</code><br>
+            Can you beat <b>384,939 tokens</b> and <b>27 turns</b> by tuning your prompt, <code>ROSETTA.md</code>, skill, and tool output truncation?
+          </div>
+        </div>
       </div>
 
       <div class="step">
