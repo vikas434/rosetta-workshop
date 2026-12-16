@@ -740,10 +740,17 @@ Run `mvn -B -o -Pcapstone test` until all 11 tests (6/6 acceptance tests) pass.<
       </div>
       <div class="vault-pane on" id="pane-prompt">
         
-        <p style="font-size:14.5px;color:var(--mut);">Paste this prompt directly into <b>Antigravity</b>. Read every file it generates, run the tests yourself, and ask Antigravity follow-up questions until you can explain every line.</p>
+        <p style="font-size:14.5px;color:var(--mut);">Run this directly with your own <b><code>python3 -m rosetta</code></b> CLI (or paste into Antigravity to orchestrate your Rosetta run and verify <code>mvn -B -Pcapstone test</code>):</p>
         <div class="codeblock">
-          <div class="codelabel"><span>Capstone Prompt · Paste into Antigravity</span><button class="copybtn" onclick="copyBlock(this, 'prompt-capstone')">Copy Prompt</button></div>
-          <pre id="prompt-capstone">Use Rosetta (python -m rosetta) on the repo vikas434/spring-java-microservice-demo to build this feature: &lt;feature from the instructor&gt;. Keep going until mvn test passes. At the end, print the total tokens and turns.</pre>
+          <div class="codelabel"><span>Capstone Prompt · Coupon Codes at Checkout (SAVE10 / FLAT20)</span><button class="copybtn" onclick="copyBlock(this, 'prompt-capstone')">Copy Prompt</button></div>
+          <pre id="prompt-capstone">Use Rosetta (python3 -m rosetta) on the repo vikas434/spring-java-microservice-demo (cloned into workspace/) to build the Coupon Codes at Checkout feature defined in CAPSTONE.md:
+
+- Support optional `couponCode` on `POST /api/orders/checkout/{customerId}` (`CheckoutCartRequest`) and `POST /api/orders` (`CreateOrderRequest`), and return `couponCode` and `discountAmount` on `OrderDto`.
+- Implement two coupons in `order-service` (`OrderOrchestrationService`):
+  1. `SAVE10`: 10% off the subtotal, rounded HALF_UP to cents (trimmed, case-insensitive, stored uppercase).
+  2. `FLAT20`: 20.00 off when subtotal &gt;= 100.00; refuse with 409 Conflict (`BusinessRuleException` naming `FLAT20`) when subtotal &lt; 100.00 with no stock/order/cart changes.
+- Refuse unknown coupon codes early with 409 Conflict (`BusinessRuleException` naming the code) BEFORE reserving stock or charging payment. Blank/missing code means `couponCode=null`, `discountAmount=0`.
+- Do NOT edit, delete, or skip any existing test file. Keep going until `mvn -B -Pcapstone test` passes all 11 tests (6/6 acceptance tests in `CouponCheckoutAcceptanceTest`). At the end, print the total tokens and turns.</pre>
         </div>
         
         
