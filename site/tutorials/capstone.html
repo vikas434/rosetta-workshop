@@ -562,7 +562,7 @@ git clone https://github.com/vikas434/spring-java-microservice-demo workspace
         <div class="codeblock">
           <div class="codelabel"><span>Terminal · Simple Example Run with python3 -m rosetta</span><button class="copybtn" onclick="copyBlock(this, 'cap-warmup')">Copy Command</button></div>
           <pre id="cap-warmup">python3 -m rosetta \
-  &quot;In product-service, add a GET /api/products/count endpoint in ProductController that returns ApiResponse.ok(repository.findAll(null, null).size()). Add a MockMvc test in ProductControllerTest verifying GET /api/products/count returns 200 and the seeded product count. Run mvn -B -pl product-service test and keep fixing until it passes. Print total tokens and turns at the end.&quot; \
+  &quot;In product-service, add a GET /api/products/count endpoint in ProductController that returns ApiResponse.ok(repository.findAll(null, null).size()). Add a MockMvc test in ProductControllerTest verifying GET /api/products/count returns 200 and the seeded product count (check InMemoryProductRepository first). Run mvn -B -pl product-service -am test and keep fixing until it passes. Print total tokens and turns at the end.&quot; \
   --mode allow --max-turns 15</pre>
         </div>
 
@@ -572,8 +572,9 @@ git clone https://github.com/vikas434/spring-java-microservice-demo workspace
             <code>Thought: Let me read ProductController.java and ProductControllerTest.java first...</code><br>
             <code>Action: read_file({"path": "product-service/src/main/java/com/demo/ecommerce/product/ProductController.java"})</code><br>
             <code>Action: edit_file(...)</code> &#8594; adds <code>@GetMapping("/count")</code> + MockMvc assertion<br>
-            <code>Action: run_shell({"command": "mvn -B -pl product-service test"})</code> &#8594; <code>exit=0 · Tests run: 5, Failures: 0</code><br>
-            <b><code>[Rosetta] session=20261216-... | turns=5 | total_tokens=9420 (in=8100, out=1320)</code></b>
+            <code>Action: run_shell({"command": "mvn -B -pl product-service -am test"})</code> &#8594; <code>exit=0 · Tests run: 3, Failures: 0</code><br>
+            <b><code>[Rosetta] session=20261216-... | turns=5 | total_tokens=9420 (in=8100, out=1320)</code></b><br>
+            <span style="font-size:12.5px;color:var(--mut);">Tip: If Gemini free-tier rate limits return HTTP 429 mid-run, wait 15 seconds and continue cleanly with <code>python3 -m rosetta --resume latest --mode allow</code>!</span>
           </div>
         </div>
       </div>
@@ -656,7 +657,7 @@ Then implement the Coupon Codes at Checkout feature (SAVE10 and FLAT20) cleanly 
         <div class="codelabel"><span>ROSETTA.md (Always-On Project Memory)</span><button class="copybtn" onclick="copyBlock(this, 'cap-mem')">Copy File</button></div>
         <pre id="cap-mem"># ROSETTA.md — Project Memory for spring-java-microservice-demo
 - Java 17 + Spring Boot 3 multi-module Maven monorepo (common-lib, product-service, order-service, e2e-tests, etc.).
-- Fast module test command: `mvn -B -o -pl &lt;module&gt; test` (after warming Maven cache once).
+- Fast module test command: `mvn -B -pl &lt;module&gt; -am test` (always pass `-am` so `common-lib` builds too!).
 - Full Capstone verifier: `mvn -B -o -Pcapstone test` (runs 11 tests including 6 CouponCheckoutAcceptanceTest cases).
 - Always run `mvn -B -o -pl common-lib -am install -DskipTests` if you modify DTO Java records in `common-lib/`.
 - NEVER edit, delete, or skip any existing test file in `e2e-tests/`.</pre>
